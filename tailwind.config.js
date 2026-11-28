@@ -33,6 +33,16 @@ module.exports = {
         lift: "0 2px 4px rgb(7 21 46 / 0.05), 0 16px 40px rgb(7 21 46 / 0.10)",
       },
       maxWidth: { site: "1120px" },
+      keyframes: {
+        blink: { "0%, 49%": { opacity: "1" }, "50%, 100%": { opacity: "0" } },
+        radar: { "0%": { transform: "scale(1)", opacity: "0.55" }, "100%": { transform: "scale(2.6)", opacity: "0" } },
+        scan: { "0%": { transform: "translateY(-100%)" }, "100%": { transform: "translateY(100%)" } },
+      },
+      animation: {
+        blink: "blink 1.1s steps(1) infinite",
+        radar: "radar 2.2s cubic-bezier(0.2,0.6,0.3,1) infinite",
+        scan: "scan 6s linear infinite",
+      },
     },
   },
   plugins: [],

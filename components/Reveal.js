@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import Scramble from "@/components/Scramble";
 
 // Apparition discrète au scroll (réduite si l'utilisateur limite les animations)
 export default function Reveal({ children, delay = 0, className = "", as = "div" }) {
@@ -19,8 +20,11 @@ export default function Reveal({ children, delay = 0, className = "", as = "div"
 export function SectionHeader({ s }) {
   return (
     <Reveal className="mb-12 max-w-2xl">
-      <p className="eyebrow mb-4">
-        <span className="text-ink/40">{s.index} —</span> {s.eyebrow}
+      <p className="eyebrow mb-4 flex items-center gap-2">
+        <span className="text-ink/40">[{s.index}]</span>
+        <span className="text-ink/30">//</span>
+        <Scramble text={s.eyebrow} />
+        <span aria-hidden className="inline-block h-3 w-1.5 animate-blink bg-link" />
       </p>
       <h2 className="h2">{s.title}</h2>
       {s.intro && <p className="mt-4 text-ink/70">{s.intro}</p>}

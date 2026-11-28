@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import { IconDownload, IconLinkedin, IconGithub } from "@/components/Icons";
+import NetworkCanvas from "@/components/NetworkCanvas";
+import Scramble from "@/components/Scramble";
 
 const fade = (d) => ({
   initial: { opacity: 0, y: 14 },
@@ -19,6 +21,7 @@ export default function Hero() {
     <section id="top" className="relative overflow-hidden pt-[72px]">
       <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_20%,black,transparent_70%)]" />
       <div aria-hidden className="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-accent/10 blur-3xl" />
+      <NetworkCanvas className="opacity-70 [mask-image:linear-gradient(to_right,transparent_5%,black_55%)] max-lg:opacity-40" />
 
       <div className="container-site relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
         <div>
@@ -30,11 +33,11 @@ export default function Hero() {
           <motion.h1 {...fade(0.08)} className="mt-6 font-display text-[2.5rem] font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.2rem]">
             {shared.firstName}
             <br />
-            <span className="text-accent">{shared.lastName}</span>
+            <Scramble text={shared.lastName} trigger="load" duration={1300} className="text-accent" />
           </motion.h1>
 
           <motion.p {...fade(0.14)} className="mt-5 font-mono text-[13px] uppercase tracking-[0.14em] text-ink/60">
-            {h.role} · {h.school}
+            <span className="text-link">&gt;_</span> {h.role} · {h.school}
           </motion.p>
 
           <motion.p {...fade(0.2)} className="mt-7 max-w-xl text-[1.35rem] font-medium leading-snug sm:text-[1.55rem]">

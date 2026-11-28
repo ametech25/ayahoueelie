@@ -5,7 +5,7 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Achievements from "@/components/Achievements";
 import Projects from "@/components/Projects";
-import Goals from "@/components/Goals";
+import Journey from "@/components/Journey";
 import Credentials from "@/components/Credentials";
 import Skills from "@/components/Skills";
 import Initiatives from "@/components/Initiatives";
@@ -32,9 +32,9 @@ export default function Home() {
       <main id="main">
         <Hero />
         <About />
+        <Journey />
         <Achievements />
         <Projects />
-        <Goals />
         <Credentials />
         <Skills />
         <Initiatives />

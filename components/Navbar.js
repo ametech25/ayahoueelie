@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import { IconMenu, IconClose, IconDownload, IconSun, IconMoon } from "@/components/Icons";
@@ -37,6 +38,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const cv = useAssetPath(shared.cvPath);
+  const { scrollYProgress } = useScroll();
+  const bar = useSpring(scrollYProgress, { stiffness: 200, damping: 40, mass: 0.2 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -51,6 +54,7 @@ export default function Navbar() {
         scrolled || open ? "border-b border-ink/[0.08] bg-surface/90 backdrop-blur-md" : "bg-transparent"
       }`}
     >
+      <motion.div aria-hidden style={{ scaleX: bar }} className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-accent/40 via-accent to-azur-light" />
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-full focus:bg-card focus:px-4 focus:py-2">
         {t.ui.skip}
       </a>
