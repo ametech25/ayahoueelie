@@ -2,6 +2,7 @@ import Link from "next/link";
 import Reveal, { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import { IconArrow } from "@/components/Icons";
+import Logo from "@/components/Logo";
 
 export default function Initiatives() {
   const { t, shared, lang } = usePrefs();
@@ -13,9 +14,14 @@ export default function Initiatives() {
 
         <div className="grid gap-5 sm:grid-cols-2">
           {s.items.map((it, i) => (
-            <Reveal key={it.title} delay={(i % 2) * 0.05} className="card flex flex-col p-6">
-              <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-ink/50">{it.role}</p>
-              <h3 className="mt-2 text-lg font-semibold">{it.title}</h3>
+            <Reveal key={it.title} delay={(i % 2) * 0.05} className={`card flex flex-col p-6 ${i === 0 ? "sm:col-span-2" : ""}`}>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-ink/50">{it.role}</p>
+                  <h3 className="mt-2 text-lg font-semibold">{it.title}</h3>
+                </div>
+                {it.logo && <Logo src={shared.logos[it.logo]} alt={`Logo ${it.title}`} />}
+              </div>
               <p className="mt-2 text-[15px] text-ink/70">{it.text}</p>
               {it.link && (
                 <a href={shared.ameTechChannel} target="_blank" rel="noopener noreferrer" className="link mt-4 inline-flex items-center gap-1 text-[15px]">

@@ -1,5 +1,6 @@
 import Reveal, { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
+import Logo from "@/components/Logo";
 
 const dotStyle = {
   edu: "border-ink/30 bg-card",
@@ -9,7 +10,7 @@ const dotStyle = {
 };
 
 export default function About() {
-  const { t } = usePrefs();
+  const { t, shared } = usePrefs();
   const a = t.about;
 
   return (
@@ -58,6 +59,11 @@ export default function About() {
                   <p className={`mt-0.5 font-semibold leading-snug ${s.kind === "now" ? "text-lg" : ""}`}>{s.title}</p>
                   <p className="text-[15px] text-ink/65">{s.org}</p>
                   {s.text && <p className="mt-1 text-[15px] text-ink/75">{s.text}</p>}
+                  {s.logo && (
+                    <div className="mt-3">
+                      <Logo src={shared.logos[s.logo]} alt="Logo ESATIC" className="h-9" />
+                    </div>
+                  )}
                 </li>
               ))}
             </ol>
