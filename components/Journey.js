@@ -3,7 +3,7 @@ import { motion, useInView, useScroll, useSpring, useTransform } from "framer-mo
 import { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import Logo from "@/components/Logo";
-import { IconCap, IconBriefcase, IconFlag, IconRadar } from "@/components/Icons";
+import { IconCap, IconBriefcase, IconFlag, IconRadar, IconPin } from "@/components/Icons";
 
 // Parcours en « trajectoire réseau » : une piste de circuit se trace au scroll,
 // un paquet lumineux la parcourt et chaque nœud s'allume quand il est atteint.
@@ -83,6 +83,15 @@ function Row({ it, side, nowLabel, logos }) {
             {it.logo && <Logo src={logos[it.logo]} alt={`Logo ${it.logo.toUpperCase()}`} className="h-8" />}
           </div>
           {it.text && <p className="mt-2 text-[15px] text-ink/75">{it.text}</p>}
+          {it.places && (
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {it.places.map((pl) => (
+                <li key={pl} className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-2.5 py-1 font-mono text-[11px] text-ink/70">
+                  <IconPin width={13} height={13} className="text-link" /> {pl}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </motion.div>
     </li>

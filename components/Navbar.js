@@ -59,7 +59,7 @@ export default function Navbar() {
         {t.ui.skip}
       </a>
       <nav className="container-site flex h-[72px] items-center justify-between gap-4" aria-label="Navigation">
-        <Link href="/" className="font-brand text-[13px] tracking-[0.12em] text-ink">
+        <Link href="/" prefetch={false} className="font-brand text-[13px] tracking-[0.12em] text-ink">
           ÉLIE <span className="text-accent">AYAHOUÉ</span>
         </Link>
 

@@ -116,17 +116,18 @@ const fr = {
     index: "02",
     eyebrow: "Parcours",
     title: "Une trajectoire, nœud après nœud",
-    intro: "De San-Pedro à la première promotion de la licence Cybersécurité & IA de l'ESATIC.",
+    intro: "De l'école primaire de Dogbo à la première promotion de la licence Cybersécurité & IA de l'ESATIC, à Abidjan.",
     now: "Position actuelle",
     phases: [
       {
         id: "p1",
         tag: "PHASE 01",
         label: "Fondations",
-        period: "2020 — 2024",
+        period: "Primaire — 2024",
         items: [
-          { year: "2020 — 2021", title: "BEPC", org: "Collège Moderne La Fayette, San-Pedro", kind: "edu" },
-          { year: "2024", title: "Baccalauréat série C", org: "Lycée Municipal Yakassé-Attobrou", text: "Filière scientifique : mathématiques et sciences physiques.", kind: "edu" },
+          { year: "Jusqu'en 2017", title: "CEPE", org: "École primaire publique", text: "Du CP1 au CM1 à l'EPP Saint Paul de Dogbo, puis le CM2 à l'EPP Gohouo-Zagna de Bangolo.", places: ["Dogbo · San-Pédro", "Bangolo · Guémon"], kind: "edu" },
+          { year: "2017 — 2021", title: "BEPC", org: "Collège Moderne La Fayette", text: "Parcours complet de la 6ᵉ à la 3ᵉ.", places: ["San-Pédro"], kind: "edu" },
+          { year: "2021 — 2024", title: "Baccalauréat série C", org: "Lycée Municipal de Yakassé-Attobrou", text: "Parcours scientifique complet, de la 2nde C à la Terminale C : mathématiques et sciences physiques.", places: ["Yakassé-Attobrou · La Mé"], kind: "edu" },
         ],
       },
       {
@@ -135,10 +136,11 @@ const fr = {
         label: "ESATIC · promotion IT13",
         period: "2024 — 2025",
         items: [
-          { year: "2024", title: "Entrée à l'ESATIC", org: "Licence 1, tronc commun SRIT (Systèmes et Réseaux Informatiques et Télécommunications)", kind: "edu", logo: "esatic" },
+          { year: "2024", title: "Entrée à l'ESATIC", org: "Licence 1, tronc commun SRIT (Systèmes et Réseaux Informatiques et Télécommunications)", places: ["Abidjan"], kind: "edu", logo: "esatic" },
           { year: "2024 — 2025", title: "Section Design Graphique du CCD", org: "Club Communication Digitale de l'ESATIC", text: "Formation en design graphique, qui m'a ensuite mené au rôle de formateur.", kind: "lead", logo: "ccd" },
           { year: "Janv. — mai 2025", title: "APP 1 : application web T.IT", org: "Premier projet d'équipe, frontend et interface", kind: "edu" },
           { year: "Juil. — août 2025", title: "Stage technicien informatique", org: "Perfeckt Group, Abidjan", text: "Diagnostic et réparation de plus de 10 postes, installation de Windows, support aux utilisateurs.", kind: "exp" },
+          { year: "19 juillet 2025", title: "Création d'AMÉ TECH", org: "Média de veille et de vulgarisation technologique", kind: "lead" },
         ],
       },
       {
@@ -149,8 +151,8 @@ const fr = {
         items: [
           { year: "2025 — 2026", title: "Orientation en CSIA — Licence 2", org: "Première promotion de la licence Cybersécurité & IA", text: "Délégué de ma classe (CSIA 2), graphiste à l'A2E, membre du bureau de l'ACE, formateur et responsable communication du CCD.", kind: "lead" },
           { year: "Janv. — mai 2026", title: "APP 2 : EBURNI-KAN et premiers badges", org: "Application mobile · Cisco NetAcad · Microsoft Learn", kind: "edu" },
-          { year: "Mai 2026", title: "Lancement d'AMÉ TECH", org: "Média de veille technologique", text: "Chaîne WhatsApp lancée avec 24 abonnés, plus de 1 000 aujourd'hui.", kind: "lead" },
-          { year: "2026 — 2027", title: "Licence 3 CSIA", org: "Chef d'équipe WaveGuard · comité digital de l'A2E (applications et sécurité) · responsable communication du CCD · délégué de ma classe (CSIA 3)", kind: "now" },
+          { year: "Depuis mai 2026", title: "AMÉ TECH passe à la vitesse supérieure", org: "Animation régulière de la chaîne WhatsApp", text: "Partie de 24 abonnés, la chaîne en compte aujourd'hui plus de 1 000.", kind: "lead" },
+          { year: "2026 — 2027", title: "Licence 3 CSIA", org: "APP 3 FloodSense AI (volet IA) · comité digital de l'A2E (applications et sécurité) · responsable communication du CCD · délégué de ma classe (CSIA 3)", kind: "now" },
         ],
       },
     ],
@@ -161,12 +163,12 @@ const fr = {
     title: "Ce que j'ai déjà accompli",
     intro: "Des résultats concrets, vérifiables, obtenus pendant mes études.",
     items: [
-      { figure: "1 000+", label: "abonnés AMÉ TECH", detail: "Chaîne WhatsApp lancée en mai 2026 avec 24 abonnés." },
+      { figure: "1 000+", label: "abonnés AMÉ TECH", detail: "AMÉ TECH, créé le 19 juillet 2025 ; chaîne WhatsApp animée depuis mai 2026, partie de 24 abonnés." },
       { figure: "1ʳᵉ", label: "promotion de la Licence CSIA", detail: "Parmi les premiers licenciés Cybersécurité & IA de l'ESATIC." },
       { figure: "4", label: "badges et modules validés", detail: "Cisco Networking Academy et Microsoft Learn, en 2026." },
       { figure: "10+", label: "postes réparés en stage", detail: "Diagnostic matériel et logiciel chez Perfeckt Group." },
       { figure: "2", label: "mandats de délégué de classe", detail: "Délégué de ma classe en CSIA 2, puis en CSIA 3." },
-      { figure: "3", label: "projets d'équipe ESATIC", detail: "T.IT, EBURNI-KAN, puis WaveGuard comme chef d'équipe." },
+      { figure: "3", label: "projets d'équipe ESATIC", detail: "T.IT, EBURNI-KAN, puis FloodSense AI où je porte le volet IA." },
     ],
   },
   projects: {
@@ -177,15 +179,17 @@ const fr = {
     status: { done: "Terminé", ongoing: "En cours", writeup: "Write-up en préparation" },
     items: [
       {
-        id: "waveguard",
-        code: "APP · 2026–2027",
-        title: "WaveGuard — VigieCrue",
-        summary: "Solution numérique de prévention et de gestion des risques d'inondation en Côte d'Ivoire, conçue dans le cadre de l'Apprentissage Par Projet de l'ESATIC.",
-        role: "Chef d'équipe",
-        contributions: ["Coordination de l'équipe, répartition des tâches et suivi de l'avancement"],
-        stack: ["Gestion de projet", "Maquettage", "Cloud", "Sécurité"],
+        id: "floodsense",
+        code: "APP 3 · 2026–2027",
+        title: "FloodSense AI",
+        summary: "Système IoT et IA de prévention des inondations et d'aide à la décision en situation de crise, pour une commune du district d'Abidjan : capteurs reliés à un ESP32, estimation du risque, carte des incidents et priorisation des interventions.",
+        role: "Volet intelligence artificielle · équipe de 5",
+        contributions: [
+          "Concevoir la règle ou le petit modèle qui classe le risque d'inondation (faible, moyen, élevé) à partir des mesures des capteurs",
+        ],
+        stack: ["IA · classification", "Python", "IoT · ESP32", "Capteurs"],
         status: "ongoing",
-        note: "Architecture et résultats publiés à la livraison du projet.",
+        note: "Projet en cours de conception : choix du modèle, données et résultats publiés à la livraison.",
       },
       {
         id: "appsec-lab",
@@ -207,6 +211,8 @@ const fr = {
         contributions: ["Conception de l'interface et intégration du frontend", "Validation des formulaires et attention portée aux entrées utilisateur"],
         stack: ["HTML/CSS", "JavaScript", "TypeScript"],
         status: "done",
+        link: "https://github.com/MSK225/eburni-kan",
+        linkLabel: "Voir le dépôt GitHub",
         lesson: "La validation côté client améliore l'expérience mais ne protège rien : un attaquant la contourne en une requête. La sécurité se joue côté serveur (validation, encodage en sortie).",
       },
       {
@@ -218,8 +224,8 @@ const fr = {
         contributions: ["Conception de l'interface et intégration du frontend"],
         stack: ["HTML/CSS", "JavaScript"],
         status: "done",
-        link: "http://ange-maker533.github.io/",
-        linkLabel: "Voir le site de l'équipe",
+        link: "https://ange-maker533.github.io/",
+        linkLabel: "Voir l'application",
       },
     ],
   },
@@ -279,7 +285,7 @@ const fr = {
     title: "Au-delà des cours",
     intro: "Communication, représentation et veille technologique : des responsabilités qui complètent la formation technique.",
     items: [
-      { title: "AMÉ TECH", role: "Fondateur · depuis mai 2026", text: "Média de veille et de vulgarisation technologique : cybersécurité, Cloud, IA, réseaux, avec un regard sur la Côte d'Ivoire et l'Afrique.", link: "channel", linkLabel: "Voir la chaîne" },
+      { title: "AMÉ TECH", role: "Fondateur · depuis juillet 2025", text: "Média de veille et de vulgarisation technologique : cybersécurité, Cloud, IA, réseaux, avec un regard sur la Côte d'Ivoire et l'Afrique.", link: "channel", linkLabel: "Voir la chaîne" },
       { title: "Association Estudiantine de l'ESATIC (A2E)", role: "Comité digital · 2026 — 2027", text: "Développement d'applications pour l'association, dont je prends en charge la partie sécurité. Auparavant graphiste au sein de la communication (2025 — 2026).", logo: "a2e" },
       { title: "Club Communication Digitale (CCD)", role: "Formateur & responsable communication · 2025 — 2027", text: "Formé à la Section Design Graphique (2024 — 2025), j'en suis devenu formateur et responsable de la communication du club.", logo: "ccd" },
       { title: "Délégué de classe", role: "CSIA 2 & CSIA 3 · 2025 — présent", text: "Délégué de ma classe : relais entre mes camarades, les enseignants et l'administration de l'ESATIC." },
@@ -374,17 +380,18 @@ const en = {
     index: "02",
     eyebrow: "Journey",
     title: "One path, node by node",
-    intro: "From San-Pedro to ESATIC's first Cybersecurity & AI bachelor's cohort.",
+    intro: "From primary school in Dogbo to ESATIC's first Cybersecurity & AI bachelor's cohort in Abidjan.",
     now: "Current position",
     phases: [
       {
         id: "p1",
         tag: "PHASE 01",
         label: "Foundations",
-        period: "2020 — 2024",
+        period: "Primary — 2024",
         items: [
-          { year: "2020 — 2021", title: "BEPC (lower-secondary diploma)", org: "Collège Moderne La Fayette, San-Pedro", kind: "edu" },
-          { year: "2024", title: "Baccalaureate, série C", org: "Lycée Municipal Yakassé-Attobrou", text: "Science track: mathematics and physics.", kind: "edu" },
+          { year: "Until 2017", title: "CEPE (primary school certificate)", org: "Public primary school", text: "CP1 to CM1 at EPP Saint Paul in Dogbo, then CM2 at EPP Gohouo-Zagna in Bangolo.", places: ["Dogbo · San-Pédro", "Bangolo · Guémon"], kind: "edu" },
+          { year: "2017 — 2021", title: "BEPC (lower-secondary diploma)", org: "Collège Moderne La Fayette", text: "Full lower-secondary cycle, from 6ᵉ to 3ᵉ.", places: ["San-Pédro"], kind: "edu" },
+          { year: "2021 — 2024", title: "Baccalaureate, série C", org: "Lycée Municipal de Yakassé-Attobrou", text: "Full science track from 2nde C to Terminale C: mathematics and physics.", places: ["Yakassé-Attobrou · La Mé"], kind: "edu" },
         ],
       },
       {
@@ -393,10 +400,11 @@ const en = {
         label: "ESATIC · IT13 cohort",
         period: "2024 — 2025",
         items: [
-          { year: "2024", title: "Joined ESATIC", org: "1st year, common SRIT track (Computer Systems, Networks and Telecommunications)", kind: "edu", logo: "esatic" },
+          { year: "2024", title: "Joined ESATIC", org: "1st year, common SRIT track (Computer Systems, Networks and Telecommunications)", places: ["Abidjan"], kind: "edu", logo: "esatic" },
           { year: "2024 — 2025", title: "CCD Graphic Design section", org: "ESATIC Digital Communication Club", text: "Trained in graphic design, which later led me to become a trainer.", kind: "lead", logo: "ccd" },
           { year: "Jan — May 2025", title: "APP 1: T.IT web application", org: "First team project, frontend and UI", kind: "edu" },
           { year: "Jul — Aug 2025", title: "IT technician internship", org: "Perfeckt Group, Abidjan", text: "Diagnosed and repaired 10+ workstations, installed Windows, supported users.", kind: "exp" },
+          { year: "19 July 2025", title: "Founded AMÉ TECH", org: "Technology news and explainer media", kind: "lead" },
         ],
       },
       {
@@ -407,8 +415,8 @@ const en = {
         items: [
           { year: "2025 — 2026", title: "Moved into CSIA — 2nd year", org: "First-ever Cybersecurity & AI bachelor's cohort", text: "Representative of my class (CSIA 2), graphic designer at A2E, board member of ACE, trainer and communications lead at CCD.", kind: "lead" },
           { year: "Jan — May 2026", title: "APP 2: EBURNI-KAN and first badges", org: "Mobile app · Cisco NetAcad · Microsoft Learn", kind: "edu" },
-          { year: "May 2026", title: "Launched AMÉ TECH", org: "Technology news media", text: "WhatsApp channel launched with 24 followers, now over 1,000.", kind: "lead" },
-          { year: "2026 — 2027", title: "3rd year CSIA", org: "WaveGuard team lead · A2E digital committee (apps and security) · CCD communications lead · representative of my class (CSIA 3)", kind: "now" },
+          { year: "Since May 2026", title: "AMÉ TECH scales up", org: "Regular publishing on the WhatsApp channel", text: "From 24 followers to more than 1,000 today.", kind: "lead" },
+          { year: "2026 — 2027", title: "3rd year CSIA", org: "APP 3 FloodSense AI (AI workstream) · A2E digital committee (apps and security) · CCD communications lead · representative of my class (CSIA 3)", kind: "now" },
         ],
       },
     ],
@@ -419,12 +427,12 @@ const en = {
     title: "What I have already done",
     intro: "Concrete, verifiable results achieved during my studies.",
     items: [
-      { figure: "1,000+", label: "AMÉ TECH followers", detail: "WhatsApp channel launched in May 2026 with 24 followers." },
+      { figure: "1,000+", label: "AMÉ TECH followers", detail: "AMÉ TECH, founded on 19 July 2025; WhatsApp channel active since May 2026, starting from 24 followers." },
       { figure: "1st", label: "CSIA bachelor's cohort", detail: "Among the first Cybersecurity & AI bachelor's students at ESATIC." },
       { figure: "4", label: "badges and modules", detail: "Cisco Networking Academy and Microsoft Learn, in 2026." },
       { figure: "10+", label: "workstations repaired", detail: "Hardware and software troubleshooting at Perfeckt Group." },
       { figure: "2", label: "terms as class representative", detail: "Representative of my class in CSIA 2, then CSIA 3." },
-      { figure: "3", label: "ESATIC team projects", detail: "T.IT, EBURNI-KAN, then WaveGuard as team lead." },
+      { figure: "3", label: "ESATIC team projects", detail: "T.IT, EBURNI-KAN, then FloodSense AI where I own the AI workstream." },
     ],
   },
   projects: {
@@ -435,15 +443,17 @@ const en = {
     status: { done: "Completed", ongoing: "In progress", writeup: "Write-up in progress" },
     items: [
       {
-        id: "waveguard",
-        code: "APP · 2026–2027",
-        title: "WaveGuard — VigieCrue",
-        summary: "A digital solution to prevent and manage flood risks in Côte d'Ivoire, designed as part of ESATIC's project-based learning programme.",
-        role: "Team lead",
-        contributions: ["Coordinating the team, assigning tasks and tracking progress"],
-        stack: ["Project management", "Wireframing", "Cloud", "Security"],
+        id: "floodsense",
+        code: "APP 3 · 2026–2027",
+        title: "FloodSense AI",
+        summary: "An IoT and AI system for flood prevention and crisis decision support in a district of Abidjan: sensors wired to an ESP32, risk estimation, an incident map and prioritised interventions.",
+        role: "AI workstream · team of 5",
+        contributions: [
+          "Designing the rule or small model that classifies flood risk (low, medium, high) from the sensor readings",
+        ],
+        stack: ["AI · classification", "Python", "IoT · ESP32", "Sensors"],
         status: "ongoing",
-        note: "Architecture and results will be published when the project is delivered.",
+        note: "In design phase: model choice, data and results will be published at delivery.",
       },
       {
         id: "appsec-lab",
@@ -465,6 +475,8 @@ const en = {
         contributions: ["Designed the interface and built the frontend", "Form validation and care for user input"],
         stack: ["HTML/CSS", "JavaScript", "TypeScript"],
         status: "done",
+        link: "https://github.com/MSK225/eburni-kan",
+        linkLabel: "View the GitHub repo",
         lesson: "Client-side validation improves the experience but protects nothing: an attacker bypasses it with a single request. Security happens on the server (validation, output encoding).",
       },
       {
@@ -476,8 +488,8 @@ const en = {
         contributions: ["Designed the interface and built the frontend"],
         stack: ["HTML/CSS", "JavaScript"],
         status: "done",
-        link: "http://ange-maker533.github.io/",
-        linkLabel: "View the team's site",
+        link: "https://ange-maker533.github.io/",
+        linkLabel: "View the app",
       },
     ],
   },
@@ -537,7 +549,7 @@ const en = {
     title: "Beyond the classroom",
     intro: "Communications, representation and tech watch: responsibilities that complement my technical training.",
     items: [
-      { title: "AMÉ TECH", role: "Founder · since May 2026", text: "Technology news and explainer media covering cybersecurity, cloud, AI and networking, with a focus on Côte d'Ivoire and Africa.", link: "channel", linkLabel: "View the channel" },
+      { title: "AMÉ TECH", role: "Founder · since July 2025", text: "Technology news and explainer media covering cybersecurity, cloud, AI and networking, with a focus on Côte d'Ivoire and Africa.", link: "channel", linkLabel: "View the channel" },
       { title: "ESATIC Student Association (A2E)", role: "Digital committee · 2026 — 2027", text: "Building applications for the association, where I own the security side. Previously a graphic designer on the communications team (2025 — 2026).", logo: "a2e" },
       { title: "Digital Communication Club (CCD)", role: "Trainer & communications lead · 2025 — 2027", text: "Trained in the Graphic Design section (2024 — 2025), I became a trainer there and lead the club's communications.", logo: "ccd" },
       { title: "Class representative", role: "CSIA 2 & CSIA 3 · 2025 — present", text: "Representative of my class: the link between my classmates, the teaching staff and ESATIC's administration." },
