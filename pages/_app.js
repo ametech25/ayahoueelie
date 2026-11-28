@@ -1,14 +1,10 @@
-// pages/_app.js
 import "@/styles/globals.css";
-import PointerGlow from "@/components/PointerGlow";
-import FaviconLinks from "@/components/FaviconLinks";
+import { MotionConfig } from "framer-motion";
 
 export default function App({ Component, pageProps }) {
   return (
-    <>
-      <FaviconLinks />
-      <PointerGlow />
+    <MotionConfig reducedMotion="user">
       <Component {...pageProps} />
-    </>
+    </MotionConfig>
   );
 }

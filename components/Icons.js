@@ -1,0 +1,46 @@
+// Jeu d'icônes unique : trait fin 2 px, coins arrondis (brand book)
+const base = {
+  width: 20,
+  height: 20,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+};
+
+export const IconDownload = (p) => (
+  <svg {...base} {...p}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+);
+export const IconArrow = (p) => (
+  <svg {...base} {...p}><path d="M7 17L17 7M9 7h8v8" /></svg>
+);
+export const IconMail = (p) => (
+  <svg {...base} {...p}><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M4 7l8 6 8-6" /></svg>
+);
+export const IconLinkedin = (p) => (
+  <svg {...base} {...p}><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2 2 0 014 0v3" /></svg>
+);
+export const IconGithub = (p) => (
+  <svg {...base} {...p}><path d="M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5a3 3 0 00-.9-2.3c3-.3 6-1.5 6-6.5a5 5 0 00-1.4-3.5 4.6 4.6 0 00-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 00-6.4 0C6.1 1.4 5 1.7 5 1.7a4.6 4.6 0 00-.1 3.5A5 5 0 003.5 8.7c0 5 3 6.2 6 6.5a3 3 0 00-.9 2.3V21" /></svg>
+);
+export const IconChat = (p) => (
+  <svg {...base} {...p}><path d="M21 12a8 8 0 01-11.8 7L4 20l1.1-4.6A8 8 0 1121 12z" /></svg>
+);
+export const IconShield = (p) => (
+  <svg {...base} {...p}><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>
+);
+export const IconNetwork = (p) => (
+  <svg {...base} {...p}><circle cx="12" cy="5" r="2" /><circle cx="5" cy="19" r="2" /><circle cx="19" cy="19" r="2" /><path d="M12 7v5M12 12l-6 5M12 12l6 5" /></svg>
+);
+export const IconCloud = (p) => (
+  <svg {...base} {...p}><path d="M7 18a5 5 0 01-.6-10A6 6 0 0118 9a4.5 4.5 0 01-1 9H7z" /></svg>
+);
+export const IconMenu = (p) => (
+  <svg {...base} {...p}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+);
+export const IconClose = (p) => (
+  <svg {...base} {...p}><path d="M6 6l12 12M18 6L6 18" /></svg>
+);

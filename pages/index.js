@@ -1,44 +1,41 @@
-// pages/index.js
 import Head from "next/head";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Domains from "@/components/Domains";
 import Projects from "@/components/Projects";
+import Credentials from "@/components/Credentials";
 import Skills from "@/components/Skills";
+import Parcours from "@/components/Parcours";
+import Initiatives from "@/components/Initiatives";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import MobilePage from "@/components/MobilePage";
+
+const TITLE = "Élie AYAHOUÉ — Étudiant en Cybersécurité & IA (ESATIC)";
+const DESC =
+  "Portfolio d'Élie AYAHOUÉ, étudiant en Licence 3 Cybersécurité et IA à l'ESATIC (Abidjan) : sécurité applicative, réseaux, et cap sur la sécurité Cloud. Ouvert aux stages.";
 
 export default function Home() {
   return (
     <>
       <Head>
-        <title>AMÉ TECH</title>
-        <meta name="description" content="AYAHOUE MAWUFLIMI ELIE - Étudiant Cybersécurité & IA à l'ESATIC (Abidjan).
-        Cybersécurité, Big Data & IA, Réseaux, Développement web et design." />
+        <title>{TITLE}</title>
+        <meta name="description" content={DESC} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="author" content="AYAHOUE MAWUFLIMI ELIE" />
-        <meta name="keywords" content="Cybersécurité, Big Data & IA, Réseaux, Développement web et design à ESATIC, Abidjan, Côte d'Ivoire" />
-        <meta property="og:title" content="AMÉ TECH - Portfolio" />
-        <meta property="og:description" content="Cybersécurité, Big Data & IA, Réseaux, Développement web et design." />
-        <meta property="og:type" content="website" />
+        <meta property="og:title" content={TITLE} />
+        <meta property="og:description" content={DESC} />
+        <meta property="og:type" content="profile" />
+        <meta property="og:url" content="https://ametech25.github.io/ayahoueelie/" />
+        <meta property="og:image" content="https://ametech25.github.io/ayahoueelie/images/profil.jpg" />
+        <meta name="twitter:card" content="summary" />
       </Head>
-
-      {/* Sticky Navbar */}
       <Navbar />
-
-      {/* Page Sections — animations auto sur mobile */}
-      <MobilePage>
+      <main id="main">
         <Hero />
-        <About />
-        <Domains />
         <Projects />
+        <Credentials />
         <Skills />
-        <Contact />
-      </MobilePage>
-
-      <Footer />
+        <Parcours />
+        <Initiatives />
+      </main>
+      <Contact />
     </>
   );
 }

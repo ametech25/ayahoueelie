@@ -1,278 +1,76 @@
-@import url('https://fonts.googleapis.com/css2?family=Michroma&family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --blue: #0052FF;
-  --red: #FF073A;
-  --green: #006837;
-  --dark: #050505;
-}
-
-/* Smooth scroll behavior */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: #050505;
-}
-::-webkit-scrollbar-thumb {
-  background: #0052FF;
-  border-radius: 2px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #FF073A;
-}
-
-body {
-  background-color: #050505;
-  color: #ffffff;
-  font-family: 'Inter', sans-serif;
-  overflow-x: hidden;
-}
-
-/* Glitch effect */
-@keyframes glitch-1 {
-  0%, 100% { clip-path: inset(0 0 98% 0); transform: translate(-2px, 0); }
-  20% { clip-path: inset(20% 0 60% 0); transform: translate(2px, 0); }
-  40% { clip-path: inset(50% 0 30% 0); transform: translate(-2px, 0); }
-  60% { clip-path: inset(80% 0 5% 0); transform: translate(2px, 0); }
-  80% { clip-path: inset(10% 0 80% 0); transform: translate(-2px, 0); }
-}
-
-@keyframes glitch-2 {
-  0%, 100% { clip-path: inset(98% 0 0 0); transform: translate(2px, 0); }
-  20% { clip-path: inset(60% 0 20% 0); transform: translate(-2px, 0); }
-  40% { clip-path: inset(30% 0 50% 0); transform: translate(2px, 0); }
-  60% { clip-path: inset(5% 0 80% 0); transform: translate(-2px, 0); }
-  80% { clip-path: inset(80% 0 10% 0); transform: translate(2px, 0); }
-}
-
-.glitch {
-  position: relative;
-}
-
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.glitch::before {
-  color: #FF073A;
-  animation: glitch-1 3s infinite linear alternate-reverse;
-}
-
-.glitch::after {
-  color: #0052FF;
-  animation: glitch-2 3s infinite linear alternate-reverse;
-}
-
-/* Scan line effect */
-@keyframes scanline {
-  0% { top: -10%; }
-  100% { top: 110%; }
-}
-
-/* Noise texture overlay */
-.noise::after {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.015;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  z-index: 9999;
-}
-
-/* Cyber border animation */
-@keyframes borderPulse {
-  0%, 100% { border-color: rgba(0, 82, 255, 0.5); }
-  50% { border-color: rgba(0, 82, 255, 1); }
-}
-
-.cyber-border {
-  animation: borderPulse 2s ease-in-out infinite;
-}
-
-/* Text cursor blink */
-.cursor::after {
-  content: '_';
-  animation: blink 1s step-end infinite;
-  color: #0052FF;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* Grid background */
-.grid-bg {
-  background-image: 
-    linear-gradient(rgba(0, 82, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 82, 255, 0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-/* Glow effects */
-.glow-blue {
-  box-shadow: 0 0 20px rgba(0, 82, 255, 0.3), 0 0 60px rgba(0, 82, 255, 0.1);
-}
-
-.glow-red {
-  box-shadow: 0 0 20px rgba(255, 7, 58, 0.3), 0 0 60px rgba(255, 7, 58, 0.1);
-}
-
-.text-glow-blue {
-  text-shadow: 0 0 20px rgba(0, 82, 255, 0.8), 0 0 40px rgba(0, 82, 255, 0.4);
-}
-
-.text-glow-red {
-  text-shadow: 0 0 20px rgba(255, 7, 58, 0.8), 0 0 40px rgba(255, 7, 58, 0.4);
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #0052FF 0%, #FF073A 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Card hover line effect */
-.card-line::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #0052FF, transparent);
-  transform: scaleX(0);
-  transition: transform 0.3s ease;
-}
-
-.card-line:hover::before {
-  transform: scaleX(1);
-}
-
-/* Selection color */
-::selection {
-  background: rgba(0, 82, 255, 0.3);
-  color: #ffffff;
-}
-
-/* Chaînes WhatsApp — PNG + teinte blanche comme text-white/55 */
-.social-wa-channel-icon {
-  display: block;
-  width: 1.3rem;
-  height: 1.3rem;
-  min-width: 1.3rem;
-  min-height: 1.3rem;
-  flex-shrink: 0;
-  object-fit: contain;
-  filter: brightness(0) saturate(100%) invert(1);
-  opacity: 0.55;
-  transition: filter 0.3s ease, opacity 0.3s ease;
-}
-
-.group:hover .social-wa-channel-icon {
-  filter: none;
-  opacity: 1;
-}
-
-/* Mobile : fond animé + entrée des sections */
-.mobile-ambient-layer {
-  display: none;
-  pointer-events: none;
-}
-
-@media (max-width: 768px) {
-  .mobile-ambient-layer {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    background:
-      radial-gradient(ellipse 80% 50% at 20% 20%, rgba(0, 82, 255, 0.12), transparent 55%),
-      radial-gradient(ellipse 70% 45% at 80% 70%, rgba(255, 7, 58, 0.08), transparent 50%);
-    animation: ambientShift 12s ease-in-out infinite alternate;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
   }
-
-  .pointer-glow {
-    opacity: 1;
+  body {
+    @apply bg-white font-sans text-night antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: #66b2ff;
+    color: #07152e;
+  }
+  :focus-visible {
+    outline: 2px solid #0066cc;
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 
-/* Sections clés — animation auto mobile (visible même si Framer tarde) */
-html.is-mobile .mobile-stagger-root > section {
-  animation: mobileFadeUp 0.8s ease-out both;
-}
-
-html.is-mobile #hero { animation-delay: 0s; }
-html.is-mobile #about { animation-delay: 0.12s; }
-html.is-mobile #domains { animation-delay: 0.22s; }
-html.is-mobile #projects { animation-delay: 0.32s; }
-html.is-mobile #skills { animation-delay: 0.42s; }
-html.is-mobile #contact { animation-delay: 0.52s; }
-
-html.is-mobile footer {
-  animation: mobileFadeUp 0.75s ease-out 0.62s both;
-}
-
-/* Cartes / blocs internes — entrée décalée sur mobile */
-html.is-mobile #domains .card-line,
-html.is-mobile #projects .group,
-html.is-mobile #skills .grid > div,
-html.is-mobile #contact .grid > div {
-  animation: mobileFadeUp 0.55s ease-out both;
-}
-
-html.is-mobile #domains .card-line:nth-child(1) { animation-delay: 0.35s; }
-html.is-mobile #domains .card-line:nth-child(2) { animation-delay: 0.45s; }
-html.is-mobile #domains .card-line:nth-child(3) { animation-delay: 0.55s; }
-html.is-mobile #domains .card-line:nth-child(4) { animation-delay: 0.65s; }
-
-@keyframes mobileFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(32px);
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .section {
+    @apply py-20 sm:py-28;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-azur-deep;
+  }
+  .h2 {
+    @apply font-display text-2xl leading-tight tracking-tight text-night sm:text-[2rem];
+  }
+  .card {
+    @apply rounded-card border border-night/[0.08] bg-white shadow-soft;
+  }
+  .tag {
+    @apply inline-flex items-center rounded-full border border-night/10 bg-azur-pale/60 px-3 py-1 font-mono text-[12px] text-night/80;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-medium transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-azur-deep text-white hover:bg-night;
+  }
+  .btn-ghost {
+    @apply btn border border-night/15 bg-white text-night hover:border-azur-deep hover:text-azur-deep;
+  }
+  .link {
+    @apply font-medium text-azur-deep underline decoration-azur-deep/30 underline-offset-4 transition-colors hover:decoration-azur-deep;
   }
 }
 
-@keyframes ambientShift {
-  0% { transform: scale(1) translate(0, 0); }
-  100% { transform: scale(1.08) translate(-2%, 2%); }
+/* Grille réseau discrète (univers « réseaux » du brand book) */
+.bg-grid {
+  background-image: linear-gradient(rgba(0, 127, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 127, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mobile-ambient-layer,
-  html.is-mobile .mobile-stagger-root > section,
-  html.is-mobile footer,
-  html.is-mobile #domains .card-line,
-  html.is-mobile #projects .group,
-  html.is-mobile #skills .grid > div,
-  html.is-mobile #contact .grid > div {
-    animation: none !important;
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

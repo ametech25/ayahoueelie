@@ -1,196 +1,92 @@
-// components/Navbar.js
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/router";
-import SiteLogo from "@/components/SiteLogo";
+import { personalInfo } from "@/data/portfolioData";
+import { useAssetPath } from "@/hooks/useAssetPath";
+import { IconMenu, IconClose, IconDownload } from "@/components/Icons";
 
-const navLinks = [
-  { label: "Accueil", href: "/#hero" },
-  { label: "À propos", href: "/#about" },
-  { label: "Domaines", href: "/#domains" },
-  { label: "Projets", href: "/#projects" },
-  { label: "Compétences", href: "/#skills" },
-  { label: "Contact", href: "/#contact" },
+const links = [
+  { href: "#projets", label: "Projets" },
+  { href: "#certifications", label: "Certifications" },
+  { href: "#competences", label: "Compétences" },
+  { href: "#parcours", label: "Parcours" },
+  { href: "#initiatives", label: "Initiatives" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("hero");
+  const [open, setOpen] = useState(false);
+  const cv = useAssetPath(personalInfo.cvPath);
 
-  // Detect scroll for navbar background
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-
-      // Determine active section
-      const sections = navLinks.map((l) => l.href.replace("#", ""));
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && window.scrollY >= el.offsetTop - 100) {
-          setActiveSection(sections[i]);
-          break;
-        }
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const router = useRouter();
-
-  const handleNavClick = (href) => {
-    setMenuOpen(false);
-    if (href.startsWith("/#")) {
-      const targetId = href.replace("/", "");
-
-      // Si on est déjà sur la page d'accueil, faire un scroll smooth
-      if (router.pathname === "/") {
-        const target = document.querySelector(targetId);
-        if (target) {
-          target.scrollIntoView({ behavior: "smooth" });
-        }
-      } else {
-        // Sinon, forcer la navigation vers la page d'accueil avec l'ancre
-        router.push(href);
-      }
-    } else {
-      router.push(href);
-    }
-  };
-
   return (
-    <>
-      <motion.nav
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
-          ? "bg-[#050505]/95 backdrop-blur-md border-b border-[#0052FF]/20"
-          : "bg-transparent"
-          }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          {/* Logo */}
-          <Link
-            href="/"
-            onClick={(e) => {
-              if (router.pathname === "/") {
-                e.preventDefault(); handleNavClick("/#hero");
-              }
-            }}
-            className="flex items-center gap-3 group"
-          >
-            <motion.div whileHover={{ scale: 1.05 }}>
-              <SiteLogo className="w-11 h-11 sm:w-12 sm:h-12 object-contain" />
-            </motion.div>
-          </Link>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open ? "border-b border-night/[0.08] bg-white/90 backdrop-blur-md" : "bg-transparent"
+      }`}
+    >
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
+        Aller au contenu
+      </a>
+      <nav className="container-site flex h-[72px] items-center justify-between" aria-label="Navigation principale">
+        <Link href="/" className="flex items-baseline gap-2 font-display text-[13px] tracking-[0.12em] text-night">
+          ÉLIE <span className="text-azur">AYAHOUÉ</span>
+        </Link>
 
-          {/* Desktop Nav */}
-          <ul className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href.replace("#", "");
-              return (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                    className={`font-mono text-sm tracking-wider transition-all duration-300 relative group ${isActive ? "text-[#0052FF]" : "text-white/60 hover:text-white"
-                      }`}
-                  >
-                    {link.label}
-                    {/* Active/hover underline */}
-                    <span
-                      className={`absolute -bottom-1 left-0 h-px bg-[#0052FF] transition-all duration-300 ${isActive ? "w-full" : "w-0 group-hover:w-full"
-                        }`}
-                    />
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+        <ul className="hidden items-center gap-7 lg:flex">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} className="text-[15px] text-night/70 transition-colors hover:text-azur-deep">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-          {/* CTA Buttons */}
-          <div className="hidden md:flex items-center gap-4">
-            <Link
-              href="/cv"
-              className="px-5 py-2 border border-[#FF073A] text-[#FF073A] font-mono text-sm tracking-wider hover:bg-[#FF073A] hover:text-white transition-all duration-300"
-            >
-              Mon CV
-            </Link>
-            <motion.a
-              href="/#contact"
-              onClick={(e) => { e.preventDefault(); handleNavClick("/#contact"); }}
-              className="flex items-center gap-2 px-5 py-2 border border-[#0052FF] text-[#0052FF] font-mono text-sm tracking-wider hover:bg-[#0052FF] hover:text-white transition-all duration-300"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <span className="text-[#FF073A]">&gt;_</span> Contact
-            </motion.a>
-          </div>
-
-          {/* Mobile hamburger */}
+        <div className="flex items-center gap-2">
+          <a href={cv} target="_blank" rel="noopener noreferrer" className="btn-primary hidden !py-2.5 sm:inline-flex">
+            <IconDownload width={18} height={18} /> CV
+          </a>
           <button
-            className="md:hidden flex flex-col gap-1.5 group"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            type="button"
+            className="rounded-full p-2.5 text-night lg:hidden"
+            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
           >
-            <span className={`block w-6 h-px bg-white transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
-            <span className={`block w-4 h-px bg-[#0052FF] transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`} />
-            <span className={`block w-6 h-px bg-white transition-all duration-300 ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+            {open ? <IconClose /> : <IconMenu />}
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed inset-0 z-40 bg-[#050505]/98 backdrop-blur-md flex flex-col items-center justify-center gap-8 md:hidden"
-          >
-            {navLinks.map((link, i) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                className="font-michroma text-2xl text-white hover:text-[#0052FF] transition-colors tracking-widest"
-              >
-                <motion.span
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.07 }}
+      {open && (
+        <div className="container-site pb-6 lg:hidden">
+          <ul className="flex flex-col gap-1">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-3 py-3 text-night/80 hover:bg-azur-pale"
                 >
-                  {link.label}
-                </motion.span>
-              </a>
+                  {l.label}
+                </a>
+              </li>
             ))}
-
-            <Link
-              href="/cv"
-              onClick={() => setMenuOpen(false)}
-              className="font-michroma text-2xl text-[#FF073A] hover:text-white transition-colors tracking-widest mt-4"
-            >
-              <motion.span
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: navLinks.length * 0.07 }}
-              >
-                MON CV
-              </motion.span>
-            </Link>
-
-            {/* Decorative element */}
-            <div className="absolute bottom-10 font-mono text-xs text-white/20 tracking-widest">
-              © 2026 AMÉ TECH
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+            <li className="pt-2 sm:hidden">
+              <a href={cv} target="_blank" rel="noopener noreferrer" className="btn-primary w-full">
+                <IconDownload width={18} height={18} /> Télécharger mon CV
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
+    </header>
   );
 }

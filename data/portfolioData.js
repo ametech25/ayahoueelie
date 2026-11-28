@@ -1,397 +1,261 @@
 // data/portfolioData.js
+// ─── SOURCE UNIQUE DE DONNÉES ─────────────────────────────────────────────────
+// Règle : rien n'apparaît ici sans preuve (CV, projet, badge). Si une info n'est
+// pas vérifiable, elle va dans "nextSteps" ou n'apparaît pas.
+// Synchronisé avec : public/pdf/CV_AYAHOUE_ELIE_CYBERSECURITE.pdf (nov. 2026)
 
-// ─── SOURCE UNIQUE DE DONNÉES — SYNCHRONISÉE AVEC LE CV ───────────────────────
 export const personalInfo = {
-  name: "AYAHOUE MAWUFLIMI ELIE",
-  brand: "AYAHOUE MAWUFLIMI ELIE",
-  profileImage: "/images/profil.svg",
-  title: "AYAHOUE MAWUFLIMI ELIE",
-  tagline: "Étudiant Cybersécurité & IA | ESATIC à Abidjan",
-  description:
-    "Étudiant en Licence 2 Cybersécurité et Intelligence Artificielle à l'ESATIC (Abidjan) et surnommé AMÉ TECH, je suis animé par une passion profonde pour l'architecture des réseaux et la sécurisation des systèmes. À l'intersection des infrastructures réseaux, de la cybersécurité, du développement web et du design graphique, je vois chaque projet comme un terrain d'exploration et une opportunité d'apporter des solutions concrètes à des problèmes réels. Pour moi, la tech ne se limite pas aux lignes de code ou aux routeurs ; c'est un levier puissant pour impacter positivement notre environnement, protéger les écosystèmes critiques et concevoir des expériences à la fois hautement sécurisées et visuellement impactantes.",
-  motto: ">_ Chaque ligne de code, chaque design, chaque projet est une réponse à un problème réel.",
-  email: "ametech06@gmail.com",
-  phone: "+225 07 07 61 20 92",
-  whatsapp: "2250707612092",
+  firstName: "Élie",
+  lastName: "AYAHOUÉ",
+  fullName: "Mawuflimi Élie AYAHOUÉ",
+  role: "Étudiant en Cybersécurité & Intelligence Artificielle",
+  school: "ESATIC · Licence 3 CSIA",
   location: "Abidjan, Côte d'Ivoire",
-  nationality: "Ivoirienne",
-  age: "20 ans",
-  maritalStatus: "Célibataire",
-  portfolio: "ametech.com",
-  stats: [
-    { value: "3+", label: "Projets" },
-    { value: "4", label: "Domaines" },
-    { value: "2026", label: "Vision" },
-  ],
-  aboutStats: [
-    { label: "Cyber & Réseaux", pct: 75 },
-    { label: "Big Data & IA", pct: 65 },
-    { label: "Développement", pct: 80 },
-    { label: "Design", pct: 85 },
-  ],
+  headline: "Sécurité applicative aujourd'hui, sécurité Cloud demain.",
+  pitch:
+    "Étudiant en Licence 3 Cybersécurité et IA à l'ESATIC, je me forme au test d'intrusion web et à la sécurité des réseaux, avec un cap clair : la sécurité des infrastructures Cloud. Je recherche un stage en cybersécurité pour mettre ces bases à l'épreuve du terrain.",
+  availability: "Ouvert aux stages en cybersécurité",
+  profileImage: "/images/profil.jpg",
+  email: "ametech06@gmail.com",
+  whatsapp: "2250707612092",
+  linkedin: "https://www.linkedin.com/in/ayahoueelie",
+  github: "https://github.com/ametech25",
+  cvPath: "/pdf/CV_AYAHOUE_ELIE_CYBERSECURITE.pdf",
 };
 
-// ─── DONNÉES BRUTES DU CV (utilisées par la page /cv) ─────────────────────────
-export const cvData = {
-  savoirFaire: [
-    "Résolution de problèmes complexes",
-    "Adaptabilité & apprentissage rapide",
-    "Collaboration en équipe distribuée",
-    "Gestion de projet & autonomie",
-    "Communication technique & pédagogique",
-  ],
-  interests: "Design - football - recherches",
-  formations: [
-    "BEPC 2021 — Collège La Fayette",
-    "BAC C 2024 — Lycée Municipal Yakassé-Attobrou",
-    "Licence 2 Cybersécurité & IA 2026 — ESATIC",
-    "Certificat CISCO CCNA 1&2 — en cours",
-  ],
-  logiciels: [
-    "HTML / CSS / JS / PHP / Python",
-    "Django / Laravel",
-    "Packet Tracer",
-    "Kali Linux",
-    "Photoshop / Illustrator / Canva",
-  ],
-  experiences: [
-    "APP1 — Lutter contre la pollution (2025, en groupe)",
-    "APP2 — Application linguistique (2026, en groupe)",
-    "Stage en maintenance informatique — 2 mois (2025) chez Perfect Group",
-    "Membre de la com. du conseil estudiantin de l'ESATIC (2025–2026)",
-    "Délégué Licence 2 — ESATIC",
-  ],
-  langues: ["Français", "Anglais"],
-};
-
-// ─── FORMATION (timeline sur le site) ─────────────────────────────────────────
-export const education = [
+// ─── TRAJECTOIRE ──────────────────────────────────────────────────────────────
+export const trajectory = [
   {
-    period: "En cours",
-    degree: "Certificat CISCO CCNA 1 & 2",
-    school: "CISCO Networking Academy",
-    location: "En ligne",
-    description: "Formation aux fondamentaux des réseaux informatiques, routage et commutation.",
-    color: "#0052FF",
+    step: "01",
+    label: "Fondations",
+    title: "Réseaux & systèmes",
+    text: "TCP/IP, modèle OSI, VLAN et routage sous Cisco Packet Tracer, Linux et Windows. Parcours Cisco NetAcad en cours.",
+    state: "acquis",
   },
   {
-    period: "2026",
-    degree: "Licence 2 — Cybersécurité & IA",
-    school: "ESATIC",
-    location: "Abidjan, Côte d'Ivoire",
-    description: "Formation en réseaux, sécurité informatique, intelligence artificielle et développement logiciel.",
-    color: "#0052FF",
+    step: "02",
+    label: "Aujourd'hui",
+    title: "Sécurité applicative",
+    text: "Tests d'intrusion web en laboratoire (OWASP ZAP, WebGoat) : injections SQL, XSS, analyse de sessions. Référentiel OWASP Top 10.",
+    state: "en cours",
+  },
+  {
+    step: "03",
+    label: "Cap",
+    title: "Sécurité Cloud",
+    text: "IAM, architectures sécurisées et gouvernance des environnements Azure, AWS et OCI. Premiers modules suivis, labs à documenter.",
+    state: "objectif",
+  },
+];
+
+// ─── PROJETS (format étude de cas) ────────────────────────────────────────────
+export const projects = [
+  {
+    id: "waveguard",
+    code: "APP · 2026–2027",
+    title: "WaveGuard — VigieCrue",
+    summary:
+      "Solution numérique de prévention et de gestion des risques d'inondation en Côte d'Ivoire, conçue dans le cadre de l'Apprentissage Par Projet de l'ESATIC.",
+    role: "Chef d'équipe",
+    contributions: [
+      "Coordination de l'équipe, répartition des tâches et suivi de l'avancement",
+    ],
+    stack: ["Gestion de projet", "Maquettage", "Cloud", "Sécurité"],
+    status: "En cours",
+    note: "Architecture et résultats publiés à la livraison du projet.",
+    link: null,
+  },
+  {
+    id: "appsec-lab",
+    code: "LAB · 2026",
+    title: "Lab AppSec — OWASP WebGoat",
+    summary:
+      "Exploitation contrôlée de vulnérabilités web dans un environnement volontairement vulnérable, puis analyse des correctifs.",
+    role: "Projet personnel",
+    contributions: [
+      "Injections SQL et XSS reproduites et expliquées",
+      "Interception et analyse du trafic avec OWASP ZAP (sessions, cookies)",
+    ],
+    stack: ["Kali Linux", "OWASP ZAP", "WebGoat", "OWASP Top 10"],
+    status: "Write-up en préparation",
+    note: "Le write-up détaillera pour chaque faille : cause, impact et correction côté serveur.",
+    link: null,
+  },
+  {
+    id: "eburni-kan",
+    code: "APP 2 · janv.–mai 2026",
+    title: "EBURNI-KAN",
+    summary:
+      "Application mobile d'apprentissage des langues ivoiriennes (dioula, baoulé), réalisée en équipe.",
+    role: "Frontend & interface",
+    contributions: [
+      "Conception de l'interface et intégration du frontend",
+      "Validation des formulaires et attention portée aux entrées utilisateur",
+    ],
+    stack: ["HTML/CSS", "JavaScript", "TypeScript"],
+    status: "Terminé",
+    lesson:
+      "La validation côté client améliore l'expérience mais ne protège rien : un attaquant la contourne en une requête. La sécurité se joue côté serveur (validation, encodage en sortie).",
+    link: null,
+  },
+  {
+    id: "tit",
+    code: "APP 1 · janv.–mai 2025",
+    title: "T.IT",
+    summary:
+      "Application web de sensibilisation au développement durable : mesurer, suivre et réduire son empreinte écologique.",
+    role: "Frontend & interface",
+    contributions: ["Conception de l'interface et intégration du frontend"],
+    stack: ["HTML/CSS", "JavaScript"],
+    status: "Terminé",
+    link: "http://ange-maker533.github.io/",
+    linkLabel: "Voir le site de l'équipe",
+  },
+];
+
+// ─── CERTIFICATIONS & FORMATIONS ──────────────────────────────────────────────
+// "obtenu" = badge vérifiable ; "suivi" = module de formation (pas une certification)
+export const credentials = {
+  obtained: [
+    { name: "Introduction to Cybersecurity", issuer: "Cisco Networking Academy", year: "2026", kind: "Badge" },
+    { name: "CCNA v7 — Introduction to Networks", issuer: "Cisco Networking Academy", year: "2026", kind: "Cours 1/3" },
+    { name: "Python Essentials 1", issuer: "Cisco Networking Academy", year: "2026", kind: "Badge" },
+    { name: "Décrire les concepts cloud", issuer: "Microsoft Learn · parcours AZ-900", year: "2026", kind: "Module" },
+  ],
+  next: [
+    { name: "CCNA v7 — SRWE & ENSA", issuer: "Cisco Networking Academy", target: "Fin du parcours CCNA" },
+    { name: "Microsoft Azure Fundamentals (AZ-900)", issuer: "Microsoft", target: "Première certification Cloud" },
+    { name: "AWS Cloud Practitioner / OCI Foundations", issuer: "AWS · Oracle", target: "Ouverture multi-cloud" },
+  ],
+};
+
+// ─── COMPÉTENCES PAR NIVEAU RÉEL ──────────────────────────────────────────────
+export const skillLevels = [
+  {
+    level: "Pratiqué",
+    hint: "Utilisé en lab, en projet ou en stage",
+    groups: [
+      { name: "Sécurité offensive", items: ["Kali Linux", "Nmap", "OWASP ZAP", "WebGoat", "Wireshark"] },
+      { name: "Réseaux", items: ["Cisco Packet Tracer", "VLAN", "Routage", "TCP/IP"] },
+      { name: "Dev & outils", items: ["Python", "HTML/CSS", "JavaScript", "Git/GitHub"] },
+      { name: "Support", items: ["Windows 10/11", "Diagnostic matériel"] },
+    ],
+  },
+  {
+    level: "Bases",
+    hint: "Étudié en cours, à consolider par la pratique",
+    groups: [
+      { name: "Sécurité", items: ["OWASP Top 10", "Analyse des risques", "Cryptographie", "Pare-feu", "IDS/IPS"] },
+      { name: "Systèmes & données", items: ["Linux", "Windows Server", "SQL/MySQL", "PHP", "TypeScript", "Pandas"] },
+    ],
+  },
+  {
+    level: "En apprentissage",
+    hint: "Le cap : sécurité Cloud",
+    groups: [{ name: "Cloud", items: ["Concepts Cloud", "IAM", "Microsoft Azure", "AWS", "Oracle Cloud (OCI)"] }],
+  },
+];
+
+// ─── PARCOURS ─────────────────────────────────────────────────────────────────
+export const education = [
+  {
+    period: "2024 — 2027",
+    title: "Licence Cybersécurité & Intelligence Artificielle (CSIA)",
+    org: "ESATIC — École Supérieure Africaine des TIC, Abidjan",
+    detail: "En 3ᵉ année. Réseaux, sécurité des systèmes, hacking éthique, sécurité Cloud, IA.",
+    current: true,
   },
   {
     period: "2024",
-    degree: "Baccalauréat Série C",
-    school: "Lycée Municipal Yakassé-Attobrou",
-    location: "Côte d'Ivoire",
-    description: "Série scientifique — Mathématiques, physique-chimie. Mention obtenue.",
-    color: "#006837",
-  },
-  {
-    period: "2021",
-    degree: "BEPC",
-    school: "Collège La Fayette",
-    location: "Côte d'Ivoire",
-    description: "Brevet d'études du premier cycle — fin de collège.",
-    color: "#006837",
+    title: "Baccalauréat série C",
+    org: "Lycée Municipal Yakassé-Attobrou",
+    detail: "Mathématiques et sciences physiques.",
   },
 ];
 
-// ─── EXPÉRIENCE PROFESSIONNELLE & ASSOCIATIVE ─────────────────────────────────
 export const experience = [
   {
-    id: "EXP-001",
-    title: "Stage en maintenance informatique",
-    company: "Perfect Group",
-    location: "Abidjan",
-    period: "2025 — 2 mois",
-    badge: "Stage",
-    badgeColor: "#0052FF",
-    desc: "Maintenance préventive et corrective, gestion de parc informatique et support technique aux utilisateurs.",
+    period: "Juil. — août 2025",
+    title: "Stagiaire technicien informatique",
+    org: "Perfeckt Group, Abidjan",
     tasks: [
-      "Diagnostic et réparation de matériel informatique",
-      "Installation et configuration de systèmes d'exploitation",
-      "Support utilisateurs et résolution d'incidents",
-    ],
-  },
-  {
-    id: "EXP-002",
-    title: "Délégué de CLASSE",
-    company: "CSIA Licence 2",
-    location: "Abidjan",
-    period: "2025 – 2026",
-    badge: "Représentation",
-    badgeColor: "#006837",
-    desc: "Représentant officiel de la filière CSIA Licence 2 auprès de l'administration de l'ESATIC.",
-    tasks: [
-      "Liaison entre étudiants et administration",
-      "Organisation et coordination de réunions de promotion",
-      "Défense des intérêts et droits des étudiants",
-    ],
-  },
-  {
-    id: "EXP-003",
-    title: "Membre du conseil estudiantin",
-    company: "ESATIC",
-    location: "Abidjan",
-    period: "2025 – 2026",
-    badge: "Associatif",
-    badgeColor: "#FF073A",
-    desc: "Membre actif de la commission du conseil estudiantin, participation à l'organisation de la vie étudiante.",
-    tasks: [
-      "Organisation d'événements étudiants",
-      "Gestion de la communication interne",
-      "Coordination des activités parascolaires",
+      "Diagnostic et résolution de pannes matérielles et logicielles sur plus de 10 postes",
+      "Installation et configuration de Windows 10/11 et des logiciels ; support aux utilisateurs",
     ],
   },
 ];
 
-// ─── PROJETS ──────────────────────────────────────────────────────────────────
-export const keyProjects = [
+export const languages = [
+  { name: "Français", level: "Langue maternelle" },
+  { name: "Anglais", level: "B1 — en progression (anglais technique)" },
+];
+
+// ─── INITIATIVES & ENGAGEMENTS ────────────────────────────────────────────────
+export const initiatives = [
   {
-    id: "PRJ-001",
-    title: "APP1 : Sensibilisation au développement durable",
-    subtitle: "Application web de sensibilisation écologique — travail en groupe",
-    year: "2025",
-    highlight: "Environnement",
-    team: "Travail en groupe",
-    desc: "Projet collectif ESATIC : application web permettant aux utilisateurs de mesurer, suivre et réduire leur empreinte écologique. Interface intuitive avec tableaux de bord personnalisés et conseils d'action.",
-    tags: ["HTML/CSS", "JavaScript", "PHP", "Python"],
-    tech: ["Web"],
-    impact: "Sensibilisation et action écologique via le numérique.",
-    status: "Terminé",
-    statusColor: "#006837",
-    link: "http://ange-maker533.github.io/",
+    title: "AMÉ TECH",
+    role: "Fondateur",
+    text: "Média de veille et de vulgarisation technologique : cybersécurité, Cloud, IA, réseaux. Plus de 1 000 abonnés sur la chaîne WhatsApp.",
+    link: "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a",
+    linkLabel: "Voir la chaîne",
   },
   {
-    id: "PRJ-002",
-    title: "APP2 : Application linguistique",
-    subtitle: "Outil d'apprentissage et de traduction intelligent — travail en groupe",
-    year: "2026",
-    highlight: "IA & Langues",
-    team: "Travail en groupe",
-    desc: "Projet collectif ESATIC : application d'apprentissage des langues et de traduction utilisant l'IA pour offrir une expérience personnalisée, avec analyse des progrès et exercices adaptatifs.",
-    tags: ["Python", "Django", "IA", "NLP"],
-    tech: ["Web", "IA"],
-    impact: "Apprentissage linguistique personnalisé par l'IA.",
-    status: "En cours",
-    statusColor: "#0052FF",
-    link: null,
+    title: "Délégué de classe",
+    role: "Licence 2 & 3 CSIA · 2025 — présent",
+    text: "Interface entre la promotion et l'administration de l'ESATIC.",
+  },
+  {
+    title: "Club Communication Digitale",
+    role: "Responsable communication · 2025 — présent",
+    text: "Pilotage de la communication du club et coordination des équipes graphisme et vidéo.",
+  },
+  {
+    title: "Association des Étudiants de l'ESATIC",
+    role: "Membre de la communication · 2025 — présent",
+    text: "Communication du bureau et des événements étudiants.",
   },
 ];
 
-// ─── DOMAINES D'EXPERTISE ─────────────────────────────────────────────────────
-export const domains = [
+export const behanceProjects = [
   {
-    id: "01",
-    title: "Cybersécurité & Réseaux",
-    desc: "Analyse de vulnérabilités, sécurisation d'infrastructures, architecture et configuration de réseaux avec Packet Tracer, CISCO CCNA et environnements Kali Linux.",
-    color: "#FF073A",
-    tags: ["Kali Linux", "Réseaux", "CISCO CCNA", "Packet Tracer"],
+    title: "Quelques projets 2026",
+    href: "https://www.behance.net/gallery/258470169/QUELQUES-PROJETS-2026-%28Vacances-Mi-Novembre%29",
   },
   {
-    id: "02",
-    title: "Big Data & IA",
-    desc: "Traitement et analyse de données massives avec l'écosystème Hadoop, authentification Kerberos, et intégration de solutions d'IA (machine learning, NLP) en Python.",
-    color: "#006837",
-    tags: ["Hadoop", "Kerberos", "Machine Learning", "NLP", "Python"],
-  },
-  {
-    id: "03",
-    title: "Développement Web",
-    desc: "Conception et développement d'applications web modernes, responsives et performantes avec HTML, CSS, JavaScript, PHP, Python et les frameworks Django & Laravel.",
-    color: "#0052FF",
-    tags: ["HTML/CSS", "JavaScript", "PHP", "Django", "Laravel"],
-  },
-  {
-    id: "04",
-    title: "Design Visuel",
-    desc: "Création d'identités visuelles, UI/UX design et production graphique avec Photoshop, Illustrator et Canva pour des rendus professionnels et impactants.",
-    color: "#0052FF",
-    tags: ["Photoshop", "Illustrator", "Canva", "UI/UX"],
+    title: "Mes premiers pas en design",
+    href: "https://www.behance.net/gallery/258469495/MES-PREMIERS-PAS-EN-DESIGN",
   },
 ];
 
-// ─── COMPÉTENCES TECHNIQUES ───────────────────────────────────────────────────
-export const skillCategories = [
-  {
-    category: "Cybersécurité & Réseaux",
-    color: "#FF073A",
-    skills: [
-      { name: "Kali Linux", level: 75 },
-      { name: "Packet Tracer", level: 70 },
-      { name: "CISCO CCNA 1", level: 100 },
-    ],
-  },
-  {
-    category: "Big Data & IA",
-    color: "#006837",
-    skills: [
-      { name: "Hadoop", level: 65 },
-      { name: "Kerberos", level: 60 }
-    ],
-  },
-  {
-    category: "Développement & Programmation",
-    color: "#0052FF",
-    skills: [
-      { name: "HTML / CSS / JavaScript", level: 85 },
-      { name: "Python", level: 80 },
-      { name: "PHP", level: 75 },
-      { name: "Django / Laravel", level: 70 },
-    ],
-  },
-  {
-    category: "Design & Outils Créatifs",
-    color: "#0052FF",
-    skills: [
-      { name: "Photoshop / Illustrator", level: 85 },
-      { name: "Canva", level: 90 },
-    ],
-  },
+export const events = [
+  "French Tech Abidjan Forum",
+  "Lancement d'AMBRA Cloud — Abidjan",
+  "Vibeathon Côte d'Ivoire",
+  "Digital Rights Academy — Zambie",
 ];
 
-// ─── BADGES TECHNOS (section compétences) ─────────────────────────────────────
-export const allBadges = [
-  // Cybersécurité & Réseaux
-  "Kali Linux", "Packet Tracer", "CISCO CCNA", "Réseaux",
-  // Big Data & IA
-  "Hadoop", "Kerberos",
-  // Développement
-  "HTML/CSS", "JavaScript", "PHP", "MySQL", "Python", "Django", "Laravel",
-  // Design
-  "Photoshop", "Illustrator", "Canva", "UI/UX",
-  // Outils
-  "Git", "VS Code",
+export const ameTechLinks = [
+  { label: "WhatsApp", href: "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a" },
+  { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61578594366189" },
+  { label: "Instagram", href: "https://www.instagram.com/ame_tech25" },
+  { label: "TikTok", href: "https://www.tiktok.com/@ame_tech25" },
+  { label: "X", href: "https://x.com/ame_tech25" },
+  { label: "YouTube", href: "https://youtube.com/@ame_tech25" },
 ];
 
-export const projects = keyProjects;
-
-/** Numéro WhatsApp au format international (ex. 2250701020304) */
-export function getWhatsAppNumber() {
-  const source = personalInfo.whatsapp || personalInfo.phone;
-  let digits = source.replace(/\D/g, "");
-  if (digits.startsWith("0") && digits.length === 10) {
-    digits = `225${digits.slice(1)}`;
-  }
-  return digits;
-}
-
-export function buildMailBody({ name, email, message }) {
-  return `Nom : ${name}\nEmail : ${email}\n\n${message}`;
-}
-
-export function buildMailtoUrl({ name, email, message }) {
-  const subject = encodeURIComponent(`Message de ${name} via AMÉ TECH Portfolio`);
-  const body = encodeURIComponent(buildMailBody({ name, email, message }));
-  return `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
-}
-
-export function buildGmailUrl({ name, email, message }) {
-  const subject = encodeURIComponent(`Message de ${name} via AMÉ TECH Portfolio`);
-  const body = encodeURIComponent(buildMailBody({ name, email, message }));
-  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}&su=${subject}&body=${body}`;
-}
-
-export const WHATSAPP_CHANNEL_URL =
-  "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a";
-
-export const socialLinks = [
-  {
-    id: "whatsapp",
-    label: "Chaîne WhatsApp",
-    href: WHATSAPP_CHANNEL_URL,
-    color: "#25D366",
-  },
-  {
-    id: "facebook",
-    label: "Facebook",
-    href: "https://www.facebook.com/profile.php?id=61578594366189",
-    color: "#1877F2",
-  },
-  {
-    id: "telegram",
-    label: "Telegram",
-    href: "https://t.me/ame_tech25",
-    color: "#26A5E4",
-  },
-  {
-    id: "instagram",
-    label: "Instagram",
-    href: "https://www.instagram.com/ame_tech25",
-    color: "#E4405F",
-  },
-  {
-    id: "youtube",
-    label: "YouTube",
-    href: "https://youtube.com/@ame_tech25",
-    color: "#FF0000",
-  },
-];
-
-export const footerSocialLinks = [
-  ...socialLinks,
-  {
-    id: "x",
-    label: "X",
-    href: "https://x.com/ame_tech25",
-    color: "#ffffff",
-  },
-  {
-    id: "tiktok",
-    label: "TikTok",
-    href: "https://www.tiktok.com/@ame_tech25",
-    color: "#00f2ea",
-  },
-  {
-    id: "threads",
-    label: "Threads",
-    href: "https://www.threads.net/@ame_tech25",
-    color: "#ffffff",
-  },
-];
-
-// ─── RÉALISATIONS VISUELLES (Extensions synchronisées en .webp) ─────────────────
+// ─── CRÉATIONS (sélection : tech, ESATIC, institutionnel) ─────────────────────
 export const visualCreations = [
-  { id: "CREA-001", title: "TAG de photo", image: "/images/affiches/1.webp", category: "Institutionnel" },
-  { id: "CREA-002", title: "Offre Service Impression", image: "/images/affiches/2.webp", category: "Commercial" },
-  { id: "CREA-003", title: "Theme événementielles", image: "/images/affiches/3.webp", category: "Institutionnel" },
-  { id: "CREA-004", title: "Affiche de priere", image: "/images/affiches/4.webp", category: "Événementiel" },
-  { id: "CREA-005", title: "Teasing Jour J-02", image: "/images/affiches/5.webp", category: "Teasing" },
-  { id: "CREA-006", title: "Affiche Évangélisation", image: "/images/affiches/6.webp", category: "Événementiel" },
-  { id: "CREA-007", title: "Dépliant Journée carrière Face A", image: "/images/affiches/7.webp", category: "Édition" },
-  { id: "CREA-008", title: "Dépliant Journée carrière Face B", image: "/images/affiches/8.webp", category: "Édition" },
-  { id: "CREA-009", title: "Affiche d'Eglise 'Allons en Galilée'", image: "/images/affiches/9.webp", category: "Événementiel" },
-  { id: "CREA-010", title: "Au revoir de nos parrains", image: "/images/affiches/10.webp", category: "Événementiel" },
-  { id: "CREA-011", title: "Teasing Jour J-31", image: "/images/affiches/11.webp", category: "Teasing" },
-  { id: "CREA-012", title: "Affiche La Nuit de l'Apothéose", image: "/images/affiches/12.webp", category: "Événementiel" },
-  { id: "CREA-013", title: "Affiche Panel Professionnel", image: "/images/affiches/13.webp", category: "Conférence" },
-  { id: "CREA-014", title: "Affiche de prière GEEAD", image: "/images/affiches/14.webp", category: "Événementiel" },
-  { id: "CREA-015", title: "Affiche Célébration Pâques", image: "/images/affiches/15.webp", category: "Événementiel" },
-  { id: "CREA-016", title: "Formation Entreprendre dans l'Agriculture", image: "/images/affiches/16.webp", category: "Formation" },
-  { id: "CREA-017", title: "AME TECH félicite N'GORAN MARIE LAURE - UNJCI", image: "/images/affiches/17.webp", category: "Institutionnel" },
-  { id: "CREA-018", title: "GEEAD RAD félicite N'GORAN MARIE LAURE - UNJCI", image: "/images/affiches/18.webp", category: "Événementiel" },
-  { id: "CREA-019", title: "Le C2E soutient la communauté Catholique - Jardin des Oliviers", image: "/images/affiches/19.webp", category: "Événementiel" },
-  { id: "CREA-020", title: "Conférence-Formation Nationale Jeunesse Sécurité et Intégrité", image: "/images/affiches/20.webp", category: "Formation" },
-  { id: "CREA-021", title: "Semaine de Pâques - Assiié-Orié - Pâques ma victoire", image: "/images/affiches/21.webp", category: "Événementiel" },
-  { id: "CREA-022", title: "IT CONNECT - Jour J-10", image: "/images/affiches/22.webp", category: "Teasing" },
-  { id: "CREA-023", title: "La Nuit Apothéose 2026 - MERCI pour votre présence", image: "/images/affiches/23.webp", category: "Événementiel" },
-  { id: "CREA-024", title: "Joyeux Anniversaire Noura Grace N'GUESSAN - DRIBLE-PARADIGM INITIATIVE CIV YOUTH", image: "/images/affiches/24.webp", category: "Personnel" },
-  { id: "CREA-025", title: "Futurs Bacheliers ? Intégration Médecine 2026-2027", image: "/images/affiches/25.webp", category: "Formation" },
-  { id: "CREA-026", title: "Atelier Sensibilisation aux Droits Numériques - Paradigm Initiative", image: "/images/affiches/26.webp", category: "Formation" },
-  { id: "CREA-027", title: "Atelier Sensibilisation aux Droits Numériques - Bientôt les inscriptions", image: "/images/affiches/27.webp", category: "Formation" },
-  { id: "CREA-028", title: "Dress Code Tout Blanc - S2C Celebration 4 (Homme)", image: "/images/affiches/28.webp", category: "Événementiel" },
-  { id: "CREA-029", title: "Dress Code Tout Blanc - S2C Celebration 4 (Femme)", image: "/images/affiches/29.webp", category: "Événementiel" },
-  { id: "CREA-030", title: "Dress Code Tout Blanc - S2C Celebration 4 (Groupe)", image: "/images/affiches/30.webp", category: "Événementiel" },
-  { id: "CREA-031", title: "Dons aux Orphelins - ACE La Nuit Apothéose 2026", image: "/images/affiches/31.webp", category: "Événementiel" },
-  { id: "CREA-032", title: "Conférence Professionnelle - Mme TIEHOUO BROU - Les métiers de l'IT", image: "/images/affiches/32.webp", category: "Conférence" },
-  { id: "CREA-033", title: "Bonne Chance à Tous Nos Bacheliers 2026 - GEEAD", image: "/images/affiches/33.webp", category: "Événementiel" },
-  { id: "CREA-034", title: "La Nuit Apothéose 2026 - STARK2", image: "/images/affiches/34.webp", category: "Événementiel" },
-  { id: "CREA-035", title: "AFFICHE OFFICIELLE de La Nuit l'Apothéose 2026 - SHIFT", image: "/images/affiches/35.webp", category: "Événementiel" },
-  { id: "CREA-036", title: "Notre Cellule du Jeudi - ACE", image: "/images/affiches/36.webp", category: "Événementiel" },
-  { id: "CREA-037", title: "Moins 02 Jours - Apothéose 2026", image: "/images/affiches/37.webp", category: "Teasing" },
-  { id: "CREA-038", title: "Merci d'avoir participé au S2C4", image: "/images/affiches/MERCI_S2C4.webp", category: "Événementiel" },
+  { id: "c1", title: "Semaine de l'Innovation — affiche thème", image: "/images/affiches/3.webp", category: "Événement tech" },
+  { id: "c2", title: "Semaine de l'Innovation — teasing J-2", image: "/images/affiches/5.webp", category: "Événement tech" },
+  { id: "c3", title: "IT Connect — teasing J-10", image: "/images/affiches/22.webp", category: "Événement tech" },
+  { id: "c4", title: "Panel professionnel — IT Connect", image: "/images/affiches/13.webp", category: "Conférence" },
+  { id: "c5", title: "Conférence « Les métiers de l'IT en 2026 »", image: "/images/affiches/32.webp", category: "Conférence" },
+  { id: "c6", title: "Jeunesse, sécurité et intégrité — cybercriminalité", image: "/images/affiches/20.webp", category: "Sensibilisation" },
+  { id: "c7", title: "Atelier droits numériques — Paradigm Initiative", image: "/images/affiches/26.webp", category: "Sensibilisation" },
+  { id: "c8", title: "Dépliant Journée carrière — recto", image: "/images/affiches/7.webp", category: "Édition" },
+  { id: "c9", title: "Dépliant Journée carrière — verso", image: "/images/affiches/8.webp", category: "Édition" },
 ];
+
+export function whatsappUrl() {
+  return `https://wa.me/${personalInfo.whatsapp}`;
+}

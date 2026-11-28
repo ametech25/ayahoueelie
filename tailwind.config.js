@@ -1,45 +1,37 @@
 /** @type {import('tailwindcss').Config} */
+// Tokens issus du brand book (DA personnelle d'Élie / AMÉ TECH)
 module.exports = {
   content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./pages/**/*.{js,jsx}",
+    "./components/**/*.{js,jsx}",
   ],
   theme: {
     extend: {
       colors: {
-        cyber: {
-          blue: "#0052FF",
-          red: "#FF073A",
-          green: "#006837",
-          dark: "#050505",
+        night: "#07152E", // texte, fonds sombres
+        azur: {
+          DEFAULT: "#007FFF", // seule couleur d'accent (titres, éléments clés)
+          deep: "#0066CC", // boutons, liens (contraste AA sur blanc)
+          light: "#66B2FF", // détails sur fond sombre
+          pale: "#E6F1FF", // fonds, cartes
         },
+        ok: "#006837", // validation uniquement
+        alert: "#C8102E", // alerte uniquement
       },
       fontFamily: {
-        michroma: ["Michroma", "monospace"],
-        mono: ["JetBrains Mono", "monospace"],
-        body: ["Inter", "sans-serif"],
+        display: ["Michroma", "sans-serif"],
+        sans: ["Outfit", "system-ui", "sans-serif"],
+        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
       },
-      backgroundImage: {
-        "grid-pattern":
-          "linear-gradient(rgba(0,82,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,82,255,0.05) 1px, transparent 1px)",
+      borderRadius: {
+        card: "16px",
       },
-      backgroundSize: {
-        grid: "60px 60px",
+      boxShadow: {
+        soft: "0 1px 2px rgba(7,21,46,0.04), 0 8px 24px rgba(7,21,46,0.06)",
+        lift: "0 2px 4px rgba(7,21,46,0.05), 0 16px 40px rgba(7,21,46,0.10)",
       },
-      animation: {
-        "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        "blink": "blink 1s step-end infinite",
-        "scan": "scan 3s linear infinite",
-      },
-      keyframes: {
-        blink: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0" },
-        },
-        scan: {
-          "0%": { transform: "translateY(-100%)" },
-          "100%": { transform: "translateY(100vh)" },
-        },
+      maxWidth: {
+        site: "1120px",
       },
     },
   },
