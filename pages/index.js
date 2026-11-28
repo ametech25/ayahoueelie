@@ -11,6 +11,7 @@ import Skills from "@/components/Skills";
 import Initiatives from "@/components/Initiatives";
 import FieldNotes from "@/components/FieldNotes";
 import Intro from "@/components/Intro";
+import Manifesto from "@/components/Manifesto";
 import Contact from "@/components/Contact";
 
 const URL = "https://ametech25.github.io/ayahoueelie/";
@@ -34,6 +35,7 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Manifesto />
         <About />
         <Journey />
         <Achievements />

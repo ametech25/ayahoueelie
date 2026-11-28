@@ -26,6 +26,7 @@ module.exports = {
         brand: ["Michroma", "sans-serif"],
         sans: ["Outfit", "system-ui", "sans-serif"],
         mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
+        signature: ["'Great Vibes'", "cursive"],
       },
       borderRadius: { card: "16px" },
       boxShadow: {

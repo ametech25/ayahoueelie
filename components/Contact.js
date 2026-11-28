@@ -16,11 +16,18 @@ export default function Contact() {
   ];
 
   return (
-    <footer id="contact" className="border-t border-white/10 bg-night text-white dark:bg-[#040D1D]">
-      <div className="container-site py-20 sm:py-28">
+    <footer id="contact" className="relative overflow-hidden border-t border-white/10 bg-night text-white dark:bg-[#040D1D]">
+      <div aria-hidden className="pointer-events-none absolute inset-x-[-30%] bottom-0 h-[55%] opacity-60">
+        <div className="grid-floor absolute inset-0" />
+      </div>
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-[38%] h-[300px] w-[900px] -translate-x-1/2 rounded-full bg-azur/10 blur-3xl" />
+      <div className="container-site relative py-20 sm:py-28">
         <Reveal className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-azur-light">
-            <span className="text-white/40">{c.index} —</span> {c.eyebrow}
+          <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-azur-light">
+            <span className="text-white/40">[{c.index}]</span>
+            <span className="text-white/30">//</span>
+            {c.eyebrow}
+            <span aria-hidden className="inline-block h-3 w-1.5 animate-blink bg-azur-light" />
           </p>
           <h2 className="mt-4 font-display text-[1.6rem] font-semibold leading-tight sm:text-[2.1rem]">{c.title}</h2>
           <p className="mt-4 text-white/70">{c.intro}</p>

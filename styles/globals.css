@@ -108,6 +108,55 @@
   }
 }
 
+/* Pointillés qui circulent (liaisons « données en transit ») */
+.dash-flow {
+  animation: dash-flow 2.4s linear infinite;
+}
+.dash-flow-slow {
+  animation: dash-flow-slow 3s linear infinite;
+}
+@keyframes dash-flow-slow {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -8.8;
+  }
+}
+
+/* Sol de grille en perspective (bas de page) */
+.grid-floor {
+  background-image: linear-gradient(rgb(102 178 255 / 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(102 178 255 / 0.22) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(520px) rotateX(62deg);
+  transform-origin: center top;
+  animation: grid-floor 4s linear infinite;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+@keyframes grid-floor {
+  to {
+    background-position: 0 56px;
+  }
+}
+
+/* Thème sombre : cartes en verre, halos bleus en fond (esprit « tableau de bord ») */
+.dark body {
+  background-image: radial-gradient(900px 600px at 85% -5%, rgb(0 127 255 / 0.16), transparent 60%),
+    radial-gradient(700px 500px at -10% 40%, rgb(0 102 204 / 0.10), transparent 60%);
+  background-attachment: fixed;
+}
+.dark .card {
+  background-color: rgb(var(--card) / 0.72);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 0 0 1px rgb(102 178 255 / 0.06), 0 24px 48px -24px rgb(0 0 0 / 0.7);
+}
+.dark .bg-soft {
+  background-color: rgb(var(--soft) / 0.6);
+}
+
 /* L'écran d'entrée n'apparaît qu'une fois par session */
 html[data-intro="skip"] .intro-overlay {
   display: none;
