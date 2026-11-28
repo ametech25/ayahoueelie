@@ -10,7 +10,16 @@ import { IconArrow, IconPin } from "@/components/Icons";
 export function Cover({ post, label, className = "aspect-[4/3]" }) {
   const src = useAssetPath(post.photos?.[0]?.src || "/images/favicon-ea.svg");
   if (post.photos?.length) {
-    return <img src={src} alt={post.photos[0].alt || post.title} loading="lazy" decoding="async" className={`w-full object-cover ${className}`} />;
+    return (
+      <img
+        src={src}
+        alt={post.photos[0].alt || post.title}
+        loading="lazy"
+        decoding="async"
+        style={{ objectPosition: post.photos[0].pos || "50% 50%" }}
+        className={`w-full object-cover ${className}`}
+      />
+    );
   }
   return (
     <div className={`relative flex w-full items-center justify-center overflow-hidden bg-[#0B1E3D] ${className}`}>
