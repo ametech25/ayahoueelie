@@ -1,39 +1,34 @@
 import Reveal, { SectionHeader } from "@/components/Reveal";
-import { skillLevels } from "@/data/portfolioData";
+import { usePrefs } from "@/lib/prefs";
 
 const levelStyle = [
-  { dot: "bg-night", ring: "border-night/10" },
-  { dot: "bg-azur-deep", ring: "border-night/10" },
-  { dot: "bg-white border-2 border-azur-deep", ring: "border-dashed border-azur-deep/35" },
+  { dot: "bg-ink", box: "border-ink/10" },
+  { dot: "bg-link", box: "border-ink/10" },
+  { dot: "border-2 border-link bg-card", box: "border-dashed border-link/35" },
 ];
 
 export default function Skills() {
+  const { t } = usePrefs();
+  const s = t.skills;
   return (
-    <section id="competences" className="section bg-azur-pale/40">
+    <section id="competences" className="section">
       <div className="container-site">
-        <SectionHeader
-          index="03"
-          eyebrow="Compétences"
-          title="Classées par niveau réel, pas par pourcentage"
-          intro="Une jauge à 80 % ne dit rien. Ce classement indique où chaque compétence a été mise en pratique."
-        />
-
+        <SectionHeader s={s} />
         <div className="grid gap-5 lg:grid-cols-3">
-          {skillLevels.map((lvl, i) => (
-            <Reveal key={lvl.level} delay={i * 0.06} className={`rounded-card border bg-white p-6 shadow-soft sm:p-7 ${levelStyle[i].ring}`}>
+          {s.levels.map((lvl, i) => (
+            <Reveal key={lvl.level} delay={i * 0.06} className={`rounded-card border bg-card p-6 shadow-soft sm:p-7 ${levelStyle[i].box}`}>
               <div className="flex items-center gap-3">
                 <span aria-hidden className={`h-3 w-3 rounded-full ${levelStyle[i].dot}`} />
-                <h3 className="font-display text-[15px] uppercase tracking-[0.08em]">{lvl.level}</h3>
+                <h3 className="font-display text-[15px] font-semibold uppercase tracking-[0.06em]">{lvl.level}</h3>
               </div>
-              <p className="mt-2 text-[14px] text-night/60">{lvl.hint}</p>
-
+              <p className="mt-2 text-[14px] text-ink/60">{lvl.hint}</p>
               <div className="mt-6 space-y-5">
                 {lvl.groups.map((g) => (
                   <div key={g.name}>
-                    <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-night/50">{g.name}</p>
+                    <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-ink/50">{g.name}</p>
                     <ul className="mt-2 flex flex-wrap gap-2">
-                      {g.items.map((s) => (
-                        <li key={s} className="tag">{s}</li>
+                      {g.items.map((x) => (
+                        <li key={x} className="tag">{x}</li>
                       ))}
                     </ul>
                   </div>

@@ -1,22 +1,42 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { personalInfo } from "@/data/portfolioData";
+import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
-import { IconMenu, IconClose, IconDownload } from "@/components/Icons";
+import { IconMenu, IconClose, IconDownload, IconSun, IconMoon } from "@/components/Icons";
 
-const links = [
-  { href: "#projets", label: "Projets" },
-  { href: "#certifications", label: "Certifications" },
-  { href: "#competences", label: "Compétences" },
-  { href: "#parcours", label: "Parcours" },
-  { href: "#initiatives", label: "Initiatives" },
-  { href: "#contact", label: "Contact" },
-];
+export function Toggles() {
+  const { lang, theme, toggleLang, toggleTheme, t } = usePrefs();
+  return (
+    <>
+      <button
+        type="button"
+        onClick={toggleLang}
+        className="icon-btn font-mono text-[12px] font-medium tracking-wider"
+        aria-label={t.ui.langSwitch}
+        title={t.ui.langSwitch}
+      >
+        <span className={lang === "fr" ? "text-ink" : "text-ink/40"}>FR</span>
+        <span className="mx-1 text-ink/25">/</span>
+        <span className={lang === "en" ? "text-ink" : "text-ink/40"}>EN</span>
+      </button>
+      <button
+        type="button"
+        onClick={toggleTheme}
+        className="icon-btn"
+        aria-label={theme === "dark" ? t.ui.toLight : t.ui.toDark}
+        title={theme === "dark" ? t.ui.toLight : t.ui.toDark}
+      >
+        {theme === "dark" ? <IconSun width={18} height={18} /> : <IconMoon width={18} height={18} />}
+      </button>
+    </>
+  );
+}
 
 export default function Navbar() {
+  const { t, shared } = usePrefs();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const cv = useAssetPath(personalInfo.cvPath);
+  const cv = useAssetPath(shared.cvPath);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -27,22 +47,22 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open ? "border-b border-night/[0.08] bg-white/90 backdrop-blur-md" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled || open ? "border-b border-ink/[0.08] bg-surface/90 backdrop-blur-md" : "bg-transparent"
       }`}
     >
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
-        Aller au contenu
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-full focus:bg-card focus:px-4 focus:py-2">
+        {t.ui.skip}
       </a>
-      <nav className="container-site flex h-[72px] items-center justify-between" aria-label="Navigation principale">
-        <Link href="/" className="flex items-baseline gap-2 font-display text-[13px] tracking-[0.12em] text-night">
-          ÉLIE <span className="text-azur">AYAHOUÉ</span>
+      <nav className="container-site flex h-[72px] items-center justify-between gap-4" aria-label="Navigation">
+        <Link href="/" className="font-brand text-[13px] tracking-[0.12em] text-ink">
+          ÉLIE <span className="text-accent">AYAHOUÉ</span>
         </Link>
 
-        <ul className="hidden items-center gap-7 lg:flex">
-          {links.map((l) => (
+        <ul className="hidden items-center gap-6 xl:flex">
+          {t.ui.nav.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="text-[15px] text-night/70 transition-colors hover:text-azur-deep">
+              <a href={l.href} className="text-[15px] text-ink/70 transition-colors hover:text-link">
                 {l.label}
               </a>
             </li>
@@ -50,13 +70,16 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <div className="hidden items-center gap-2 sm:flex">
+            <Toggles />
+          </div>
           <a href={cv} target="_blank" rel="noopener noreferrer" className="btn-primary hidden !py-2.5 sm:inline-flex">
-            <IconDownload width={18} height={18} /> CV
+            <IconDownload width={18} height={18} /> {t.ui.cv}
           </a>
           <button
             type="button"
-            className="rounded-full p-2.5 text-night lg:hidden"
-            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            className="icon-btn xl:hidden"
+            aria-label={open ? t.ui.menuClose : t.ui.menuOpen}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
           >
@@ -66,25 +89,22 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="container-site pb-6 lg:hidden">
+        <div className="container-site pb-6 xl:hidden">
           <ul className="flex flex-col gap-1">
-            {links.map((l) => (
+            {t.ui.nav.map((l) => (
               <li key={l.href}>
-                <a
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-xl px-3 py-3 text-night/80 hover:bg-azur-pale"
-                >
+                <a href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-ink/80 hover:bg-soft">
                   {l.label}
                 </a>
               </li>
             ))}
-            <li className="pt-2 sm:hidden">
-              <a href={cv} target="_blank" rel="noopener noreferrer" className="btn-primary w-full">
-                <IconDownload width={18} height={18} /> Télécharger mon CV
-              </a>
-            </li>
           </ul>
+          <div className="mt-4 flex items-center gap-2 sm:hidden">
+            <Toggles />
+            <a href={cv} target="_blank" rel="noopener noreferrer" className="btn-primary ml-auto !py-2.5">
+              <IconDownload width={18} height={18} /> {t.ui.downloadCv}
+            </a>
+          </div>
         </div>
       )}
     </header>

@@ -2,13 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Thème clair (brand book) */
+:root {
+  --ink: 7 21 46; /* #07152E */
+  --surface: 255 255 255;
+  --card: 255 255 255;
+  --soft: 240 246 255; /* azur pâle adouci */
+  --link: 0 102 204; /* #0066CC */
+  --brand: 0 102 204;
+  --on-brand: 255 255 255;
+  --accent: 0 127 255; /* #007FFF */
+  --ok: 0 104 55; /* #006837 */
+  --grid: 0 127 255;
+  color-scheme: light;
+}
+
+/* Thème sombre : même idée, de nuit */
+.dark {
+  --ink: 230 241 255; /* #E6F1FF */
+  --surface: 7 21 46; /* #07152E */
+  --card: 13 31 62;
+  --soft: 10 26 52;
+  --link: 102 178 255; /* #66B2FF */
+  --brand: 102 178 255;
+  --on-brand: 7 21 46;
+  --accent: 51 153 255; /* Azur éclairci pour le contraste sur fond nuit */
+  --ok: 74 200 130;
+  --grid: 102 178 255;
+  color-scheme: dark;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
   }
   body {
-    @apply bg-white font-sans text-night antialiased;
+    @apply bg-surface font-sans text-ink antialiased transition-colors duration-300;
     font-size: 17px;
     line-height: 1.6;
   }
@@ -17,7 +47,7 @@
     color: #07152e;
   }
   :focus-visible {
-    outline: 2px solid #0066cc;
+    outline: 2px solid rgb(var(--link));
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -31,35 +61,41 @@
     @apply py-20 sm:py-28;
   }
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.18em] text-azur-deep;
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-link;
   }
   .h2 {
-    @apply font-display text-2xl leading-tight tracking-tight text-night sm:text-[2rem];
+    @apply font-display text-[1.6rem] font-semibold leading-[1.15] tracking-tight text-ink sm:text-[2.1rem];
   }
   .card {
-    @apply rounded-card border border-night/[0.08] bg-white shadow-soft;
+    @apply rounded-card border border-ink/[0.08] bg-card shadow-soft;
   }
   .tag {
-    @apply inline-flex items-center rounded-full border border-night/10 bg-azur-pale/60 px-3 py-1 font-mono text-[12px] text-night/80;
+    @apply inline-flex items-center rounded-full border border-ink/10 bg-soft px-3 py-1 font-mono text-[12px] text-ink/80;
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-medium transition-colors duration-200;
   }
   .btn-primary {
-    @apply btn bg-azur-deep text-white hover:bg-night;
+    @apply btn bg-brand text-on-brand hover:bg-ink hover:text-surface;
   }
   .btn-ghost {
-    @apply btn border border-night/15 bg-white text-night hover:border-azur-deep hover:text-azur-deep;
+    @apply btn border border-ink/15 bg-card text-ink hover:border-link hover:text-link;
+  }
+  .icon-btn {
+    @apply inline-flex h-10 min-w-10 items-center justify-center rounded-full border border-ink/10 px-2.5 text-ink/80 transition-colors hover:border-link hover:text-link;
   }
   .link {
-    @apply font-medium text-azur-deep underline decoration-azur-deep/30 underline-offset-4 transition-colors hover:decoration-azur-deep;
+    @apply font-medium text-link underline decoration-link/30 underline-offset-4 transition-colors hover:decoration-link;
+  }
+  .dot {
+    @apply mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent;
   }
 }
 
 /* Grille réseau discrète (univers « réseaux » du brand book) */
 .bg-grid {
-  background-image: linear-gradient(rgba(0, 127, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 127, 255, 0.07) 1px, transparent 1px);
+  background-image: linear-gradient(rgb(var(--grid) / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--grid) / 0.07) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 

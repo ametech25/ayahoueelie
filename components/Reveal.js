@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 
-// Apparition discrète au scroll (désactivée si l'utilisateur réduit les animations)
+// Apparition discrète au scroll (réduite si l'utilisateur limite les animations)
 export default function Reveal({ children, delay = 0, className = "", as = "div" }) {
-  const Tag = motion[as] || motion.div;
+  const Tag = as === "li" ? motion.li : motion.div;
   return (
     <Tag
       className={className}
@@ -16,14 +16,14 @@ export default function Reveal({ children, delay = 0, className = "", as = "div"
   );
 }
 
-export function SectionHeader({ index, eyebrow, title, intro }) {
+export function SectionHeader({ s }) {
   return (
     <Reveal className="mb-12 max-w-2xl">
       <p className="eyebrow mb-4">
-        <span className="text-night/40">{index} —</span> {eyebrow}
+        <span className="text-ink/40">{s.index} —</span> {s.eyebrow}
       </p>
-      <h2 className="h2">{title}</h2>
-      {intro && <p className="mt-4 text-night/70">{intro}</p>}
+      <h2 className="h2">{s.title}</h2>
+      {s.intro && <p className="mt-4 text-ink/70">{s.intro}</p>}
     </Reveal>
   );
 }

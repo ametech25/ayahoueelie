@@ -1,30 +1,28 @@
 import Reveal from "@/components/Reveal";
-import { personalInfo, ameTechLinks, whatsappUrl } from "@/data/portfolioData";
+import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import { IconMail, IconLinkedin, IconGithub, IconChat, IconDownload } from "@/components/Icons";
 
 export default function Contact() {
-  const cv = useAssetPath(personalInfo.cvPath);
+  const { t, shared } = usePrefs();
+  const c = t.contact;
+  const cv = useAssetPath(shared.cvPath);
   const channels = [
-    { label: "Email", value: personalInfo.email, href: `mailto:${personalInfo.email}`, Icon: IconMail },
-    { label: "LinkedIn", value: "in/ayahoueelie", href: personalInfo.linkedin, Icon: IconLinkedin },
-    { label: "GitHub", value: "ametech25", href: personalInfo.github, Icon: IconGithub },
-    { label: "WhatsApp", value: "Message direct", href: whatsappUrl(), Icon: IconChat },
+    { label: "Email", value: shared.email, href: `mailto:${shared.email}`, Icon: IconMail },
+    { label: "LinkedIn", value: "in/ayahoueelie", href: shared.linkedin, Icon: IconLinkedin },
+    { label: "GitHub", value: "ametech25", href: shared.github, Icon: IconGithub },
+    { label: "WhatsApp", value: c.whatsappValue, href: `https://wa.me/${shared.whatsapp}`, Icon: IconChat },
   ];
 
   return (
-    <footer id="contact" className="bg-night text-white">
+    <footer id="contact" className="border-t border-white/10 bg-night text-white dark:bg-[#040D1D]">
       <div className="container-site py-20 sm:py-28">
         <Reveal className="max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-azur-light">
-            <span className="text-white/40">06 —</span> Contact
+            <span className="text-white/40">{c.index} —</span> {c.eyebrow}
           </p>
-          <h2 className="mt-4 font-display text-2xl leading-tight sm:text-[2rem]">
-            Un stage, un projet, une question ?
-          </h2>
-          <p className="mt-4 text-white/70">
-            Je réponds en priorité aux propositions de stage en cybersécurité et aux échanges avec des professionnels du domaine.
-          </p>
+          <h2 className="mt-4 font-display text-[1.6rem] font-semibold leading-tight sm:text-[2.1rem]">{c.title}</h2>
+          <p className="mt-4 text-white/70">{c.intro}</p>
         </Reveal>
 
         <div className="mt-12 grid max-w-3xl gap-3 sm:grid-cols-2">
@@ -50,17 +48,17 @@ export default function Contact() {
 
         <div className="mt-8">
           <a href={cv} target="_blank" rel="noopener noreferrer" className="btn bg-white text-night hover:bg-azur-light">
-            <IconDownload width={18} height={18} /> Télécharger mon CV (PDF)
+            <IconDownload width={18} height={18} /> {c.downloadCv}
           </a>
         </div>
 
         <div className="mt-20 flex flex-col gap-6 border-t border-white/10 pt-8 text-[14px] text-white/55 md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} {personalInfo.fullName} · {personalInfo.location}
+            © {new Date().getFullYear()} {shared.fullName} · Abidjan, Côte d'Ivoire
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-white/40">AMÉ TECH</span>
-            {ameTechLinks.map((l) => (
+            <span className="font-brand text-[11px] tracking-[0.12em] text-white/40">AMÉ TECH</span>
+            {shared.ameTechLinks.map((l) => (
               <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="hover:text-azur-light">
                 {l.label}
               </a>
