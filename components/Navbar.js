@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import { IconMenu, IconClose, IconDownload, IconSun, IconMoon } from "@/components/Icons";
+import { visiblePosts } from "@/lib/posts";
+import { HOME_URL, homeAnchor } from "@/lib/links";
 
 export function Toggles() {
   const { lang, theme, toggleLang, toggleTheme, t } = usePrefs();
@@ -33,8 +34,12 @@ export function Toggles() {
   );
 }
 
-export default function Navbar() {
+export default function Navbar({ onHome = true }) {
   const { t, shared } = usePrefs();
+  const hasPosts = visiblePosts(t.journal.posts).length > 0;
+  const nav = t.ui.nav
+    .filter((l) => !l.needsPosts || hasPosts)
+    .map((l) => ({ ...l, href: onHome ? l.href : homeAnchor(l.href) }));
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const cv = useAssetPath(shared.cvPath);
@@ -51,7 +56,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? "border-b border-ink/[0.08] bg-surface/90 backdrop-blur-md" : "bg-transparent"
+        scrolled || open || !onHome ? "border-b border-ink/[0.08] bg-surface/90 backdrop-blur-md" : "bg-transparent"
       }`}
     >
       <motion.div aria-hidden style={{ scaleX: bar }} className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-accent/40 via-accent to-azur-light" />
@@ -59,12 +64,12 @@ export default function Navbar() {
         {t.ui.skip}
       </a>
       <nav className="container-site flex h-[72px] items-center justify-between gap-4" aria-label="Navigation">
-        <Link href="/" prefetch={false} className="font-brand text-[13px] tracking-[0.12em] text-ink">
-          ÉLIE <span className="text-accent">AYAHOUÉ</span>
-        </Link>
+        <a href={onHome ? "#top" : HOME_URL} className="font-brand text-[12px] tracking-[0.12em] text-ink">
+          <span className="hidden sm:inline">MAWUFLIMI </span>ÉLIE <span className="text-accent">AYAHOUÉ</span>
+        </a>
 
         <ul className="hidden items-center gap-6 xl:flex">
-          {t.ui.nav.map((l) => (
+          {nav.map((l) => (
             <li key={l.href}>
               <a href={l.href} className="text-[15px] text-ink/70 transition-colors hover:text-link">
                 {l.label}
@@ -95,7 +100,7 @@ export default function Navbar() {
       {open && (
         <div className="container-site pb-6 xl:hidden">
           <ul className="flex flex-col gap-1">
-            {t.ui.nav.map((l) => (
+            {nav.map((l) => (
               <li key={l.href}>
                 <a href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-ink/80 hover:bg-soft">
                   {l.label}

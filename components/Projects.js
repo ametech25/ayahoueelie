@@ -62,7 +62,7 @@ function ProjectCard({ p, t }) {
 export default function Projects() {
   const { t } = usePrefs();
   return (
-    <section id="projets" className="section bg-soft">
+    <section id="projets" className="section">
       <div className="container-site">
         <SectionHeader s={t.projects} />
         <div className="grid gap-5 lg:grid-cols-2">

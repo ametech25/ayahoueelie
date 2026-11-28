@@ -1,47 +1,81 @@
+import { useState } from "react";
 import Reveal, { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
+import { useAssetPath } from "@/hooks/useAssetPath";
+import Lightbox from "@/components/Lightbox";
+import { IconArrow, IconShield } from "@/components/Icons";
+
+function CertCard({ c, labels, onOpen }) {
+  const src = useAssetPath(c.image || "/images/favicon-ea.svg");
+  return (
+    <article className="card group flex h-full flex-col overflow-hidden">
+      {c.image ? (
+        <button type="button" onClick={() => onOpen({ src, title: c.name, caption: `${c.name} · ${c.issuer} · ${c.date}` })} className="relative block aspect-[3/2] overflow-hidden border-b border-ink/[0.08] bg-white" aria-label={`${labels.view} : ${c.name}`}>
+          <img src={src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span className="absolute bottom-3 right-3 rounded-full bg-night/85 px-3 py-1 font-mono text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100">{labels.view}</span>
+        </button>
+      ) : (
+        <div className="flex aspect-[3/2] items-center justify-center border-b border-ink/[0.08] bg-soft text-link">
+          <IconShield width={40} height={40} />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-5">
+        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ok">{c.kind}</p>
+        <h3 className="mt-2 font-semibold leading-snug">{c.name}</h3>
+        <p className="mt-1 text-[14px] text-ink/65">
+          {c.issuer}
+          {c.via && <span className="block text-ink/50">{c.via}</span>}
+        </p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
+          <span className="font-mono text-[12px] text-ink/60">{c.date}</span>
+          {c.verify ? (
+            <a href={c.verify} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1 text-[14px]">
+              {labels.verify} <IconArrow width={14} height={14} />
+            </a>
+          ) : c.id ? (
+            <span className="max-w-[60%] truncate font-mono text-[11px] text-ink/45" title={c.id}>
+              {labels.id} {c.id}
+            </span>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function Credentials() {
   const { t } = usePrefs();
   const c = t.credentials;
+  const [open, setOpen] = useState(null);
   return (
-    <section id="certifications" className="section bg-soft">
+    <section id="certifications" className="section">
       <div className="container-site">
         <SectionHeader s={c} />
-        <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-          <Reveal className="card p-6 sm:p-8">
-            <p className="eyebrow !text-ok">{c.obtainedTitle}</p>
-            <ul className="mt-5 divide-y divide-ink/[0.07]">
-              {c.obtained.map((x) => (
-                <li key={x.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4 first:pt-0 last:pb-0">
-                  <div>
-                    <p className="font-semibold">{x.name}</p>
-                    <p className="text-[14px] text-ink/60">{x.issuer}</p>
-                  </div>
-                  <p className="font-mono text-[12px] text-ink/55">
-                    {x.kind} · {x.year}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal delay={0.08} className="rounded-card border border-dashed border-link/35 bg-card/60 p-6 sm:p-8">
-            <p className="eyebrow">{c.nextTitle}</p>
-            <ol className="mt-5 space-y-5">
-              {c.next.map((x, i) => (
-                <li key={x.name} className="flex gap-4">
-                  <span className="font-mono text-[12px] text-link">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <p className="font-semibold">{x.name}</p>
-                    <p className="text-[14px] text-ink/60">{x.target}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
+        <p className="eyebrow mb-5 !text-ok">{c.obtainedTitle}</p>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {c.obtained.map((x, i) => (
+            <Reveal key={x.name} delay={(i % 4) * 0.05}>
+              <CertCard c={x} labels={c.labels} onOpen={setOpen} />
+            </Reveal>
+          ))}
         </div>
+
+        <Reveal delay={0.08} className="mt-6 rounded-card border border-dashed border-link/35 bg-card/60 p-6 sm:p-8">
+          <p className="eyebrow">{c.nextTitle}</p>
+          <ol className="mt-5 grid gap-5 md:grid-cols-3">
+            {c.next.map((x, i) => (
+              <li key={x.name} className="flex gap-4">
+                <span className="font-mono text-[12px] text-link">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <p className="font-semibold">{x.name}</p>
+                  <p className="text-[14px] text-ink/60">{x.target}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
       </div>
+      <Lightbox item={open} onClose={() => setOpen(null)} closeLabel={c.labels.close} />
     </section>
   );
 }

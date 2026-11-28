@@ -1,6 +1,7 @@
 import Reveal from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
+import Logo from "@/components/Logo";
 import { IconMail, IconLinkedin, IconGithub, IconChat, IconDownload } from "@/components/Icons";
 
 export default function Contact() {
@@ -57,7 +58,9 @@ export default function Contact() {
             © {new Date().getFullYear()} {shared.fullName} · Abidjan, Côte d'Ivoire
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="font-brand text-[11px] tracking-[0.12em] text-white/40">AMÉ TECH</span>
+            <a href={shared.ameTechChannel} target="_blank" rel="noopener noreferrer" aria-label="AMÉ TECH">
+              <Logo src={shared.logos.ametech} alt="Logo AMÉ TECH" className="h-7" />
+            </a>
             {shared.ameTechLinks.map((l) => (
               <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="hover:text-azur-light">
                 {l.label}

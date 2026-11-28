@@ -108,6 +108,21 @@
   }
 }
 
+/* L'écran d'entrée n'apparaît qu'une fois par session */
+html[data-intro="skip"] .intro-overlay {
+  display: none;
+}
+/* Filet de sécurité : si le script ne démarre pas, l'écran s'efface seul */
+.intro-overlay {
+  animation: intro-failsafe 0.4s ease 8s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 /* Grille réseau discrète (univers « réseaux » du brand book) */
 .bg-grid {
   background-image: linear-gradient(rgb(var(--grid) / 0.07) 1px, transparent 1px),

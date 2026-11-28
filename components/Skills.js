@@ -11,7 +11,7 @@ export default function Skills() {
   const { t } = usePrefs();
   const s = t.skills;
   return (
-    <section id="competences" className="section">
+    <section id="competences" className="section bg-soft">
       <div className="container-site">
         <SectionHeader s={s} />
         <div className="grid gap-5 lg:grid-cols-3">
