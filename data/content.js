@@ -251,10 +251,10 @@ const fr = {
     obtainedTitle: "Obtenu",
     nextTitle: "Prochaines étapes",
     obtained: [
+      { name: "Introduction à la cybersécurité", issuer: "Cisco Networking Academy", date: "16 juil. 2026", kind: "Certificat", id: "53926264-8666-4851-9be2-59c031d00074", image: "/images/certs/intro-cybersecurity.webp" },
       { name: "CCNA : Présentation des réseaux", issuer: "Cisco Networking Academy", via: "Délivré par l'ESATIC", date: "11 mai 2026", kind: "Certificat · CCNA 1/3", id: "075dec01-c519-476d-b7d4-4fba3ca99516", image: "/images/certs/ccna-itn.webp" },
       { name: "Décrire le cloud computing", issuer: "Microsoft Learn", via: "Module du parcours AZ-900", date: "20 sept. 2026", kind: "Badge", verify: "https://learn.microsoft.com/fr-fr/users/ayahouemawuflimielie-8888/achievements/print/y4u6zegr", image: "/images/certs/ms-cloud-computing.webp" },
       { name: "Essentiels de Python 1", issuer: "Cisco Networking Academy", via: "Délivré par Cybastion IT Academy", date: "25 sept. 2026", kind: "Certificat", id: "e727eb32-576c-457c-97c4-a0f144355fe9", image: "/images/certs/python-essentials-1.webp" },
-      { name: "Introduction to Cybersecurity", issuer: "Cisco Networking Academy", date: "2026", kind: "Certificat" },
     ],
     labels: { id: "ID", verify: "Vérifier", view: "Voir le certificat", close: "Fermer" },
     next: [
@@ -581,10 +581,10 @@ const en = {
     obtainedTitle: "Earned",
     nextTitle: "Next steps",
     obtained: [
+      { name: "Introduction to Cybersecurity", issuer: "Cisco Networking Academy", date: "16 Jul 2026", kind: "Certificate", id: "53926264-8666-4851-9be2-59c031d00074", image: "/images/certs/intro-cybersecurity.webp" },
       { name: "CCNA: Introduction to Networks", issuer: "Cisco Networking Academy", via: "Issued through ESATIC", date: "11 May 2026", kind: "Certificate · CCNA 1/3", id: "075dec01-c519-476d-b7d4-4fba3ca99516", image: "/images/certs/ccna-itn.webp" },
       { name: "Describe cloud computing", issuer: "Microsoft Learn", via: "AZ-900 learning path module", date: "20 Sep 2026", kind: "Badge", verify: "https://learn.microsoft.com/fr-fr/users/ayahouemawuflimielie-8888/achievements/print/y4u6zegr", image: "/images/certs/ms-cloud-computing.webp" },
       { name: "Python Essentials 1", issuer: "Cisco Networking Academy", via: "Issued through Cybastion IT Academy", date: "25 Sep 2026", kind: "Certificate", id: "e727eb32-576c-457c-97c4-a0f144355fe9", image: "/images/certs/python-essentials-1.webp" },
-      { name: "Introduction to Cybersecurity", issuer: "Cisco Networking Academy", date: "2026", kind: "Certificate" },
     ],
     labels: { id: "ID", verify: "Verify", view: "View certificate", close: "Close" },
     next: [
