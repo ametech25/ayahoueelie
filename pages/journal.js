@@ -21,6 +21,15 @@ function Photo({ ph, onOpen }) {
   );
 }
 
+function Quote({ text }) {
+  return (
+    <blockquote className="relative !my-7 border-l-2 border-azur-light pl-5">
+      <span aria-hidden className="absolute -top-4 left-3 font-display text-5xl leading-none text-azur-light/40">“</span>
+      <p className="font-display text-lg font-semibold leading-snug text-white sm:text-xl">{text}</p>
+    </blockquote>
+  );
+}
+
 // Journal de terrain : récits des sorties, conférences et déplacements tech
 export default function Journal() {
   const { t } = usePrefs();
@@ -54,17 +63,30 @@ export default function Journal() {
                 <span aria-hidden className="absolute -left-[31px] top-2 h-3 w-3 rounded-full bg-azur-light shadow-[0_0_0_5px_rgb(102_178_255/0.15)] sm:-left-[47px]" />
                 <Reveal>
                   <article>
-                    <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
-                      <div className="overflow-hidden rounded-card border border-white/10">
-                        <Cover post={p} label={j.photoTodo} className="aspect-[4/5] lg:h-full lg:aspect-auto" />
+                    <div className="grid items-start gap-8 lg:grid-cols-[1fr_1fr]">
+                      <div className="overflow-hidden rounded-card border border-white/10 lg:sticky lg:top-24">
+                        <Cover post={p} label={j.photoTodo} className={p.photos?.[0]?.tall ? "aspect-[4/5]" : "aspect-[4/3]"} />
                       </div>
                       <div>
                         <PostMeta post={p} />
                         <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">{p.title}</h2>
                         {p.draft && <p className="mt-3 inline-block rounded-md border border-[#F5B94A]/40 px-2 py-1 font-mono text-[11px] text-[#F5B94A]">{j.draft}</p>}
                         <div className="mt-5 space-y-4 leading-relaxed text-white/80">
-                          {p.body.map((b) => (
-                            <p key={b.slice(0, 30)}>{b}</p>
+                          {p.body.map((b, k) => (
+                            <div key={b.slice(0, 30)} className="space-y-4">
+                              <p>{b}</p>
+                              {p.points && p.pointsAfter === k && (
+                                <ul className="space-y-2.5">
+                                  {p.points.map((pt) => (
+                                    <li key={pt.slice(0, 30)} className="flex gap-3">
+                                      <span aria-hidden className="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-azur-light" />
+                                      {pt}
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                              {p.quote && (p.quoteAfter ?? p.body.length - 1) === k && <Quote text={p.quote} />}
+                            </div>
                           ))}
                         </div>
                       </div>

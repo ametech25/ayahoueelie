@@ -6,7 +6,7 @@ import { useAssetPath } from "@/hooks/useAssetPath";
 export default function Orbit() {
   const { t, shared } = usePrefs();
   const tags = t.about.orbit;
-  const photo = useAssetPath("/images/portrait-head.webp");
+  const photo = useAssetPath("/images/portrait-head-exec.webp");
   const n = tags.length;
   const pos = tags.map((_, k) => {
     const a = (-90 + (360 / n) * k) * (Math.PI / 180);

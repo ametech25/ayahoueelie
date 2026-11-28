@@ -28,7 +28,7 @@ export default function Home() {
         <meta property="og:description" content={t.meta.description} />
         <meta property="og:type" content="profile" />
         <meta property="og:url" content={URL} />
-        <meta property="og:image" content={`${URL}images/profil.jpg`} />
+        <meta property="og:image" content={`${URL}images/profil-exec.jpg`} />
         <meta name="twitter:card" content="summary" />
       </Head>
       <Intro />
