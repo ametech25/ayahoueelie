@@ -129,8 +129,8 @@ const fr = {
   journey: {
     index: "02",
     eyebrow: "Parcours",
-    title: "Mon parcours, de Dogbo à Abidjan",
-    intro: "L'école primaire à Dogbo puis à Bangolo, le collège à San-Pédro, le lycée à Yakassé-Attobrou, et aujourd'hui l'ESATIC.",
+    title: "Mon parcours, de Saint-Paul à Abidjan",
+    intro: "L'école primaire à Saint-Paul puis à Bangolo, le collège à San-Pédro, le lycée à Yakassé-Attobrou, et aujourd'hui l'ESATIC.",
     now: "Position actuelle",
     phases: [
       {
@@ -139,7 +139,7 @@ const fr = {
         label: "Fondations",
         period: "Du primaire à 2024",
         items: [
-          { year: "Jusqu'en 2017", title: "CEPE", org: "École primaire publique", text: "Du CP1 au CM1 à l'EPP Saint Paul de Dogbo, puis le CM2 à l'EPP Gohouo-Zagna de Bangolo.", places: ["Dogbo · San-Pédro", "Bangolo · Guémon"], kind: "edu" },
+          { year: "Jusqu'en 2017", title: "CEPE", org: "École primaire publique", text: "Du CP1 au CM1 à l'EPP Saint-Paul, puis le CM2 à l'EPP Gohouo-Zagna de Bangolo.", places: ["Saint-Paul · San-Pédro", "Bangolo · Guémon"], kind: "edu" },
           { year: "2017-2021", title: "BEPC", org: "Collège Moderne La Fayette", text: "Parcours complet de la 6ᵉ à la 3ᵉ.", places: ["San-Pédro"], kind: "edu" },
           { year: "2021-2024", title: "Baccalauréat série C", org: "Lycée Municipal de Yakassé-Attobrou", text: "Parcours scientifique complet, de la 2nde C à la Terminale C : mathématiques et sciences physiques.", places: ["Yakassé-Attobrou · La Mé"], kind: "edu" },
         ],
@@ -310,7 +310,6 @@ const fr = {
     events: ["Africa CIO Tech Days 2026 (Club DSI Côte d'Ivoire)", "Vibeathon Côte d'Ivoire 2026", "Atelier droits numériques de DRIBLE Côte d'Ivoire Youth", "France Alumni Day Côte d'Ivoire 2026 à l'ESATIC", "Forum des 10 ans de la French Tech Abidjan", "FPDCP 2026, protection des données personnelles", "9ᵉ Conférence du RAPDP (ARTCI)", "Lancement officiel d'AMBRA Cloud au Noom Hotel, Abidjan"],
     designTitle: "Design graphique",
     designText: "Affiches et supports de communication pour des événements tech et étudiants (ESATIC, IT Connect, Semaine de l'Innovation).",
-    designLocal: "Sélection sur ce site",
   },
   journal: {
     index: "05",
@@ -610,8 +609,8 @@ const en = {
   journey: {
     index: "02",
     eyebrow: "Journey",
-    title: "My path, from Dogbo to Abidjan",
-    intro: "Primary school in Dogbo then Bangolo, middle school in San-Pédro, high school in Yakassé-Attobrou, and now ESATIC.",
+    title: "My path, from Saint-Paul to Abidjan",
+    intro: "Primary school in Saint-Paul then Bangolo, middle school in San-Pédro, high school in Yakassé-Attobrou, and now ESATIC.",
     now: "Current position",
     phases: [
       {
@@ -620,7 +619,7 @@ const en = {
         label: "Foundations",
         period: "Primary school to 2024",
         items: [
-          { year: "Until 2017", title: "CEPE (primary school certificate)", org: "Public primary school", text: "CP1 to CM1 at EPP Saint Paul in Dogbo, then CM2 at EPP Gohouo-Zagna in Bangolo.", places: ["Dogbo · San-Pédro", "Bangolo · Guémon"], kind: "edu" },
+          { year: "Until 2017", title: "CEPE (primary school certificate)", org: "Public primary school", text: "CP1 to CM1 at EPP Saint-Paul, then CM2 at EPP Gohouo-Zagna in Bangolo.", places: ["Saint-Paul · San-Pédro", "Bangolo · Guémon"], kind: "edu" },
           { year: "2017-2021", title: "BEPC (lower-secondary diploma)", org: "Collège Moderne La Fayette", text: "Full lower-secondary cycle, from 6ᵉ to 3ᵉ.", places: ["San-Pédro"], kind: "edu" },
           { year: "2021-2024", title: "Baccalaureate, série C", org: "Lycée Municipal de Yakassé-Attobrou", text: "Full science track from 2nde C to Terminale C: mathematics and physics.", places: ["Yakassé-Attobrou · La Mé"], kind: "edu" },
         ],
@@ -791,7 +790,6 @@ const en = {
     events: ["Africa CIO Tech Days 2026 (Club DSI Côte d'Ivoire)", "Vibeathon Côte d'Ivoire 2026", "DRIBLE Côte d'Ivoire Youth digital rights workshop", "France Alumni Day Côte d'Ivoire 2026 at ESATIC", "French Tech Abidjan 10th anniversary forum", "FPDCP 2026, personal data protection", "9th RAPDP Conference (ARTCI)", "Official AMBRA Cloud launch at the Noom Hotel, Abidjan"],
     designTitle: "Graphic design",
     designText: "Posters and communication materials for tech and student events (ESATIC, IT Connect, Innovation Week).",
-    designLocal: "Selection on this site",
   },
   journal: {
     index: "05",

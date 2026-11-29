@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Reveal, { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import { IconArrow } from "@/components/Icons";
@@ -56,11 +55,6 @@ export default function Initiatives() {
                   </a>
                 </li>
               ))}
-              <li>
-                <Link href="/creations" className="link inline-flex items-center gap-1 text-[15px]">
-                  {s.designLocal} <IconArrow width={16} height={16} />
-                </Link>
-              </li>
             </ul>
           </Reveal>
         </div>
