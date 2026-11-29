@@ -12,9 +12,9 @@ export default function Initiatives() {
       <div className="container-site">
         <SectionHeader s={s} />
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 [perspective:1400px] sm:grid-cols-2">
           {s.items.map((it, i) => (
-            <Reveal key={it.title} delay={(i % 2) * 0.05} className={`card flex flex-col p-6 ${i === 0 ? "sm:col-span-2" : ""}`}>
+            <Reveal key={it.title} delay={(i % 2) * 0.05} className={`card tilt flex flex-col p-6 ${i === 0 ? "sm:col-span-2" : ""}`}>
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-ink/50">{it.role}</p>
@@ -52,7 +52,7 @@ export default function Initiatives() {
               {shared.behance.map((b) => (
                 <li key={b.href}>
                   <a href={b.href} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1 text-[15px]">
-                    Behance — {b[lang]} <IconArrow width={16} height={16} />
+                    Behance · {b[lang]} <IconArrow width={16} height={16} />
                   </a>
                 </li>
               ))}

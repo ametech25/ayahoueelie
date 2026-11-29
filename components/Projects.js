@@ -10,7 +10,7 @@ const statusStyle = {
 
 function ProjectCard({ p, t }) {
   return (
-    <article className="card flex h-full flex-col p-6 transition-shadow duration-300 hover:shadow-lift sm:p-8">
+    <article className="card tilt flex h-full flex-col p-6 transition-shadow duration-300 hover:shadow-lift sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-ink/50">{p.code}</p>
         <span className={`rounded-full border px-2.5 py-1 font-mono text-[11px] ${statusStyle[p.status]}`}>
@@ -67,7 +67,7 @@ export default function Projects() {
         <SectionHeader s={t.projects} />
         <div className="grid gap-5 lg:grid-cols-2">
           {t.projects.items.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 2) * 0.06}>
+            <Reveal key={p.id} delay={(i % 2) * 0.06} className="[perspective:1400px]">
               <ProjectCard p={p} t={t} />
             </Reveal>
           ))}

@@ -179,6 +179,86 @@ html[data-intro="skip"] .intro-overlay {
   background-size: 48px 48px;
 }
 
+/* Halos qui dérivent lentement (fond « tableau de bord ») */
+.drift-a {
+  animation: drift-a 18s ease-in-out infinite alternate;
+}
+.drift-b {
+  animation: drift-b 22s ease-in-out infinite alternate;
+}
+@keyframes drift-a {
+  to {
+    transform: translate(-90px, 70px) scale(1.12);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate(110px, -60px) scale(0.9);
+  }
+}
+
+/* Anneaux de visée autour du portrait */
+.hud-spin {
+  animation: hud-spin 90s linear infinite;
+}
+.hud-spin-rev {
+  animation: hud-spin 60s linear infinite reverse;
+}
+@keyframes hud-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Balayage de vérification sur le portrait, puis pause */
+.scan-once {
+  top: -6rem;
+  animation: scan-photo 10s cubic-bezier(0.45, 0, 0.2, 1) 4.8s infinite both;
+}
+html[data-intro="skip"] .scan-once {
+  animation-delay: 1s;
+}
+@keyframes scan-photo {
+  0% {
+    top: -6rem;
+  }
+  16%,
+  100% {
+    top: 100%;
+  }
+}
+
+/* Cartes qui s'inclinent sous le pointeur (propriété rotate, compatible Framer Motion) */
+.tilt {
+  transition-property: border-color, box-shadow, transform, rotate;
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Grands numéros de phase en contour (parcours) */
+.stroke-num {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(var(--accent) / 0.28);
+}
+
+/* Cadres filaires en 3D au-dessus du sol de grille (pied de page) */
+.frame-stage {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+.frame-spin {
+  animation: frame-spin 24s linear infinite;
+  box-shadow: 0 0 18px rgb(102 178 255 / 0.25), inset 0 0 18px rgb(102 178 255 / 0.12);
+}
+@keyframes frame-spin {
+  from {
+    transform: rotateX(14deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(14deg) rotateY(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -187,6 +267,7 @@ html[data-intro="skip"] .intro-overlay {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

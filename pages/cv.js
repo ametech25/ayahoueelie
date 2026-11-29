@@ -11,7 +11,7 @@ export default function CV() {
   return (
     <>
       <Head>
-        <title>{`${t.cvPage.title} — Élie AYAHOUÉ`}</title>
+        <title>{`${t.cvPage.title} | Élie AYAHOUÉ`}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       <header className="fixed inset-x-0 top-0 z-10 border-b border-ink/[0.08] bg-surface/95 backdrop-blur">
@@ -27,7 +27,7 @@ export default function CV() {
         </div>
       </header>
       <main className="bg-soft pt-16">
-        <iframe src={`${pdf}#view=FitH`} title="CV — Élie AYAHOUÉ" className="block h-[calc(100vh-4rem)] w-full border-0" />
+        <iframe src={`${pdf}#view=FitH`} title="CV de Mawuflimi Élie AYAHOUÉ" className="block h-[calc(100vh-4rem)] w-full border-0" />
       </main>
     </>
   );

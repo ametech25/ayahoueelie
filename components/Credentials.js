@@ -8,7 +8,7 @@ import { IconArrow, IconShield } from "@/components/Icons";
 function CertCard({ c, labels, onOpen }) {
   const src = useAssetPath(c.image || "/images/favicon-ea.svg");
   return (
-    <article className="card group flex h-full flex-col overflow-hidden">
+    <article className="card tilt group flex h-full flex-col overflow-hidden">
       {c.image ? (
         <button type="button" onClick={() => onOpen({ src, title: c.name, caption: `${c.name} · ${c.issuer} · ${c.date}` })} className="relative block aspect-[3/2] overflow-hidden border-b border-ink/[0.08] bg-white" aria-label={`${labels.view} : ${c.name}`}>
           <img src={src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" />
@@ -54,7 +54,7 @@ export default function Credentials() {
         <p className="eyebrow mb-5 !text-ok">{c.obtainedTitle}</p>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {c.obtained.map((x, i) => (
-            <Reveal key={x.name} delay={(i % 4) * 0.05}>
+            <Reveal key={x.name} delay={(i % 4) * 0.05} className="h-full [perspective:1200px]">
               <CertCard c={x} labels={c.labels} onOpen={setOpen} />
             </Reveal>
           ))}

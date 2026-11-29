@@ -11,6 +11,39 @@ const fade = (d) => ({
   transition: { duration: 0.6, delay: d, ease: [0.22, 1, 0.36, 1] },
 });
 
+// Anneaux de visée (HUD) qui tournent lentement derrière le portrait
+const TICKS = Array.from({ length: 72 }, (_, i) => i);
+function Hud() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[128%] -translate-x-1/2 -translate-y-1/2 lg:w-[150%]">
+      <svg viewBox="0 0 200 200" className="h-full w-full overflow-visible">
+        <g className="hud-spin" style={{ transformOrigin: "100px 100px" }}>
+          {TICKS.map((i) => {
+            const a = (i / TICKS.length) * Math.PI * 2;
+            const r1 = i % 6 === 0 ? 89 : 92;
+            return (
+              <line
+                key={i}
+                x1={100 + Math.cos(a) * r1}
+                y1={100 + Math.sin(a) * r1}
+                x2={100 + Math.cos(a) * 95}
+                y2={100 + Math.sin(a) * 95}
+                stroke="rgb(var(--accent) / 0.35)"
+                strokeWidth={i % 6 === 0 ? 0.7 : 0.4}
+              />
+            );
+          })}
+          <circle cx="195" cy="100" r="1.6" fill="rgb(var(--accent))" />
+        </g>
+        <g className="hud-spin-rev" style={{ transformOrigin: "100px 100px" }}>
+          <circle cx="100" cy="100" r="84" fill="none" stroke="rgb(var(--accent) / 0.3)" strokeWidth="0.6" strokeDasharray="34 10 4 10" />
+        </g>
+        <circle cx="100" cy="100" r="76" fill="none" stroke="rgb(var(--accent) / 0.12)" strokeWidth="0.5" />
+      </svg>
+    </div>
+  );
+}
+
 // Hero « direction » : nom et portrait d'abord, puis le positionnement et les repères clés
 export default function Hero() {
   const { t, shared } = usePrefs();
@@ -21,7 +54,8 @@ export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-[72px]">
       <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_20%,black,transparent_70%)]" />
-      <div aria-hidden className="absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-accent/10 blur-3xl" />
+      <div aria-hidden className="drift-a absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-accent/10 blur-3xl" />
+      <div aria-hidden className="drift-b absolute -left-48 top-1/3 h-[420px] w-[420px] rounded-full bg-link/[0.07] blur-3xl" />
       <NetworkCanvas className="opacity-70 [mask-image:linear-gradient(to_right,transparent_5%,black_55%)] max-lg:opacity-40" />
 
       <div className="container-site relative grid items-center gap-14 pb-14 pt-12 sm:pt-16 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
@@ -62,9 +96,13 @@ export default function Hero() {
 
         {/* Portrait : cadre de visée, badge d'identité */}
         <motion.figure {...fade(0.05)} className="relative order-1 mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:order-2 lg:max-w-none">
-          <div className="relative">
-            <div className="overflow-hidden rounded-card border border-ink/[0.08] bg-soft shadow-lift">
+          <div className="relative isolate">
+            <Hud />
+            <div className="relative overflow-hidden rounded-card border border-ink/[0.08] bg-soft shadow-lift">
               <img src={photo} alt={h.photoAlt} width={533} height={800} className="aspect-[4/5] w-full object-cover object-top" decoding="async" />
+              <span aria-hidden className="scan-once pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-accent/25 to-transparent">
+                <span className="absolute inset-x-0 bottom-1/2 h-px bg-accent shadow-[0_0_12px_rgb(var(--accent))]" />
+              </span>
             </div>
             {["-left-3 -top-3 border-l-2 border-t-2", "-right-3 -top-3 border-r-2 border-t-2", "-left-3 -bottom-3 border-b-2 border-l-2", "-right-3 -bottom-3 border-b-2 border-r-2"].map((c) => (
               <span key={c} aria-hidden className={`absolute h-8 w-8 rounded-[4px] border-accent ${c}`} />

@@ -1,4 +1,4 @@
-import Reveal from "@/components/Reveal";
+import Reveal, { KineticTitle } from "@/components/Reveal";
 import Scramble from "@/components/Scramble";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
@@ -60,7 +60,7 @@ export default function FieldNotes() {
               <Scramble text={j.eyebrow} />
               <span aria-hidden className="inline-block h-3 w-1.5 animate-blink bg-azur-light" />
             </p>
-            <h2 className="font-display text-[1.6rem] font-semibold leading-[1.15] tracking-tight sm:text-[2.1rem]">{j.title}</h2>
+            <KineticTitle text={j.title} className="font-display text-[1.6rem] font-semibold leading-[1.15] tracking-tight sm:text-[2.1rem]" markClass="bg-azur/35" />
             <p className="mt-4 text-white/70">{j.intro}</p>
           </Reveal>
           <a href={JOURNAL_URL} className="btn border border-white/20 text-white hover:border-azur-light hover:text-azur-light">

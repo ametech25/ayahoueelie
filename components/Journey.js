@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useInView, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import Logo from "@/components/Logo";
@@ -116,6 +116,25 @@ function PhaseChip({ ph }) {
   );
 }
 
+// Grand numéro de phase en contour, qui glisse plus lentement que le contenu (parallaxe)
+function PhaseNumber({ n, side }) {
+  const ref = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [90, -90]);
+  const opacity = useTransform(scrollYProgress, [0, 0.25, 0.75, 1], [0, 1, 1, 0]);
+  return (
+    <div ref={ref} aria-hidden className={`pointer-events-none absolute inset-y-0 z-0 overflow-hidden ${side === "left" ? "left-0 lg:-left-6" : "right-0 lg:-right-6"}`}>
+      <motion.span
+        style={{ y, opacity }}
+        className="stroke-num block select-none pt-10 font-display text-[7.5rem] font-bold leading-none tracking-tight sm:text-[10rem] lg:text-[15rem]"
+      >
+        {n}
+      </motion.span>
+    </div>
+  );
+}
+
 export default function Journey() {
   const { t, shared } = usePrefs();
   const j = t.journey;
@@ -144,10 +163,11 @@ export default function Journey() {
             <span className="block h-3.5 w-3.5 rounded-full bg-accent shadow-[0_0_0_5px_rgb(var(--accent)/0.2),0_0_24px_rgb(var(--accent))]" />
           </motion.div>
 
-          {j.phases.map((ph) => (
-            <div key={ph.id}>
+          {j.phases.map((ph, k) => (
+            <div key={ph.id} className="relative">
+              <PhaseNumber n={ph.tag.slice(-2)} side={k % 2 ? "right" : "left"} />
               <PhaseChip ph={ph} />
-              <ol>
+              <ol className="relative z-[1]">
                 {ph.items.map((it) => (
                   <Row key={it.title} it={it} side={n++ % 2 === 0 ? "right" : "left"} nowLabel={j.now} logos={shared.logos} />
                 ))}

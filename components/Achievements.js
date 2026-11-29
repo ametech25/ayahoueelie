@@ -17,9 +17,9 @@ export default function Achievements() {
       </svg>
       <div className="container-site relative">
         <SectionHeader s={s} />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 [perspective:1400px] sm:grid-cols-2 lg:grid-cols-3">
           {s.items.map((it, i) => (
-            <Reveal key={it.label} delay={(i % 3) * 0.05} as="li" className="card h-full p-6 sm:p-7">
+            <Reveal key={it.label} delay={(i % 3) * 0.05} as="li" className="card tilt h-full p-6 sm:p-7">
               <div className="flex items-start justify-between gap-4">
                 <p className="font-display text-[2.4rem] font-bold leading-none tracking-tight text-accent">
                   <CountUp value={it.figure} />

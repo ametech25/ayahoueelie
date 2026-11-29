@@ -1,4 +1,4 @@
-import Reveal from "@/components/Reveal";
+import Reveal, { KineticTitle } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import Logo from "@/components/Logo";
@@ -21,6 +21,19 @@ export default function Contact() {
         <div className="grid-floor absolute inset-0" />
       </div>
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-[38%] h-[300px] w-[900px] -translate-x-1/2 rounded-full bg-azur/10 blur-3xl" />
+      <div aria-hidden className="frame-stage pointer-events-none absolute right-[4%] top-[14%] hidden h-[380px] w-[380px] lg:block xl:right-[8%]">
+        {[
+          { size: "100%", dur: "26s", delay: "0s", color: "border-azur-light/45" },
+          { size: "74%", dur: "20s", delay: "-6s", color: "border-azur/60" },
+          { size: "48%", dur: "16s", delay: "-3s", color: "border-white/35" },
+        ].map((f) => (
+          <span
+            key={f.size}
+            className={`frame-spin absolute inset-0 m-auto rounded-[22px] border ${f.color}`}
+            style={{ width: f.size, height: f.size, animationDuration: f.dur, animationDelay: f.delay }}
+          />
+        ))}
+      </div>
       <div className="container-site relative py-20 sm:py-28">
         <Reveal className="max-w-2xl">
           <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-azur-light">
@@ -29,7 +42,7 @@ export default function Contact() {
             {c.eyebrow}
             <span aria-hidden className="inline-block h-3 w-1.5 animate-blink bg-azur-light" />
           </p>
-          <h2 className="mt-4 font-display text-[1.6rem] font-semibold leading-tight sm:text-[2.1rem]">{c.title}</h2>
+          <KineticTitle text={c.title} className="mt-4 font-display text-[1.6rem] font-semibold leading-tight sm:text-[2.1rem]" markClass="bg-azur/35" />
           <p className="mt-4 text-white/70">{c.intro}</p>
         </Reveal>
 

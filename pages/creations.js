@@ -39,7 +39,7 @@ export default function Creations() {
   return (
     <>
       <Head>
-        <title>{`${t.creationsPage.title} — Élie AYAHOUÉ`}</title>
+        <title>{`${t.creationsPage.title} | Élie AYAHOUÉ`}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       <main className="container-site py-12 sm:py-20">
@@ -52,7 +52,7 @@ export default function Creations() {
         <div className="mt-6 flex flex-wrap gap-3">
           {shared.behance.map((b) => (
             <a key={b.href} href={b.href} target="_blank" rel="noopener noreferrer" className="btn-ghost !py-2.5">
-              Behance — {b[lang]} <IconArrow width={16} height={16} />
+              Behance · {b[lang]} <IconArrow width={16} height={16} />
             </a>
           ))}
         </div>

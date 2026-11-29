@@ -5,7 +5,7 @@ import { useAssetPath } from "@/hooks/useAssetPath";
 import { visiblePosts } from "@/lib/posts";
 import Navbar from "@/components/Navbar";
 import Contact from "@/components/Contact";
-import Reveal from "@/components/Reveal";
+import Reveal, { KineticTitle } from "@/components/Reveal";
 import Lightbox from "@/components/Lightbox";
 import { Cover, PostMeta } from "@/components/FieldNotes";
 
@@ -40,7 +40,7 @@ export default function Journal() {
   return (
     <>
       <Head>
-        <title>{`${j.pageTitle} — Mawuflimi Élie AYAHOUÉ`}</title>
+        <title>{`${j.pageTitle} | Mawuflimi Élie AYAHOUÉ`}</title>
         <meta name="description" content={j.pageIntro} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
@@ -50,7 +50,7 @@ export default function Journal() {
           <div aria-hidden className="absolute inset-0 [background-image:linear-gradient(rgb(102_178_255/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(102_178_255/0.07)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_30%_0%,black,transparent_70%)]" />
           <div className="container-site relative py-16 sm:py-24">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-azur-light">// {j.eyebrow}</p>
-            <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-6xl">{j.pageTitle}</h1>
+            <KineticTitle as="h1" text={j.pageTitle} className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-6xl" markClass="bg-azur/35" />
             <p className="mt-5 max-w-2xl text-lg text-white/70">{j.pageIntro}</p>
           </div>
         </header>
@@ -69,7 +69,7 @@ export default function Journal() {
                       </div>
                       <div>
                         <PostMeta post={p} />
-                        <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">{p.title}</h2>
+                        <KineticTitle text={p.title} mark={false} className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl" />
                         {p.draft && <p className="mt-3 inline-block rounded-md border border-[#F5B94A]/40 px-2 py-1 font-mono text-[11px] text-[#F5B94A]">{j.draft}</p>}
                         <div className="mt-5 space-y-4 leading-relaxed text-white/80">
                           {p.body.map((b, k) => (
