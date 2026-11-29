@@ -14,7 +14,11 @@ function useCardSpotlight() {
       card.style.setProperty("--my", `${e.clientY - r.top}px`);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onMove);
+    window.addEventListener("pointerdown", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onMove);
+    };
   }, []);
 }
 

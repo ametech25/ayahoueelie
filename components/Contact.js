@@ -4,6 +4,27 @@ import { useAssetPath } from "@/hooks/useAssetPath";
 import Logo from "@/components/Logo";
 import { IconMail, IconLinkedin, IconGithub, IconChat, IconDownload } from "@/components/Icons";
 
+const FRAMES = [
+  { size: "100%", dur: "26s", delay: "0s", color: "border-azur-light/45" },
+  { size: "74%", dur: "20s", delay: "-6s", color: "border-azur/60" },
+  { size: "48%", dur: "16s", delay: "-3s", color: "border-white/35" },
+];
+
+// Cadres filaires qui pivotent en 3D (au-dessus du sol de grille)
+function Frames({ className }) {
+  return (
+    <div aria-hidden className={`frame-stage pointer-events-none ${className}`}>
+      {FRAMES.map((f) => (
+        <span
+          key={f.size}
+          className={`frame-spin absolute inset-0 m-auto rounded-[22px] border ${f.color}`}
+          style={{ width: f.size, height: f.size, animationDuration: f.dur, animationDelay: f.delay }}
+        />
+      ))}
+    </div>
+  );
+}
+
 export default function Contact() {
   const { t, shared } = usePrefs();
   const c = t.contact;
@@ -21,19 +42,7 @@ export default function Contact() {
         <div className="grid-floor absolute inset-0" />
       </div>
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-[38%] h-[300px] w-[900px] -translate-x-1/2 rounded-full bg-azur/10 blur-3xl" />
-      <div aria-hidden className="frame-stage pointer-events-none absolute right-[4%] top-[14%] hidden h-[380px] w-[380px] lg:block xl:right-[8%]">
-        {[
-          { size: "100%", dur: "26s", delay: "0s", color: "border-azur-light/45" },
-          { size: "74%", dur: "20s", delay: "-6s", color: "border-azur/60" },
-          { size: "48%", dur: "16s", delay: "-3s", color: "border-white/35" },
-        ].map((f) => (
-          <span
-            key={f.size}
-            className={`frame-spin absolute inset-0 m-auto rounded-[22px] border ${f.color}`}
-            style={{ width: f.size, height: f.size, animationDuration: f.dur, animationDelay: f.delay }}
-          />
-        ))}
-      </div>
+      <Frames className="absolute right-[4%] top-[14%] hidden h-[380px] w-[380px] lg:block xl:right-[8%]" />
       <div className="container-site relative py-20 sm:py-28">
         <Reveal className="max-w-2xl">
           <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-azur-light">
@@ -73,7 +82,9 @@ export default function Contact() {
           </a>
         </div>
 
-        <div className="mt-20 flex flex-col gap-6 border-t border-white/10 pt-8 text-[14px] text-white/55 md:flex-row md:items-center md:justify-between">
+        <Frames className="relative mx-auto mt-14 h-40 w-40 lg:hidden" />
+
+        <div className="mt-14 flex flex-col gap-6 border-t lg:mt-20 border-white/10 pt-8 text-[14px] text-white/55 md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {shared.fullName} · Abidjan, Côte d'Ivoire
           </p>

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
@@ -120,14 +120,27 @@ function PhaseChip({ ph }) {
 function PhaseNumber({ n, side }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(min-width: 1024px)");
+    const on = () => setWide(m.matches);
+    on();
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  const amp = reduce ? 0 : wide ? 90 : 22;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [90, -90]);
+  const y = useTransform(scrollYProgress, [0, 1], [amp, -amp]);
   const opacity = useTransform(scrollYProgress, [0, 0.25, 0.75, 1], [0, 1, 1, 0]);
   return (
-    <div ref={ref} aria-hidden className={`pointer-events-none absolute inset-y-0 z-0 overflow-hidden ${side === "left" ? "left-0 lg:-left-6" : "right-0 lg:-right-6"}`}>
+    <div
+      ref={ref}
+      aria-hidden
+      className={`pointer-events-none relative -mb-10 flex h-24 justify-end overflow-hidden pr-1 sm:h-32 lg:absolute lg:inset-y-0 lg:z-0 lg:mb-0 lg:block lg:h-auto lg:pr-0 ${side === "left" ? "lg:-left-6" : "lg:-right-6"}`}
+    >
       <motion.span
         style={{ y, opacity }}
-        className="stroke-num block select-none pt-10 font-display text-[7.5rem] font-bold leading-none tracking-tight sm:text-[10rem] lg:text-[15rem]"
+        className="stroke-num block select-none font-display text-[5.5rem] font-bold leading-none tracking-tight sm:text-[7.5rem] lg:pt-10 lg:text-[15rem]"
       >
         {n}
       </motion.span>

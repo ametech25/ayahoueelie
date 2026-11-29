@@ -15,7 +15,7 @@ const fade = (d) => ({
 const TICKS = Array.from({ length: 72 }, (_, i) => i);
 function Hud() {
   return (
-    <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[128%] -translate-x-1/2 -translate-y-1/2 lg:w-[150%]">
+    <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[138%] -translate-x-1/2 -translate-y-1/2 sm:w-[132%] lg:w-[150%]">
       <svg viewBox="0 0 200 200" className="h-full w-full overflow-visible">
         <g className="hud-spin" style={{ transformOrigin: "100px 100px" }}>
           {TICKS.map((i) => {
@@ -95,7 +95,7 @@ export default function Hero() {
         </div>
 
         {/* Portrait : cadre de visée, badge d'identité */}
-        <motion.figure {...fade(0.05)} className="relative order-1 mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:order-2 lg:max-w-none">
+        <motion.figure {...fade(0.05)} className="relative order-1 mx-auto w-full max-w-[236px] sm:max-w-[320px] lg:order-2 lg:max-w-none">
           <div className="relative isolate">
             <Hud />
             <div className="relative overflow-hidden rounded-card border border-ink/[0.08] bg-soft shadow-lift">
@@ -108,9 +108,9 @@ export default function Hero() {
               <span key={c} aria-hidden className={`absolute h-8 w-8 rounded-[4px] border-accent ${c}`} />
             ))}
           </div>
-          <figcaption className="absolute -bottom-6 left-6 right-6 rounded-xl border border-ink/10 bg-card/95 px-4 py-3 shadow-soft backdrop-blur">
+          <figcaption className="absolute -bottom-6 -left-4 -right-4 rounded-xl sm:left-6 sm:right-6 border border-ink/10 bg-card/95 px-4 py-3 shadow-soft backdrop-blur">
             <span className="flex items-center justify-between gap-3">
-              <span className="font-display text-[13px] font-semibold tracking-tight">
+              <span className="font-display text-[12px] font-semibold tracking-tight sm:text-[13px]">
                 {shared.firstName} {shared.lastName}
               </span>
               <span className="h-2 w-2 shrink-0 rounded-full bg-ok shadow-[0_0_0_4px_rgb(var(--ok)/0.15)]" aria-hidden />

@@ -230,9 +230,18 @@ html[data-intro="skip"] .scan-once {
 
 /* Cartes qui s'inclinent sous le pointeur (propriété rotate, compatible Framer Motion) */
 .tilt {
-  transition-property: border-color, box-shadow, transform, rotate;
+  transition-property: border-color, box-shadow, transform, rotate, scale;
   transition-duration: 0.3s;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: none) {
+  .tilt:active {
+    scale: 0.985;
+  }
+  .tilt:active::after {
+    opacity: 1;
+  }
 }
 
 /* Grands numéros de phase en contour (parcours) */
