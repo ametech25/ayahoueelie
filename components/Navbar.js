@@ -65,7 +65,7 @@ export default function Navbar({ onHome = true }) {
       </a>
       <nav className="container-site flex h-[72px] items-center justify-between gap-4" aria-label="Navigation">
         <a href={onHome ? "#top" : HOME_URL} className="font-brand text-[12px] tracking-[0.12em] text-ink">
-          <span className="hidden sm:inline">MAWUFLIMI </span>ÉLIE <span className="text-accent">AYAHOUÉ</span>
+          <span className="text-accent">AYAHOUÉ</span> <span className="hidden sm:inline">MAWUFLIMI </span>ÉLIE
         </a>
 
         <ul className="hidden items-center gap-6 xl:flex">

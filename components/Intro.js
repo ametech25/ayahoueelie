@@ -47,7 +47,7 @@ export default function Intro() {
   }, []);
 
   if (phase === 4) return null;
-  const fullName = `${shared.firstName} ${shared.lastName}`.toUpperCase();
+  const fullName = `${shared.lastName} ${shared.firstName}`.toUpperCase();
   const status = phase === 0 ? i.boot : phase === 1 ? i.verify : i.granted;
 
   return (
@@ -125,7 +125,8 @@ export default function Intro() {
             {phase >= 1 && (
               <>
                 <p className="font-display text-[1.35rem] font-bold tracking-tight sm:text-4xl">
-                  <Scramble text={fullName} trigger="load" duration={1400} />
+                  <Scramble text={shared.lastName.toUpperCase()} trigger="load" duration={1400} />{" "}
+                  <Scramble text={shared.firstName.toUpperCase()} trigger="load" duration={1400} className="max-sm:block" />
                 </p>
                 <motion.p
                   className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-azur-light sm:text-[12px]"

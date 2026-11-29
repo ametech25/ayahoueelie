@@ -40,7 +40,7 @@ export default function Journal() {
   return (
     <>
       <Head>
-        <title>{`${j.pageTitle} | Mawuflimi Élie AYAHOUÉ`}</title>
+        <title>{`${j.pageTitle} | AYAHOUÉ Mawuflimi Élie`}</title>
         <meta name="description" content={j.pageIntro} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

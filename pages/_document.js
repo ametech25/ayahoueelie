@@ -21,7 +21,7 @@ export default function Document() {
         <noscript>
           <style>{`.intro-overlay{display:none!important}`}</style>
         </noscript>
-        <meta name="author" content="Mawuflimi Élie AYAHOUÉ" />
+        <meta name="author" content="AYAHOUÉ Mawuflimi Élie" />
       </Head>
       <body>
         <Main />

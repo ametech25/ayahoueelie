@@ -66,8 +66,8 @@ export default function Hero() {
           </motion.p>
 
           <motion.h1 {...fade(0.06)} className="mt-6 font-display font-bold leading-[1.02] tracking-tight">
-            <span className="block text-[2.2rem] sm:text-5xl lg:text-[3.5rem]">{shared.firstName}</span>
             <Scramble text={shared.lastName} trigger="load" duration={1300} className="block text-[2.6rem] text-accent sm:text-6xl lg:text-[4.4rem]" />
+            <span className="block text-[2.2rem] sm:text-5xl lg:text-[3.5rem]">{shared.firstName}</span>
           </motion.h1>
 
           <motion.p {...fade(0.12)} className="mt-5 font-mono text-[13px] uppercase tracking-[0.14em] text-ink/60">
@@ -111,7 +111,7 @@ export default function Hero() {
           <figcaption className="absolute -bottom-6 -left-4 -right-4 rounded-xl sm:left-6 sm:right-6 border border-ink/10 bg-card/95 px-4 py-3 shadow-soft backdrop-blur">
             <span className="flex items-center justify-between gap-3">
               <span className="font-display text-[12px] font-semibold tracking-tight sm:text-[13px]">
-                {shared.firstName} {shared.lastName}
+                {shared.lastName} {shared.firstName}
               </span>
               <span className="h-2 w-2 shrink-0 rounded-full bg-ok shadow-[0_0_0_4px_rgb(var(--ok)/0.15)]" aria-hidden />
             </span>

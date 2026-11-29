@@ -39,7 +39,7 @@ export default function Creations() {
   return (
     <>
       <Head>
-        <title>{`${t.creationsPage.title} | Élie AYAHOUÉ`}</title>
+        <title>{`${t.creationsPage.title} | AYAHOUÉ Mawuflimi Élie`}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       <main className="container-site py-12 sm:py-20">

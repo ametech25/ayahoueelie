@@ -96,7 +96,7 @@ export default function Manifesto() {
         <div className="mt-10 flex flex-wrap items-end gap-x-6 gap-y-2">
           <Signature text={m.signature} />
           <p className="pb-3 font-mono text-[12px] uppercase tracking-[0.14em] text-ink/55">
-            {shared.firstName} {shared.lastName}
+            {shared.lastName} {shared.firstName}
           </p>
         </div>
       </div>

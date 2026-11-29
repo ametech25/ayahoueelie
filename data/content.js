@@ -7,7 +7,7 @@
 export const shared = {
   firstName: "Mawuflimi Élie",
   lastName: "AYAHOUÉ",
-  fullName: "Mawuflimi Élie AYAHOUÉ",
+  fullName: "AYAHOUÉ Mawuflimi Élie",
   profileImage: "/images/profil-exec.webp",
   email: "ametech06@gmail.com",
   whatsapp: "2250707612092",
@@ -51,9 +51,9 @@ export const shared = {
 
 const fr = {
   meta: {
-    title: "Mawuflimi Élie AYAHOUÉ | Étudiant en cybersécurité et IA (ESATIC)",
+    title: "AYAHOUÉ Mawuflimi Élie | Étudiant en cybersécurité et IA (ESATIC)",
     description:
-      "Portfolio de Mawuflimi Élie AYAHOUÉ, étudiant en Licence 3 Cybersécurité et IA à l'ESATIC (Abidjan) : parcours, réalisations et projets, de la sécurité applicative à la sécurité Cloud.",
+      "Portfolio d'AYAHOUÉ Mawuflimi Élie, étudiant en Licence 3 Cybersécurité et IA à l'ESATIC (Abidjan) : parcours, réalisations et projets, de la sécurité applicative à la sécurité Cloud.",
   },
   ui: {
     nav: [
@@ -93,7 +93,7 @@ const fr = {
       { k: "Responsabilité", v: "Délégué de classe" },
     ],
     intro: { boot: "Initialisation de la connexion sécurisée", verify: "Vérification de l'identité", granted: "Accès autorisé", skip: "Passer", role: "Cybersécurité & Intelligence Artificielle · ESATIC" },
-    photoAlt: "Portrait de Mawuflimi Élie AYAHOUÉ",
+    photoAlt: "Portrait d'AYAHOUÉ Mawuflimi Élie",
   },
   manifesto: {
     text: "Je ne cherche pas à donner l'impression de tout maîtriser. Je construis une expertise réelle, projet après projet, avant de chercher la reconnaissance qui l'accompagne.",
@@ -531,9 +531,9 @@ const fr = {
 
 const en = {
   meta: {
-    title: "Mawuflimi Élie AYAHOUÉ | Cybersecurity and AI student (ESATIC)",
+    title: "AYAHOUÉ Mawuflimi Élie | Cybersecurity and AI student (ESATIC)",
     description:
-      "Portfolio of Mawuflimi Élie AYAHOUÉ, third-year Cybersecurity and AI student at ESATIC (Abidjan, Côte d'Ivoire): journey, achievements and projects, from application security to cloud security.",
+      "Portfolio of AYAHOUÉ Mawuflimi Élie, third-year Cybersecurity and AI student at ESATIC (Abidjan, Côte d'Ivoire): journey, achievements and projects, from application security to cloud security.",
   },
   ui: {
     nav: [
@@ -573,7 +573,7 @@ const en = {
       { k: "Responsibility", v: "Class representative" },
     ],
     intro: { boot: "Initialising secure connection", verify: "Verifying identity", granted: "Access granted", skip: "Skip", role: "Cybersecurity & Artificial Intelligence · ESATIC" },
-    photoAlt: "Portrait of Mawuflimi Élie AYAHOUÉ",
+    photoAlt: "Portrait of AYAHOUÉ Mawuflimi Élie",
   },
   manifesto: {
     text: "I'm not trying to look like I've mastered everything. I'm building real expertise, project after project, before looking for the recognition that comes with it.",
