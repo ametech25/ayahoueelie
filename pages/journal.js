@@ -8,7 +8,6 @@ import Contact from "@/components/Contact";
 import Reveal, { KineticTitle } from "@/components/Reveal";
 import Lightbox from "@/components/Lightbox";
 import { Cover, PostMeta } from "@/components/FieldNotes";
-import { IconLinkedin } from "@/components/Icons";
 
 function Photo({ ph, onOpen }) {
   const src = useAssetPath(ph.src);
@@ -33,7 +32,7 @@ function Quote({ text }) {
 
 // Journal de terrain : récits des sorties, conférences et déplacements tech
 export default function Journal() {
-  const { t, shared } = usePrefs();
+  const { t } = usePrefs();
   const j = t.journal;
   const posts = visiblePosts(j.posts);
   const [open, setOpen] = useState(null);
@@ -53,9 +52,6 @@ export default function Journal() {
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-azur-light">// {j.eyebrow}</p>
             <KineticTitle as="h1" text={j.pageTitle} className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-6xl" markClass="bg-azur/35" />
             <p className="mt-5 max-w-2xl text-lg text-white/70">{j.pageIntro}</p>
-            <a href={`${shared.linkedin}/recent-activity/all/`} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-[15px] font-medium text-white transition-colors hover:border-azur-light hover:text-azur-light">
-              <IconLinkedin width={17} height={17} /> {j.linkedinAll}
-            </a>
           </div>
         </header>
 
