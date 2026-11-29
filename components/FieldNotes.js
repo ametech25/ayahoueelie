@@ -2,19 +2,22 @@ import Reveal, { KineticTitle } from "@/components/Reveal";
 import Scramble from "@/components/Scramble";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
+import { dims } from "@/lib/imageSizes";
 import { visiblePosts } from "@/lib/posts";
 import { JOURNAL_URL } from "@/lib/links";
 import { IconArrow, IconPin } from "@/components/Icons";
 
 // Photo de couverture, ou cadre « photo à ajouter » pour un brouillon
-export function Cover({ post, label, className = "aspect-[4/3]" }) {
+export function Cover({ post, label, className = "aspect-[4/3]", priority = false }) {
   const src = useAssetPath(post.photos?.[0]?.src || "/images/favicon-ea.svg");
   if (post.photos?.length) {
     return (
       <img
         src={src}
         alt={post.photos[0].alt || post.title}
-        loading="lazy"
+        {...dims(post.photos[0].src)}
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : undefined}
         decoding="async"
         style={{ objectPosition: post.photos[0].pos || "50% 50%" }}
         className={`w-full object-cover ${className}`}
@@ -33,7 +36,7 @@ export function PostMeta({ post }) {
   return (
     <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em]">
       <span className="text-azur-light">{post.category}</span>
-      <span className="text-white/45">{post.dateLabel}</span>
+      <span className="text-white/55">{post.dateLabel}</span>
       <span className="inline-flex items-center gap-1 text-white/60">
         <IconPin width={12} height={12} /> {post.place}
       </span>
@@ -55,8 +58,8 @@ export default function FieldNotes() {
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <Reveal className="max-w-2xl">
             <p className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-azur-light">
-              <span className="text-white/40">[{j.index}]</span>
-              <span className="text-white/30">//</span>
+              <span className="text-white/55">[{j.index}]</span>
+              <span className="text-white/55">//</span>
               <Scramble text={j.eyebrow} />
               <span aria-hidden className="inline-block h-3 w-1.5 animate-blink bg-azur-light" />
             </p>

@@ -22,11 +22,10 @@ module.exports = {
         azur: { DEFAULT: "#007FFF", deep: "#0066CC", light: "#66B2FF", pale: "#E6F1FF" },
       },
       fontFamily: {
-        display: ["Unbounded", "sans-serif"],
-        brand: ["Michroma", "sans-serif"],
-        sans: ["Outfit", "system-ui", "sans-serif"],
-        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
-        signature: ["'Great Vibes'", "cursive"],
+        display: ["var(--font-display)", "sans-serif"],
+        brand: ["var(--font-brand)", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       borderRadius: { card: "16px" },
       boxShadow: {

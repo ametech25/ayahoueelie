@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 
@@ -38,7 +38,7 @@ export default function Orbit() {
         <div className="absolute left-1/2 top-1/2 h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2">
           <span aria-hidden className="absolute inset-[-10%] animate-radar rounded-full bg-accent/20" />
           <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-card shadow-[0_0_0_2px_rgb(var(--accent)/0.5),0_20px_60px_-10px_rgb(var(--accent)/0.5)]">
-            <img src={photo} alt="" className="h-full w-full object-cover" />
+            <img src={photo} alt="" width={480} height={480} loading="lazy" decoding="async" className="h-full w-full object-cover" />
           </div>
         </div>
 
@@ -60,7 +60,7 @@ export default function Orbit() {
       {/* Version mobile : portrait + liste */}
       <div className="flex flex-col items-center gap-5 sm:hidden">
         <div className="h-36 w-36 overflow-hidden rounded-full border-4 border-card shadow-[0_0_0_2px_rgb(var(--accent)/0.5)]">
-          <img src={photo} alt="" className="h-full w-full object-cover" />
+          <img src={photo} alt="" width={480} height={480} loading="lazy" decoding="async" className="h-full w-full object-cover" />
         </div>
         <ul className="flex flex-wrap justify-center gap-2">
           {tags.map((tag) => (

@@ -16,7 +16,7 @@ export default function Initiatives() {
             <Reveal key={it.title} delay={(i % 2) * 0.05} className={`card tilt flex flex-col p-6 ${i === 0 ? "sm:col-span-2" : ""}`}>
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-ink/50">{it.role}</p>
+                  <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-ink/60">{it.role}</p>
                   <h3 className="mt-2 text-lg font-semibold">{it.title}</h3>
                 </div>
                 {it.logo && <Logo src={shared.logos[it.logo]} alt={`Logo ${it.title}`} />}

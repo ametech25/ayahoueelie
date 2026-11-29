@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import Scramble from "@/components/Scramble";
@@ -33,9 +33,9 @@ export default function Intro() {
     }
     html.style.overflow = "hidden";
     const timers = [
-      setTimeout(() => setPhase(1), 900),
-      setTimeout(() => setPhase(2), 2700),
-      setTimeout(() => setPhase(3), 3500),
+      setTimeout(() => setPhase(1), 300),
+      setTimeout(() => setPhase(2), 1300),
+      setTimeout(() => setPhase(3), 1800),
     ];
     const onKey = (e) => e.key === "Escape" && setPhase(3);
     window.addEventListener("keydown", onKey);
@@ -58,7 +58,8 @@ export default function Intro() {
           className="intro-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#040D1D] text-white"
           initial={{ clipPath: "inset(0 0 0% 0)" }}
           exit={{ clipPath: "inset(0 0 100% 0)" }}
-          transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+          onClick={() => setPhase(3)}
           role="dialog"
           aria-label={fullName}
         >
@@ -71,7 +72,7 @@ export default function Intro() {
             className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-azur-light to-transparent"
             initial={{ top: "0%", opacity: 0 }}
             animate={{ top: ["0%", "100%"], opacity: [0, 1, 0] }}
-            transition={{ duration: 1.6, ease: "easeInOut" }}
+            transition={{ duration: 1.1, ease: "easeInOut" }}
           />
 
           <button
@@ -85,18 +86,18 @@ export default function Intro() {
           {/* Cadre photo avec repères de visée */}
           <motion.div
             className="relative h-[230px] w-[184px] sm:h-[270px] sm:w-[216px]"
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ scale: 0.94 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="absolute inset-0 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
               <motion.img
                 src={photo}
                 alt=""
                 className="h-full w-full object-cover object-top"
-                initial={{ filter: "grayscale(1) blur(8px)", opacity: 0.25 }}
+                initial={{ filter: "grayscale(1) blur(6px)", opacity: 0.55 }}
                 animate={phase >= 1 ? { filter: "grayscale(0) blur(0px)", opacity: 1 } : {}}
-                transition={{ duration: 1.1, ease: "easeOut" }}
+                transition={{ duration: 0.7, ease: "easeOut" }}
               />
               {phase === 1 && (
                 <motion.div
@@ -104,7 +105,7 @@ export default function Intro() {
                   className="absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-azur-light/35 to-transparent"
                   initial={{ top: "-20%" }}
                   animate={{ top: "110%" }}
-                  transition={{ duration: 1.3, ease: "easeInOut", repeat: 1 }}
+                  transition={{ duration: 0.9, ease: "easeInOut" }}
                 />
               )}
             </div>
@@ -125,14 +126,14 @@ export default function Intro() {
             {phase >= 1 && (
               <>
                 <p className="font-display text-[1.35rem] font-bold tracking-tight sm:text-4xl">
-                  <Scramble text={shared.lastName.toUpperCase()} trigger="load" duration={1400} />{" "}
-                  <Scramble text={shared.firstName.toUpperCase()} trigger="load" duration={1400} className="max-sm:block" />
+                  <Scramble text={shared.lastName.toUpperCase()} trigger="load" duration={800} />{" "}
+                  <Scramble text={shared.firstName.toUpperCase()} trigger="load" duration={800} className="max-sm:block" />
                 </p>
                 <motion.p
                   className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-azur-light sm:text-[12px]"
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6, duration: 0.5 }}
+                  transition={{ delay: 0.3, duration: 0.4 }}
                 >
                   {i.role}
                 </motion.p>
@@ -147,7 +148,7 @@ export default function Intro() {
                 {phase >= 2 ? "✓" : "▸"} {status}
                 {phase < 2 && <span className="animate-blink">_</span>}
               </span>
-              <span className="text-white/35">{phase >= 2 ? "100%" : phase === 1 ? "64%" : "18%"}</span>
+              <span className="text-white/55">{phase >= 2 ? "100%" : phase === 1 ? "64%" : "18%"}</span>
             </div>
             <div className="mt-2 h-[2px] overflow-hidden rounded-full bg-white/10">
               <motion.div

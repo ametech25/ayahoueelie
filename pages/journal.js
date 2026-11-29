@@ -2,6 +2,7 @@ import Head from "next/head";
 import { useState } from "react";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
+import { dims } from "@/lib/imageSizes";
 import { visiblePosts } from "@/lib/posts";
 import Navbar from "@/components/Navbar";
 import Contact from "@/components/Contact";
@@ -14,7 +15,7 @@ function Photo({ ph, onOpen }) {
   return (
     <figure className="mb-4 break-inside-avoid overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
       <button type="button" onClick={() => onOpen({ src, title: ph.alt, caption: ph.caption })} className="group block w-full overflow-hidden" aria-label={ph.alt}>
-        <img src={src} alt={ph.alt || ""} loading="lazy" decoding="async" className="w-full transition-transform duration-500 group-hover:scale-[1.03]" />
+        <img src={src} alt={ph.alt || ""} {...dims(ph.src)} loading="lazy" decoding="async" className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
       </button>
       {ph.caption && <figcaption className="px-3 py-2.5 text-[13px] text-white/70">{ph.caption}</figcaption>}
     </figure>
@@ -58,14 +59,14 @@ export default function Journal() {
         <div className="container-site py-14 sm:py-20">
           {!posts.length && <p className="text-white/60">{j.empty}</p>}
           <ol className="relative space-y-20 border-l border-white/10 pl-6 sm:pl-10">
-            {posts.map((p) => (
+            {posts.map((p, i) => (
               <li key={p.slug} id={p.slug} className="relative scroll-mt-28">
                 <span aria-hidden className="absolute -left-[31px] top-2 h-3 w-3 rounded-full bg-azur-light shadow-[0_0_0_5px_rgb(102_178_255/0.15)] sm:-left-[47px]" />
                 <Reveal>
                   <article>
                     <div className="grid items-start gap-8 lg:grid-cols-[1fr_1fr]">
                       <div className="overflow-hidden rounded-card border border-white/10 lg:sticky lg:top-24">
-                        <Cover post={p} label={j.photoTodo} className={p.photos?.[0]?.tall ? "aspect-[4/5]" : "aspect-[4/3]"} />
+                        <Cover post={p} priority={i === 0} label={j.photoTodo} className={p.photos?.[0]?.tall ? "aspect-[4/5]" : "aspect-[4/3]"} />
                       </div>
                       <div>
                         <PostMeta post={p} />

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { m as motion, useScroll, useSpring } from "framer-motion";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import { IconMenu, IconClose, IconDownload, IconSun, IconMoon } from "@/components/Icons";
@@ -14,12 +14,12 @@ export function Toggles() {
         type="button"
         onClick={toggleLang}
         className="icon-btn font-mono text-[12px] font-medium tracking-wider"
-        aria-label={t.ui.langSwitch}
+        aria-label={`FR / EN, ${t.ui.langSwitch}`}
         title={t.ui.langSwitch}
       >
-        <span className={lang === "fr" ? "text-ink" : "text-ink/40"}>FR</span>
-        <span className="mx-1 text-ink/25">/</span>
-        <span className={lang === "en" ? "text-ink" : "text-ink/40"}>EN</span>
+        <span className={lang === "fr" ? "text-ink" : "text-ink/60"}>FR</span>
+        <span aria-hidden className="mx-1 text-ink/25">/</span>
+        <span className={lang === "en" ? "text-ink" : "text-ink/60"}>EN</span>
       </button>
       <button
         type="button"
@@ -65,7 +65,7 @@ export default function Navbar({ onHome = true }) {
       </a>
       <nav className="container-site flex h-[72px] items-center justify-between gap-4" aria-label="Navigation">
         <a href={onHome ? "#top" : HOME_URL} className="font-brand text-[12px] tracking-[0.12em] text-ink">
-          <span className="text-accent">AYAHOUÉ</span> <span className="hidden sm:inline">MAWUFLIMI </span>ÉLIE
+          <span className="text-link">AYAHOUÉ</span> <span className="hidden sm:inline">MAWUFLIMI </span>ÉLIE
         </a>
 
         <ul className="hidden items-center gap-6 xl:flex">

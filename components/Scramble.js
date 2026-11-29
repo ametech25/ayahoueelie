@@ -45,8 +45,10 @@ export default function Scramble({ text, className = "", duration = 900, trigger
   }, [text, duration, trigger]);
 
   return (
-    <span ref={ref} className={className} aria-label={text}>
-      <span aria-hidden>{out}</span>
+    <span ref={ref} className={`relative ${className}`}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden className="invisible">{text}</span>
+      <span aria-hidden className="absolute left-0 top-0 whitespace-nowrap">{out}</span>
     </span>
   );
 }

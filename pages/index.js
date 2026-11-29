@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { useAssetPath } from "@/hooks/useAssetPath";
 import { usePrefs } from "@/lib/prefs";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
@@ -17,7 +18,8 @@ import Contact from "@/components/Contact";
 const URL = "https://ametech25.github.io/ayahoueelie/";
 
 export default function Home() {
-  const { t } = usePrefs();
+  const { t, shared } = usePrefs();
+  const portrait = useAssetPath(shared.profileImage);
   return (
     <>
       <Head>
@@ -29,6 +31,7 @@ export default function Home() {
         <meta property="og:type" content="profile" />
         <meta property="og:url" content={URL} />
         <meta property="og:image" content={`${URL}images/profil-exec.jpg`} />
+        <link rel="preload" as="image" href={portrait} fetchpriority="high" />
         <meta name="twitter:card" content="summary" />
       </Head>
       <Intro />

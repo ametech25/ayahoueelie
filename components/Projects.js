@@ -12,7 +12,7 @@ function ProjectCard({ p, t }) {
   return (
     <article className="card tilt flex h-full flex-col p-6 transition-shadow duration-300 hover:shadow-lift sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-ink/50">{p.code}</p>
+        <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-ink/60">{p.code}</p>
         <span className={`rounded-full border px-2.5 py-1 font-mono text-[11px] ${statusStyle[p.status]}`}>
           {t.projects.status[p.status]}
         </span>
@@ -22,7 +22,7 @@ function ProjectCard({ p, t }) {
       <p className="mt-3 text-ink/75">{p.summary}</p>
 
       <div className="mt-6">
-        <p className="eyebrow !text-ink/50">{t.ui.role}</p>
+        <p className="eyebrow !text-ink/60">{t.ui.role}</p>
         <p className="mt-1.5 font-semibold">{p.role}</p>
         <ul className="mt-3 space-y-2 text-[15px] text-ink/75">
           {p.contributions.map((c) => (
@@ -36,12 +36,12 @@ function ProjectCard({ p, t }) {
 
       {p.lesson && (
         <div className="mt-6 rounded-xl border-l-2 border-accent bg-soft p-4">
-          <p className="eyebrow !text-ink/50">{t.ui.lesson}</p>
+          <p className="eyebrow !text-ink/60">{t.ui.lesson}</p>
           <p className="mt-1.5 text-[15px] text-ink/80">{p.lesson}</p>
         </div>
       )}
 
-      {p.note && <p className="mt-5 text-[14px] italic text-ink/55">{p.note}</p>}
+      {p.note && <p className="mt-5 text-[14px] italic text-ink/60">{p.note}</p>}
 
       <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-6">
         <ul className="flex flex-wrap gap-2" aria-label={t.ui.techs}>

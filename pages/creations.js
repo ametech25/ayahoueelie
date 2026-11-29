@@ -18,7 +18,7 @@ function Thumb({ crea, lang, onOpen }) {
         <img src={src} alt={crea[lang]} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
       </div>
       <div className="p-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink/50">{crea.cat[lang]}</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink/60">{crea.cat[lang]}</p>
         <p className="mt-1 font-medium leading-snug">{crea[lang]}</p>
       </div>
     </button>

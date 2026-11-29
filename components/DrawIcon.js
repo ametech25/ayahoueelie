@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { m as motion, useInView } from "framer-motion";
 
 // Icônes au trait qui se dessinent à l'apparition (esprit « dessin à la main »)
 const ICONS = {

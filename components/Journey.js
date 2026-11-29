@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { m as motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import Logo from "@/components/Logo";
@@ -51,7 +51,7 @@ function Row({ it, side, nowLabel, logos }) {
           className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-xl border-2 transition-all duration-500 ${
             active
               ? "border-accent bg-accent text-white shadow-[0_0_0_5px_rgb(var(--accent)/0.15),0_0_22px_rgb(var(--accent)/0.55)]"
-              : "border-ink/15 bg-card text-ink/50"
+              : "border-ink/15 bg-card text-ink/60"
           }`}
         >
           <Icon width={18} height={18} />
@@ -77,7 +77,7 @@ function Row({ it, side, nowLabel, logos }) {
           </div>
           <div className="mt-3 flex flex-col-reverse items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
             <div className="min-w-0">
-              <h4 className={`font-semibold leading-snug ${isNow ? "font-display text-lg" : "text-[17px]"}`}>{it.title}</h4>
+              <h3 className={`font-semibold leading-snug ${isNow ? "font-display text-lg" : "text-[17px]"}`}>{it.title}</h3>
               <p className="mt-1 text-[15px] text-ink/65">{it.org}</p>
             </div>
             {it.logo && <Logo src={logos[it.logo]} alt={`Logo ${it.logo.toUpperCase()}`} className="h-8" />}
@@ -108,9 +108,9 @@ function PhaseChip({ ph }) {
           active ? "border-accent/55" : "border-ink/10"
         }`}
       >
-        <span className="text-accent">{ph.tag}</span>
+        <span className="text-link">{ph.tag}</span>
         <span className="text-ink">{ph.label}</span>
-        <span className="text-ink/45">{ph.period}</span>
+        <span className="text-ink/60">{ph.period}</span>
       </div>
     </div>
   );

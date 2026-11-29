@@ -46,8 +46,8 @@ export default function Contact() {
       <div className="container-site relative py-20 sm:py-28">
         <Reveal className="max-w-2xl">
           <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-azur-light">
-            <span className="text-white/40">[{c.index}]</span>
-            <span className="text-white/30">//</span>
+            <span className="text-white/55">[{c.index}]</span>
+            <span className="text-white/55">//</span>
             {c.eyebrow}
             <span aria-hidden className="inline-block h-3 w-1.5 animate-blink bg-azur-light" />
           </p>

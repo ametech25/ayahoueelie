@@ -1,7 +1,8 @@
 import "@/styles/globals.css";
-import { MotionConfig } from "framer-motion";
+import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import { useEffect } from "react";
 import { PrefsProvider } from "@/lib/prefs";
+import { display, sans, mono, brand } from "@/lib/fonts";
 
 // Halo qui suit le pointeur sur les cartes (.card)
 function useCardSpotlight() {
@@ -56,14 +57,63 @@ function useCardTilt() {
   }, []);
 }
 
+// Apparitions au scroll : un seul observateur pour tous les [data-reveal]
+function useReveal() {
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.setAttribute("data-in", "");
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: "0px 0px -60px 0px" }
+    );
+    const scan = (root) => root.querySelectorAll?.("[data-reveal]:not([data-in])").forEach((el) => io.observe(el));
+    scan(document);
+    const mo = new MutationObserver((muts) => muts.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && (n.matches("[data-reveal]") ? io.observe(n) : scan(n)))));
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
+  }, []);
+}
+
+// Met en pause les animations CSS des sections qui ne sont pas à l'écran
+function usePauseOffscreen() {
+  useEffect(() => {
+    const els = document.querySelectorAll("main section, footer");
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.toggleAttribute("data-offscreen", !e.isIntersecting)),
+      { rootMargin: "200px 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
 export default function App({ Component, pageProps }) {
   useCardSpotlight();
   useCardTilt();
+  usePauseOffscreen();
+  useReveal();
   return (
     <PrefsProvider>
-      <MotionConfig reducedMotion="user">
-        <Component {...pageProps} />
-      </MotionConfig>
+      <style jsx global>{`
+        :root {
+          --font-display: ${display.style.fontFamily};
+          --font-sans: ${sans.style.fontFamily};
+          --font-mono: ${mono.style.fontFamily};
+          --font-brand: ${brand.style.fontFamily};
+        }
+      `}</style>
+      <LazyMotion features={domAnimation} strict>
+        <MotionConfig reducedMotion="user">
+          <Component {...pageProps} />
+        </MotionConfig>
+      </LazyMotion>
     </PrefsProvider>
   );
 }

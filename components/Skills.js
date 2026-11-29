@@ -25,7 +25,7 @@ export default function Skills() {
               <div className="mt-6 space-y-5">
                 {lvl.groups.map((g) => (
                   <div key={g.name}>
-                    <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-ink/50">{g.name}</p>
+                    <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-ink/60">{g.name}</p>
                     <ul className="mt-2 flex flex-wrap gap-2">
                       {g.items.map((x) => (
                         <li key={x} className="tag">{x}</li>

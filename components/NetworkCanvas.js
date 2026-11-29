@@ -10,7 +10,9 @@ export default function NetworkCanvas({ className = "" }) {
     const canvas = ref.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Image fixe si animations réduites ou sur téléphone (économie de batterie et de processeur)
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 767px)").matches;
+    let started = false;
     let w = 0, h = 0, dpr = 1, raf = 0, visible = true, frame = 0;
     let nodes = [], packets = [];
     let accent = "0 127 255", ink = "7 21 46";
@@ -88,7 +90,7 @@ export default function NetworkCanvas({ className = "" }) {
         ctx.shadowBlur = 0;
       }
 
-      if (!reduce && visible) raf = requestAnimationFrame(draw);
+      if (!reduce && visible && started) raf = requestAnimationFrame(draw);
     };
 
     const onMove = (e) => {
@@ -98,10 +100,15 @@ export default function NetworkCanvas({ className = "" }) {
     const onLeave = () => { mouse.x = mouse.y = -9999; };
 
     readColors(); resize(); draw();
+    // L'animation démarre après le chargement, pour ne pas ralentir le premier affichage
+    const startTimer = setTimeout(() => {
+      started = true;
+      if (visible && !reduce) raf = requestAnimationFrame(draw);
+    }, 1800);
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       cancelAnimationFrame(raf);
-      if (visible && !reduce) raf = requestAnimationFrame(draw);
+      if (visible && !reduce && started) raf = requestAnimationFrame(draw);
     });
     io.observe(canvas);
     const ro = new ResizeObserver(() => { resize(); if (reduce) draw(); });
@@ -112,7 +119,7 @@ export default function NetworkCanvas({ className = "" }) {
     document.addEventListener("pointerleave", onLeave);
 
     return () => {
-      cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); themeObs.disconnect();
+      clearTimeout(startTimer); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); themeObs.disconnect();
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
     };

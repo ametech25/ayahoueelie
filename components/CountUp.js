@@ -30,10 +30,12 @@ export default function CountUp({ value, className = "" }) {
   }, [target]);
 
   if (!m || !Number.isFinite(target)) return <span className={className}>{value}</span>;
-  const fmt = sep ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep) : String(n);
+  const format = (x) => (sep ? String(x).replace(/\B(?=(\d{3})+(?!\d))/g, sep) : String(x));
   return (
-    <span ref={ref} className={className} aria-label={value}>
-      <span aria-hidden>{m[1]}{fmt}{m[3]}</span>
+    <span ref={ref} className={`relative inline-block tabular-nums ${className}`}>
+      <span className="sr-only">{value}</span>
+      <span aria-hidden className="invisible">{m[1]}{format(target)}{m[3]}</span>
+      <span aria-hidden className="absolute left-0 top-0 whitespace-nowrap">{m[1]}{format(n)}{m[3]}</span>
     </span>
   );
 }
