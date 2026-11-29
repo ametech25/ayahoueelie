@@ -29,22 +29,8 @@ export default function Initiatives() {
               )}
             </Reveal>
           ))}
-        </div>
 
-        <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_1.2fr]">
-          <Reveal className="card p-6">
-            <h3 className="eyebrow">{s.eventsTitle}</h3>
-            <ul className="mt-4 space-y-3">
-              {s.events.map((e) => (
-                <li key={e} className="flex gap-3 text-[15px]">
-                  <span aria-hidden className="dot" />
-                  {e}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal delay={0.06} className="card p-6">
+          <Reveal delay={0.05} className="card tilt p-6 sm:col-span-2">
             <h3 className="eyebrow">{s.designTitle}</h3>
             <p className="mt-3 text-[15px] text-ink/70">{s.designText}</p>
             <ul className="mt-4 flex flex-col gap-2">

@@ -1,27 +1,6 @@
 import { useRef } from "react";
-import { m as motion, useInView, useScroll, useTransform } from "framer-motion";
+import { m as motion, useInView } from "framer-motion";
 import { usePrefs } from "@/lib/prefs";
-
-// Manifeste : les mots s'allument au fil du scroll (texte « surligné » comme dans un livre),
-// puis la signature se dessine à la main.
-function Word({ word, progress, range, marked }) {
-  const opacity = useTransform(progress, range, [0.14, 1]);
-  const mark = useTransform(progress, [range[1], Math.min(1, range[1] + 0.08)], [0, 1]);
-  return (
-    <span className="relative mr-[0.28em] inline-block">
-      {marked && (
-        <motion.span
-          aria-hidden
-          style={{ scaleX: mark }}
-          className="absolute inset-x-[-0.12em] bottom-[0.08em] top-[0.42em] -z-0 origin-left rounded-[3px] bg-accent/25"
-        />
-      )}
-      <motion.span style={{ opacity }} className="relative">
-        {word}
-      </motion.span>
-    </span>
-  );
-}
 
 // « Élie » en Great Vibes, vectorisé une fois pour toutes : pas de police à charger
 const SIGNATURE_PATH =
@@ -29,16 +8,16 @@ const SIGNATURE_PATH =
 
 function Signature({ text }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-20% 0px" });
+  const inView = useInView(ref, { once: true, margin: "-8% 0px" });
   return (
-    <svg ref={ref} viewBox="0 0 320 120" className="h-20 w-auto sm:h-24" aria-label={text} role="img">
+    <svg ref={ref} viewBox="0 0 320 120" className="h-16 w-auto sm:h-20" aria-label={text} role="img">
       <motion.path
         d={SIGNATURE_PATH}
         fill="none"
         stroke="rgb(var(--accent))"
         strokeWidth="1.4"
-        initial={{ pathLength: 0 }}
-        animate={inView ? { pathLength: 1 } : {}}
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={inView ? { pathLength: 1, opacity: 1 } : {}}
         transition={{ duration: 2.2, ease: "easeInOut" }}
       />
       <motion.path
@@ -54,45 +33,46 @@ function Signature({ text }) {
         stroke="rgb(var(--accent))"
         strokeWidth="2"
         strokeLinecap="round"
-        initial={{ pathLength: 0 }}
-        animate={inView ? { pathLength: 1 } : {}}
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={inView ? { pathLength: 1, opacity: 1 } : {}}
         transition={{ delay: 1.9, duration: 0.7, ease: "easeOut" }}
       />
     </svg>
   );
 }
 
-export default function Manifesto() {
+// Principe de travail : citation compacte, mots clés surlignés à l'apparition, signature manuscrite
+export default function ManifestoQuote() {
   const { t, shared } = usePrefs();
-  const m = t.manifesto;
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 55%"] });
-  const words = m.text.split(" ");
-  const n = words.length;
-
+  const mf = t.manifesto;
+  // Regroupe les mots surlignés consécutifs en un seul segment
+  const segments = [];
+  for (const w of mf.text.split(" ")) {
+    const hl = mf.highlight.includes(w);
+    const last = segments[segments.length - 1];
+    if (last && last.hl === hl) last.words.push(w);
+    else segments.push({ hl, words: [w] });
+  }
   return (
-    <section ref={ref} aria-label={m.caption} className="relative overflow-hidden py-24 sm:py-32">
-      <div aria-hidden className="absolute left-1/2 top-1/2 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.07] blur-3xl" />
-      <div className="container-site relative">
-        <p className="eyebrow mb-8 flex items-center gap-3">
-          <span className="h-px w-10 bg-link/50" />
-          {m.caption}
-        </p>
-        <blockquote className="max-w-4xl font-display text-[1.7rem] font-semibold leading-[1.3] tracking-tight sm:text-[2.6rem]">
-          <span className="sr-only">{m.text}</span>
-          <span aria-hidden>
-            {words.map((w, k) => (
-              <Word key={k} word={w} progress={scrollYProgress} range={[(k / n) * 0.85, ((k + 1) / n) * 0.85]} marked={m.highlight.includes(w)} />
-            ))}
+    <figure data-reveal="" className="mt-10 rounded-card border border-ink/10 bg-soft/70 p-6 sm:p-7">
+      <figcaption className="eyebrow mb-4 flex items-center gap-3">
+        <span aria-hidden className="h-px w-8 bg-link/50" />
+        {mf.caption}
+      </figcaption>
+      <blockquote className="font-display text-[1.15rem] font-semibold leading-snug tracking-tight sm:text-[1.35rem]">
+        {segments.map((sg, k) => (
+          <span key={k}>
+            {k > 0 && " "}
+            {sg.hl ? <span className="mq-mark">{sg.words.join(" ")}</span> : sg.words.join(" ")}
           </span>
-        </blockquote>
-        <div className="mt-10 flex flex-wrap items-end gap-x-6 gap-y-2">
-          <Signature text={m.signature} />
-          <p className="pb-3 font-mono text-[12px] uppercase tracking-[0.14em] text-ink/60">
-            {shared.lastName} {shared.firstName}
-          </p>
-        </div>
+        ))}
+      </blockquote>
+      <div className="mt-5 flex flex-wrap items-end gap-x-5 gap-y-1">
+        <Signature text={mf.signature} />
+        <p className="pb-2 font-mono text-[12px] uppercase tracking-[0.14em] text-ink/60">
+          {shared.lastName} {shared.firstName}
+        </p>
       </div>
-    </section>
+    </figure>
   );
 }

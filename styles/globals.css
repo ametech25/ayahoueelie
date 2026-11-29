@@ -206,6 +206,20 @@ html[data-intro="skip"] .intro-overlay {
   transform: scaleX(0);
 }
 
+/* Surligneur du principe de travail (s'étend à l'apparition) */
+.mq-mark {
+  background-image: linear-gradient(rgb(var(--accent) / 0.22), rgb(var(--accent) / 0.22));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 0.42em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+.js [data-reveal]:not([data-in]) .mq-mark {
+  background-size: 0% 0.42em;
+}
+
 /* Halos qui dérivent lentement (fond « tableau de bord ») */
 .drift-a {
   animation: drift-a 18s ease-in-out infinite alternate;

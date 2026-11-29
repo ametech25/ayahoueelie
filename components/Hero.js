@@ -3,6 +3,7 @@ import { useAssetPath } from "@/hooks/useAssetPath";
 import { IconDownload, IconLinkedin, IconGithub } from "@/components/Icons";
 import NetworkCanvas from "@/components/NetworkCanvas";
 import Scramble from "@/components/Scramble";
+import CountUp from "@/components/CountUp";
 
 // Apparition en CSS : visible dès le premier affichage, sans attendre le JavaScript
 const fade = (d) => ({ style: { animationDelay: `${d}s` } });
@@ -62,8 +63,8 @@ export default function Hero() {
 
       <div className="container-site relative grid items-center gap-14 pb-14 pt-12 sm:pt-16 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
         <div className="order-2 lg:order-1">
-          <p {...fade(0)} className="hero-in inline-flex items-center gap-2 rounded-full border border-ok/25 bg-ok/[0.07] px-3 py-1.5 text-[13px] font-medium text-ok">
-            <span className="h-2 w-2 rounded-full bg-ok" aria-hidden />
+          <p {...fade(0)} className="hero-in inline-flex items-center gap-2 rounded-2xl border border-ok/25 sm:rounded-full bg-ok/[0.07] px-3 py-1.5 text-[13px] font-medium text-ok">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-ok" aria-hidden />
             {h.availability}
           </p>
 
@@ -128,9 +129,12 @@ export default function Hero() {
       <div {...fade(0.36)} className="hero-in container-site relative pb-16 sm:pb-20">
         <dl className="grid grid-cols-2 border-y border-ink/10 lg:grid-cols-4">
           {h.strip.map((s, k) => (
-            <div key={s.k} className={`px-1 py-5 sm:px-5 ${k % 2 ? "border-l border-ink/10 pl-4" : ""} ${k > 1 ? "border-t border-ink/10 lg:border-t-0" : ""} ${k === 2 ? "lg:border-l" : ""}`}>
-              <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">{s.k}</dt>
-              <dd className="mt-1.5 font-semibold">{s.v}</dd>
+            <div key={s.k} className={`flex flex-col px-1 py-5 sm:px-5 ${k % 2 ? "border-l border-ink/10 pl-4" : ""} ${k > 1 ? "border-t border-ink/10 lg:border-t-0" : ""} ${k === 2 ? "lg:border-l" : ""}`}>
+              <dt className="order-2 mt-1.5 text-[14px] leading-snug text-ink/70">{s.k}</dt>
+              <dd className="order-1 font-display text-[1.7rem] font-bold leading-none tracking-tight text-accent sm:text-[2rem]">
+                <CountUp value={s.v} />
+                {s.sup && <sup className="ml-0.5 align-super text-[0.5em]">{s.sup}</sup>}
+              </dd>
             </div>
           ))}
         </dl>

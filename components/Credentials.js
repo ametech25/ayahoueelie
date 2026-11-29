@@ -11,12 +11,12 @@ function CertCard({ c, labels, onOpen }) {
   return (
     <article className="card tilt group flex h-full flex-col overflow-hidden">
       {c.image ? (
-        <button type="button" onClick={() => onOpen({ src, title: c.name, caption: `${c.name} · ${c.issuer} · ${c.date}` })} className="relative block aspect-[3/2] overflow-hidden border-b border-ink/[0.08] bg-white" aria-label={`${labels.view} : ${c.name}`}>
+        <button type="button" onClick={() => onOpen({ src, title: c.name, caption: `${c.name} · ${c.issuer} · ${c.date}` })} className="relative block aspect-[3/2] overflow-hidden border-b border-ink/[0.08] bg-white max-sm:hidden" aria-label={`${labels.view} : ${c.name}`}>
           <img src={src} alt="" {...dims(c.image)} loading="lazy" decoding="async" className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" />
           <span className="absolute bottom-3 right-3 rounded-full bg-night/85 px-3 py-1 font-mono text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100">{labels.view}</span>
         </button>
       ) : (
-        <div className="flex aspect-[3/2] items-center justify-center border-b border-ink/[0.08] bg-soft text-link">
+        <div className="flex aspect-[3/2] items-center justify-center border-b border-ink/[0.08] bg-soft text-link max-sm:hidden">
           <IconShield width={40} height={40} />
         </div>
       )}
@@ -29,6 +29,11 @@ function CertCard({ c, labels, onOpen }) {
         </p>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
           <span className="font-mono text-[12px] text-ink/60">{c.date}</span>
+          {c.image && (
+            <button type="button" onClick={() => onOpen({ src, title: c.name, caption: `${c.name} · ${c.issuer} · ${c.date}` })} className="link inline-flex items-center gap-1 text-[14px] sm:hidden">
+              {labels.view}
+            </button>
+          )}
           {c.verify ? (
             <a href={c.verify} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1 text-[14px]">
               {labels.verify} <IconArrow width={14} height={14} />

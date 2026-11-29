@@ -4,7 +4,6 @@ import { usePrefs } from "@/lib/prefs";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Achievements from "@/components/Achievements";
 import Projects from "@/components/Projects";
 import Journey from "@/components/Journey";
 import Credentials from "@/components/Credentials";
@@ -12,7 +11,6 @@ import Skills from "@/components/Skills";
 import Initiatives from "@/components/Initiatives";
 import FieldNotes from "@/components/FieldNotes";
 import Intro from "@/components/Intro";
-import Manifesto from "@/components/Manifesto";
 import Contact from "@/components/Contact";
 
 const URL = "https://ametech25.github.io/ayahoueelie/";
@@ -38,14 +36,12 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
-        <Manifesto />
         <About />
-        <Journey />
-        <Achievements />
         <Projects />
-        <FieldNotes />
         <Credentials />
         <Skills />
+        <Journey />
+        <FieldNotes />
         <Initiatives />
       </main>
       <Contact />

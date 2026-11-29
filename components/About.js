@@ -1,5 +1,6 @@
 import Reveal, { SectionHeader } from "@/components/Reveal";
 import Orbit from "@/components/Orbit";
+import ManifestoQuote from "@/components/Manifesto";
 import { usePrefs } from "@/lib/prefs";
 
 // À propos : récit personnel à gauche, portrait entouré de ses rôles à droite
@@ -19,6 +20,8 @@ export default function About() {
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
             </Reveal>
+
+            <ManifestoQuote />
 
             <Reveal delay={0.06} className="mt-10 grid gap-8 sm:grid-cols-2">
               <div>
