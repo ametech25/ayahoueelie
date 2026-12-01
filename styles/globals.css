@@ -70,7 +70,11 @@
   .card {
     @apply relative rounded-card border border-ink/[0.08] bg-card shadow-soft transition-[border-color,box-shadow,transform] duration-300;
   }
-  .card::after {
+  .spot {
+    position: relative;
+  }
+  .card::after,
+  .spot::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -83,7 +87,8 @@
   .card:hover {
     @apply border-accent/30;
   }
-  .card:hover::after {
+  .card:hover::after,
+  .spot:hover::after {
     opacity: 1;
   }
   .tag {
@@ -182,7 +187,9 @@ html[data-intro="skip"] .intro-overlay {
 
 /* Apparitions au scroll (data-reveal, piloté par _app.js) */
 .js [data-reveal]:not([data-reveal="kinetic"]) {
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 0.3s cubic-bezier(0.22, 1, 0.36, 1), scale 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s,
+    box-shadow 0.3s;
 }
 .js [data-reveal]:not([data-reveal="kinetic"]):not([data-in]) {
   opacity: 0;
@@ -299,7 +306,7 @@ html[data-intro="skip"] .scan-once {
 
 /* Cartes qui s'inclinent sous le pointeur (propriété rotate, compatible Framer Motion) */
 .tilt {
-  transition-property: border-color, box-shadow, transform, rotate, scale;
+  transition-property: color, background-color, border-color, box-shadow, transform, rotate, scale;
   transition-duration: 0.3s;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -308,7 +315,8 @@ html[data-intro="skip"] .scan-once {
   .tilt:active {
     scale: 0.985;
   }
-  .tilt:active::after {
+  .tilt:active::after,
+  .spot:active::after {
     opacity: 1;
   }
 }

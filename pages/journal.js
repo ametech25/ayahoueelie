@@ -13,7 +13,7 @@ import { Cover, PostMeta } from "@/components/FieldNotes";
 function Photo({ ph, onOpen }) {
   const src = useAssetPath(ph.src);
   return (
-    <figure className="mb-4 break-inside-avoid overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
+    <figure className="spot tilt mb-4 break-inside-avoid overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
       <button type="button" onClick={() => onOpen({ src, title: ph.alt, caption: ph.caption })} className="group block w-full overflow-hidden" aria-label={ph.alt}>
         <img src={src} alt={ph.alt || ""} {...dims(ph.src)} loading="lazy" decoding="async" className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
       </button>

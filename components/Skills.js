@@ -16,7 +16,7 @@ export default function Skills() {
         <SectionHeader s={s} />
         <div className="grid gap-5 lg:grid-cols-3">
           {s.levels.map((lvl, i) => (
-            <Reveal key={lvl.level} delay={i * 0.06} className={`rounded-card border bg-card p-6 shadow-soft sm:p-7 ${levelStyle[i].box}`}>
+            <Reveal key={lvl.level} delay={i * 0.06} className={`spot tilt rounded-card border bg-card p-6 shadow-soft sm:p-7 ${levelStyle[i].box}`}>
               <div className="flex items-center gap-3">
                 <span aria-hidden className={`h-3 w-3 rounded-full ${levelStyle[i].dot}`} />
                 <h3 className="font-display text-[15px] font-semibold uppercase tracking-[0.06em]">{lvl.level}</h3>

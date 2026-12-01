@@ -62,7 +62,7 @@ export default function Contact() {
                 href={href}
                 target={href.startsWith("mailto") ? undefined : "_blank"}
                 rel="noopener noreferrer"
-                className="group flex h-full items-center gap-4 rounded-card border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-azur-light/60 hover:bg-white/[0.06]"
+                className="spot tilt group flex h-full items-center gap-4 rounded-card border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-azur-light/60 hover:bg-white/[0.06]"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-azur-light/10 text-azur-light">
                   <Icon />

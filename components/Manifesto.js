@@ -54,7 +54,7 @@ export default function ManifestoQuote() {
     else segments.push({ hl, words: [w] });
   }
   return (
-    <figure data-reveal="" className="mt-10 rounded-card border border-ink/10 bg-soft/70 p-6 sm:p-7">
+    <figure data-reveal="" className="spot tilt mt-10 rounded-card border border-ink/10 bg-soft/70 p-6 sm:p-7">
       <figcaption className="eyebrow mb-4 flex items-center gap-3">
         <span aria-hidden className="h-px w-8 bg-link/50" />
         {mf.caption}

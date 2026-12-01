@@ -66,7 +66,7 @@ function Row({ it, side, nowLabel, logos }) {
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       >
         <Trace active={active} side={side} />
-        <div className={`card group p-5 sm:p-6 ${isNow ? "border-accent/50 shadow-[0_0_0_1px_rgb(var(--accent)/0.25),0_18px_50px_-12px_rgb(var(--accent)/0.35)]" : ""}`}>
+        <div className={`card tilt group p-5 sm:p-6 ${isNow ? "border-accent/50 shadow-[0_0_0_1px_rgb(var(--accent)/0.25),0_18px_50px_-12px_rgb(var(--accent)/0.35)]" : ""}`}>
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-md bg-soft px-2 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-link">{it.year}</span>
             {isNow && (

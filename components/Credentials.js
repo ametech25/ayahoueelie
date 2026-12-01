@@ -66,7 +66,7 @@ export default function Credentials() {
           ))}
         </div>
 
-        <Reveal delay={0.08} className="mt-6 rounded-card border border-dashed border-link/35 bg-card/60 p-6 sm:p-8">
+        <Reveal delay={0.08} className="spot tilt mt-6 rounded-card border border-dashed border-link/35 bg-card/60 p-6 sm:p-8">
           <p className="eyebrow">{c.nextTitle}</p>
           <ol className="mt-5 grid gap-5 md:grid-cols-3">
             {c.next.map((x, i) => (

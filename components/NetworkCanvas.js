@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
-// Réseau animé : nœuds, liaisons et paquets de données qui circulent.
+// Réseau animé : nœuds, liaisons et paquets de données qui circulent
+// (la réaction au pointeur est gérée pour tout le site par PointerNetwork).
 // Couleurs lues dans les variables CSS (suit le thème). Se met en pause hors écran
 // et devient une image fixe si l'utilisateur réduit les animations.
 export default function NetworkCanvas({ className = "" }) {
@@ -16,7 +17,6 @@ export default function NetworkCanvas({ className = "" }) {
     let w = 0, h = 0, dpr = 1, raf = 0, visible = true, frame = 0;
     let nodes = [], packets = [];
     let accent = "0 127 255", ink = "7 21 46";
-    const mouse = { x: -9999, y: -9999 };
 
     const readColors = () => {
       const cs = getComputedStyle(document.documentElement);
@@ -65,12 +65,6 @@ export default function NetworkCanvas({ className = "" }) {
             if (!reduce && packets.length < 7 && Math.random() < 0.0009) packets.push({ a, b, t: 0 });
           }
         }
-        // Liaison vers le pointeur : le réseau « détecte » le visiteur
-        const md = Math.hypot(nodes[i].x - mouse.x, nodes[i].y - mouse.y);
-        if (md < 180) {
-          ctx.strokeStyle = `rgb(${accent} / ${0.35 * (1 - md / 180)})`;
-          ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-        }
       }
 
       // Nœuds
@@ -93,11 +87,6 @@ export default function NetworkCanvas({ className = "" }) {
       if (!reduce && visible && started) raf = requestAnimationFrame(draw);
     };
 
-    const onMove = (e) => {
-      const r = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-    };
-    const onLeave = () => { mouse.x = mouse.y = -9999; };
 
     readColors(); resize(); draw();
     // L'animation démarre après le chargement, pour ne pas ralentir le premier affichage
@@ -115,13 +104,9 @@ export default function NetworkCanvas({ className = "" }) {
     ro.observe(canvas);
     const themeObs = new MutationObserver(() => { readColors(); if (reduce) draw(); });
     themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerleave", onLeave);
 
     return () => {
       clearTimeout(startTimer); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); themeObs.disconnect();
-      window.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 

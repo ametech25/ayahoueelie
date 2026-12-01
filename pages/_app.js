@@ -3,12 +3,13 @@ import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import { useEffect } from "react";
 import { PrefsProvider } from "@/lib/prefs";
 import { display, sans, mono, brand } from "@/lib/fonts";
+import PointerNetwork from "@/components/PointerNetwork";
 
 // Halo qui suit le pointeur sur les cartes (.card)
 function useCardSpotlight() {
   useEffect(() => {
     const onMove = (e) => {
-      const card = e.target.closest && e.target.closest(".card");
+      const card = e.target.closest && e.target.closest(".card, .spot");
       if (!card) return;
       const r = card.getBoundingClientRect();
       card.style.setProperty("--mx", `${e.clientX - r.left}px`);
@@ -40,13 +41,19 @@ function useCardTilt() {
       const card = e.target.closest && e.target.closest(".tilt");
       if (card !== current) reset();
       if (!card) return;
+      if (current !== card) {
+        // Perspective sur le parent (une fois), pour que l'inclinaison soit en 3D partout
+        const par = card.parentElement;
+        if (par && getComputedStyle(par).perspective === "none") par.style.perspective = "1400px";
+      }
       current = card;
       const r = card.getBoundingClientRect();
       const dx = ((e.clientX - r.left) / r.width) * 2 - 1;
       const dy = ((e.clientY - r.top) / r.height) * 2 - 1;
       const mag = Math.min(1, Math.hypot(dx, dy));
       if (mag < 0.02) return;
-      card.style.rotate = `${(-dy).toFixed(3)} ${dx.toFixed(3)} 0 ${(mag * MAX).toFixed(2)}deg`;
+      const max = Math.max(1.5, Math.min(MAX, 1800 / r.width)); // grandes cartes : inclinaison plus douce
+      card.style.rotate = `${(-dy).toFixed(3)} ${dx.toFixed(3)} 0 ${(mag * max).toFixed(2)}deg`;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", reset);
@@ -112,6 +119,7 @@ export default function App({ Component, pageProps }) {
       <LazyMotion features={domAnimation} strict>
         <MotionConfig reducedMotion="user">
           <Component {...pageProps} />
+          <PointerNetwork />
         </MotionConfig>
       </LazyMotion>
     </PrefsProvider>

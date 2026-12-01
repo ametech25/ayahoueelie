@@ -74,7 +74,7 @@ export default function FieldNotes() {
         <div className="grid gap-5 md:grid-cols-3">
           {posts.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.06}>
-              <a href={`${JOURNAL_URL}#${p.slug}`} className="group block h-full overflow-hidden rounded-card border border-white/10 bg-white/[0.03] transition-colors hover:border-azur-light/50">
+              <a href={`${JOURNAL_URL}#${p.slug}`} className="spot tilt group block h-full overflow-hidden rounded-card border border-white/10 bg-white/[0.03] transition-colors hover:border-azur-light/50">
                 <div className="overflow-hidden">
                   <div className="transition-transform duration-500 group-hover:scale-[1.03]">
                     <Cover post={p} label={j.photoTodo} />
