@@ -1,7 +1,7 @@
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import { IconDownload, IconLinkedin, IconGithub } from "@/components/Icons";
-import NetworkCanvas from "@/components/NetworkCanvas";
+import DustCanvas from "@/components/DustCanvas";
 import Scramble from "@/components/Scramble";
 import CountUp from "@/components/CountUp";
 
@@ -59,10 +59,10 @@ export default function Hero() {
       <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_20%,black,transparent_70%)]" />
       <div aria-hidden className="drift-a absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-accent/10 blur-3xl" />
       <div aria-hidden className="drift-b absolute -left-48 top-1/3 h-[420px] w-[420px] rounded-full bg-link/[0.07] blur-3xl" />
-      <NetworkCanvas className="opacity-70 [mask-image:linear-gradient(to_right,transparent_5%,black_55%)] max-lg:opacity-40" />
+      <DustCanvas />
 
       <div className="container-site relative grid items-center gap-14 pb-14 pt-12 sm:pt-16 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
-        <div className="order-2 lg:order-1">
+        <div data-dust-clear className="order-2 lg:order-1">
           <p {...fade(0)} className="hero-in inline-flex items-center gap-2 rounded-2xl border border-ok/25 sm:rounded-full bg-ok/[0.07] px-3 py-1.5 text-[13px] font-medium text-ok">
             <span className="h-2 w-2 shrink-0 rounded-full bg-ok" aria-hidden />
             {h.availability}
@@ -127,9 +127,9 @@ export default function Hero() {
 
       {/* Bande de repères : lecture « dossier de direction » */}
       <div {...fade(0.36)} className="hero-in container-site relative pb-16 sm:pb-20">
-        <dl className="grid grid-cols-2 border-y border-ink/10 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 rounded-2xl border border-ink/10 bg-card/80 shadow-soft backdrop-blur-sm lg:grid-cols-4">
           {h.strip.map((s, k) => (
-            <div key={s.k} className={`flex flex-col px-1 py-5 sm:px-5 ${k % 2 ? "border-l border-ink/10 pl-4" : ""} ${k > 1 ? "border-t border-ink/10 lg:border-t-0" : ""} ${k === 2 ? "lg:border-l" : ""}`}>
+            <div key={s.k} className={`flex flex-col px-4 py-5 sm:px-5 ${k % 2 ? "border-l border-ink/10 pl-4" : ""} ${k > 1 ? "border-t border-ink/10 lg:border-t-0" : ""} ${k === 2 ? "lg:border-l" : ""}`}>
               <dt className="order-2 mt-1.5 text-[14px] leading-snug text-ink/70">{s.k}</dt>
               <dd className="order-1 font-display text-[1.7rem] font-bold leading-none tracking-tight text-accent sm:text-[2rem]">
                 <CountUp value={s.v} />
