@@ -29,7 +29,7 @@ export const realisations = {
     intro:
       "À l'Association Chrétienne Évangélique de l'ESATIC, je n'étais pas responsable de la communication du mandat : le bureau m'a désigné pour diriger celle de deux événements spéciaux. Cette page présente les deux campagnes et les visuels que j'ai conçus.",
     back: "Retour aux engagements",
-    facts: ["Avril et juin 2026", "2 événements", "7 visuels conçus par moi"],
+    facts: ["Avril et juin 2026", "2 événements", "12 visuels conçus par moi"],
     roleTitle: "Mon rôle",
     role: [
       "Diriger la communication de l'Au revoir des L3 et M2, puis de la Nuit de l'Apothéose 2026.",
@@ -60,8 +60,13 @@ export const realisations = {
         steps: [
           { tag: "Teaser", title: "« Bientôt »", text: "Le logotype de la soirée, seul, en or sur fond vert : l'identité est installée avant l'annonce.", src: ace("apotheose-teaser") },
           { tag: "Annonce", title: "L'affiche officielle « SHIFT »", text: "Le thème, la date, le lieu, l'horaire et le dress code réunis sur une seule affiche.", src: ace("apotheose-affiche") },
+          { tag: "Artiste invité", title: "« Artiste invité : STARK2 »", text: "L'annonce de l'artiste de la soirée, avec la date, l'heure et le lieu.", src: ace("apotheose-artiste") },
+          { tag: "J-7", title: "« Dans 07 jours »", text: "Une semaine avant, le compte à rebours commence, avec un rappel aux membres : « As-tu soldé ta cota ? »", src: ace("apotheose-j7") },
+          { tag: "J-5", title: "« Encore 05 jours »", text: "Le compte à rebours continue : « Ça vient hein !!! »", src: ace("apotheose-j5") },
+          { tag: "J-2", title: "« Moins 02 jours »", text: "À deux jours de la soirée : « Ce qui arrive là ! »", src: ace("apotheose-j2") },
           { tag: "Solidarité", title: "« Dons aux orphelins »", text: "Le visuel de la collecte de dons organisée la veille, le jeudi 11 juin 2026, au foyer Akwaba d'Abobo : argent, vivres et vêtements.", src: ace("apotheose-dons") },
           { tag: "Jour J", title: "« Aujourd'hui »", text: "Le jour même, un rappel qui relie les éditions 2024 et 2025, en photos, à celle de 2026.", src: ace("apotheose-jour-j") },
+          { tag: "Après la soirée", title: "« Merci pour votre soutien et votre présence »", text: "Le remerciement après l'événement, avec des photos de la nuit et un renvoi vers la chaîne pour en voir plus.", src: ace("apotheose-merci") },
         ],
       },
     ],
@@ -75,7 +80,7 @@ export const realisations = {
     intro:
       "At ESATIC's Evangelical Christian Association, I was not the communications lead for the term: the board appointed me to lead the communications for two special events. This page presents both campaigns and the visuals I designed.",
     back: "Back to involvement",
-    facts: ["April and June 2026", "2 events", "7 visuals I designed"],
+    facts: ["April and June 2026", "2 events", "12 visuals I designed"],
     roleTitle: "My role",
     role: [
       "Leading the communications for the farewell for graduating L3 and M2 students, then for the Nuit de l'Apothéose 2026.",
@@ -106,8 +111,13 @@ export const realisations = {
         steps: [
           { tag: "Teaser", title: "“Bientôt” (Soon)", text: "The event's logotype on its own, gold on green: the identity is in place before the announcement.", src: ace("apotheose-teaser") },
           { tag: "Announcement", title: "The official “SHIFT” poster", text: "Theme, date, venue, time and dress code on a single poster.", src: ace("apotheose-affiche") },
+          { tag: "Guest artist", title: "“Artiste invité: STARK2” (Guest artist)", text: "The announcement of the evening's artist, with the date, time and venue.", src: ace("apotheose-artiste") },
+          { tag: "D-7", title: "“Dans 07 jours” (In 7 days)", text: "One week before, the countdown starts, with a reminder to members to pay their contribution.", src: ace("apotheose-j7") },
+          { tag: "D-5", title: "“Encore 05 jours” (5 more days)", text: "The countdown goes on: “Ça vient hein!!!” (It's coming!)", src: ace("apotheose-j5") },
+          { tag: "D-2", title: "“Moins 02 jours” (2 days to go)", text: "Two days before the evening: “Ce qui arrive là!” (Here it comes!)", src: ace("apotheose-j2") },
           { tag: "Solidarity", title: "“Dons aux orphelins” (Donations for orphans)", text: "The visual for the donation drive held the day before, Thursday 11 June 2026, at the Akwaba home in Abobo: money, food and clothes.", src: ace("apotheose-dons") },
           { tag: "On the day", title: "“Aujourd'hui” (Today)", text: "On the day itself, a reminder linking the 2024 and 2025 editions, in photos, to the 2026 one.", src: ace("apotheose-jour-j") },
+          { tag: "After the evening", title: "“Merci pour votre soutien et votre présence” (Thank you)", text: "The thank-you after the event, with photos from the night and a link to the channel for more.", src: ace("apotheose-merci") },
         ],
       },
     ],
