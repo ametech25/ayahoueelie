@@ -36,11 +36,15 @@ function Trace({ active, side }) {
   );
 }
 
+// Noms des structures, pour le texte alternatif des logos
+const ORG = { esatic: "ESATIC", it13: "IT13", ccd: "CCD", a2e: "A2E", ace: "ACE", ametech: "AMÉ TECH", dntic: "DNTIC", paradigm: "Paradigm Initiative", waveguards: "WaveGuards", ci: "Club Informatique", cisco: "Cisco", eburnikan: "EBURNI-KAN" };
+
 function Row({ it, side, nowLabel, logos }) {
   const ref = useRef(null);
   const active = useInView(ref, { once: true, margin: "-35% 0px -35% 0px" });
   const Icon = kindIcon[it.kind] || IconCap;
   const isNow = it.kind === "now";
+  const marks = it.logos || (it.logo ? [it.logo] : []);
 
   return (
     <li ref={ref} className="relative grid grid-cols-[40px_minmax(0,1fr)] gap-x-5 py-4 lg:grid-cols-[minmax(0,1fr)_96px_minmax(0,1fr)] lg:gap-x-0">
@@ -80,9 +84,18 @@ function Row({ it, side, nowLabel, logos }) {
               <h3 className={`font-semibold leading-snug ${isNow ? "font-display text-lg" : "text-[17px]"}`}>{it.title}</h3>
               <p className="mt-1 text-[15px] text-ink/65">{it.org}</p>
             </div>
-            {it.logo && <Logo src={logos[it.logo]} alt={`Logo ${it.logo.toUpperCase()}`} className="h-8" />}
+            {marks.length === 1 && <Logo src={logos[marks[0]]} alt={`Logo ${ORG[marks[0]] || marks[0]}`} className="h-8" />}
           </div>
           {it.text && <p className="mt-2 text-[15px] text-ink/75">{it.text}</p>}
+          {marks.length > 1 && (
+            <ul className="mt-4 flex flex-wrap items-center gap-2">
+              {marks.map((k) => (
+                <li key={k}>
+                  <Logo src={logos[k]} alt={`Logo ${ORG[k] || k}`} className="h-7" />
+                </li>
+              ))}
+            </ul>
+          )}
           {it.places && (
             <ul className="mt-3 flex flex-wrap gap-2">
               {it.places.map((pl) => (
