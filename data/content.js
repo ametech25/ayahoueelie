@@ -14,7 +14,7 @@ export const shared = {
   linkedin: "https://www.linkedin.com/in/ayahoueelie",
   github: "https://github.com/ametech25",
   cvPath: "/pdf/CV_AYAHOUE_ELIE_CYBERSECURITE.pdf",
-  logos: { esatic: "/images/logos/esatic.webp", ccd: "/images/logos/ccd.webp", a2e: "/images/logos/a2e.webp", ametech: "/images/logos/ametech.webp", ci: "/images/logos/ci.webp", paradigm: "/images/logos/paradigm.webp", waveguards: "/images/logos/waveguards.webp", dntic: "/images/logos/dntic.webp", ace: "/images/logos/ace.webp", it13: "/images/logos/it13.webp", eburnikan: "/images/logos/eburnikan.webp", ecowas: "/images/logos/ecowas.webp", cisco: "/images/logos/cisco.svg", azure: "/images/logos/azure.svg", aws: "/images/logos/aws.svg", oracle: "/images/logos/oracle.svg" },
+  logos: { esatic: "/images/logos/esatic.webp", ccd: "/images/logos/ccd.webp", a2e: "/images/logos/a2e.webp", ametech: "/images/logos/ametech.webp", ci: "/images/logos/ci.webp", paradigm: "/images/logos/paradigm.webp", waveguards: "/images/logos/waveguards.webp", dntic: "/images/logos/dntic.webp", ace: "/images/logos/ace.webp", it13: "/images/logos/it13.webp", eburnikan: "/images/logos/eburnikan.webp", ecowas: "/images/logos/ecowas.webp", ameshop: "/images/logos/ameshop.webp", cisco: "/images/logos/cisco.svg", azure: "/images/logos/azure.svg", aws: "/images/logos/aws.svg", oracle: "/images/logos/oracle.svg" },
   ameTechChannel: "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a",
   ameTechLinks: [
     { label: "WhatsApp", href: "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a" },
@@ -120,6 +120,7 @@ const fr = {
       { label: "Bureau · ACE (2025-2026)", logo: "ace", scope: "esatic" },
       { label: "Volet IA · FloodSense", logo: "waveguards", scope: "esatic" },
       { label: "Fondateur AMÉ TECH", logo: "ametech", scope: "outside" },
+      { label: "Fondateur AME SHOP", logo: "ameshop", scope: "outside" },
       { label: "Com · Paradigm Initiative", logo: "paradigm", scope: "outside" },
       { label: "Team digitale · DNTIC", logo: "dntic", scope: "outside" },
       { label: "ECOWAS CTF 2026", logo: "ecowas", scope: "outside" },
@@ -226,9 +227,10 @@ const fr = {
       },
       {
         id: "o4",
-        label: "Projet personnel",
+        label: "Projets personnels",
         items: [
           { year: "Depuis juillet 2025", title: "Fondateur d'AMÉ TECH", org: "Média de veille et de vulgarisation technologique", text: "Créé le 19 juillet 2025. Depuis mai 2026, je publie régulièrement sur la chaîne WhatsApp, passée de 24 à plus de 1 000 abonnés.", kind: "lead", logo: "ametech" },
+          { year: "2026", title: "Fondateur d'AME SHOP", org: "Vente aux étudiants", text: "Je revends des calculatrices Casio et des livrets de préparation aux concours de l'ESATIC et de l'INP-HB, et je conçois les affiches de vente.", kind: "lead", logo: "ameshop" },
         ],
       },
     ],
@@ -342,6 +344,7 @@ const fr = {
     intro: "Campagnes de communication, affiches, logo : pour chaque engagement, ouvrez la page pour voir les visuels que j'ai conçus, étape par étape.",
     items: [
       { title: "AMÉ TECH", role: "Fondateur · depuis juillet 2025", text: "Média de veille et de vulgarisation technologique : cybersécurité, Cloud, IA, réseaux, avec un regard sur la Côte d'Ivoire et l'Afrique.", link: "channel", linkLabel: "Voir la chaîne", logo: "ametech" },
+      { title: "AME SHOP", role: "Fondateur · vente aux étudiants", text: "Je revends aux étudiants des calculatrices Casio et des livrets de préparation aux concours de l'ESATIC et de l'INP-HB, et je conçois toutes les affiches de vente. Les premières campagnes sont parues sous le nom d'AMÉ TECH.", logo: "ameshop", page: "ameshop", pageLabel: "Voir les affiches" },
       { title: "Club Informatique de l'ESATIC (CI)", role: "Membre · section cybersécurité · depuis 2026-2027", text: "J'ai rejoint la section cybersécurité du club à la rentrée 2026-2027.", logo: "ci" },
       { title: "Paradigm Initiative (Côte d'Ivoire)", role: "Responsable de la communication · depuis juin 2026", text: "Au sein de l'ambassade de Paradigm Initiative en Côte d'Ivoire, dirigée par l'Ambassadeur Mohamed Ballo, je coordonne la communication des activités sur les droits numériques. J'ai dirigé 5 campagnes de communication, à commencer par celle de l'atelier DRIBLE du 27 juin 2026.", logo: "paradigm", page: "paradigm", pageLabel: "Voir les campagnes" },
       { title: "GEEAD CI, Direction nationale des TIC (DNTIC)", role: "Team digitale · depuis août 2025", text: "Membre de la team digitale de la Direction nationale des TIC du Groupe des Élèves et Étudiants des Assemblées de Dieu de Côte d'Ivoire. En 2026, j'ai contribué au frontend lors de la création du site internet national.", logo: "dntic" },
@@ -641,6 +644,7 @@ const en = {
       { label: "Board · ACE (2025-2026)", logo: "ace", scope: "esatic" },
       { label: "AI workstream · FloodSense", logo: "waveguards", scope: "esatic" },
       { label: "Founder · AMÉ TECH", logo: "ametech", scope: "outside" },
+      { label: "Founder · AME SHOP", logo: "ameshop", scope: "outside" },
       { label: "Comms · Paradigm Initiative", logo: "paradigm", scope: "outside" },
       { label: "Digital team · DNTIC", logo: "dntic", scope: "outside" },
       { label: "ECOWAS CTF 2026", logo: "ecowas", scope: "outside" },
@@ -747,9 +751,10 @@ const en = {
       },
       {
         id: "o4",
-        label: "Personal project",
+        label: "Personal projects",
         items: [
           { year: "Since July 2025", title: "Founder of AMÉ TECH", org: "Technology news and explainer media", text: "Founded on 19 July 2025. Since May 2026 I have been posting regularly on the WhatsApp channel, which grew from 24 to more than 1,000 followers.", kind: "lead", logo: "ametech" },
+          { year: "2026", title: "Founder of AME SHOP", org: "Selling to students", text: "I resell Casio calculators and ESATIC and INP-HB entrance-exam prep booklets, and I design the sales posters.", kind: "lead", logo: "ameshop" },
         ],
       },
     ],
@@ -863,6 +868,7 @@ const en = {
     intro: "Communication campaigns, posters, a logo: for each commitment, open the page to see the visuals I designed, step by step.",
     items: [
       { title: "AMÉ TECH", role: "Founder · since July 2025", text: "Technology news and explainer media covering cybersecurity, cloud, AI and networking, with a focus on Côte d'Ivoire and Africa.", link: "channel", linkLabel: "View the channel", logo: "ametech" },
+      { title: "AME SHOP", role: "Founder · selling to students", text: "I resell Casio calculators and ESATIC and INP-HB entrance-exam prep booklets to students, and I design every sales poster. The first campaigns came out under the AMÉ TECH name.", logo: "ameshop", page: "ameshop", pageLabel: "See the posters" },
       { title: "ESATIC Computer Club (CI)", role: "Member · cybersecurity section · since 2026-2027", text: "I joined the club's cybersecurity section at the start of the 2026-2027 academic year.", logo: "ci" },
       { title: "Paradigm Initiative (Côte d'Ivoire)", role: "Communications lead · since June 2026", text: "Within Paradigm Initiative's team in Côte d'Ivoire, led by Ambassador Mohamed Ballo, I coordinate communications for its digital rights activities. I have led 5 communication campaigns, starting with the one for the DRIBLE workshop on 27 June 2026.", logo: "paradigm", page: "paradigm", pageLabel: "See the campaigns" },
       { title: "GEEAD CI, National ICT Directorate (DNTIC)", role: "Digital team · since August 2025", text: "Member of the digital team of the National ICT Directorate (DNTIC) of the Assemblies of God pupils and students group in Côte d'Ivoire. In 2026, I contributed to the frontend when the national website was created.", logo: "dntic" },

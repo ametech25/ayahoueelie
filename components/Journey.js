@@ -6,7 +6,7 @@ import { IconPin } from "@/components/Icons";
 // Frises à la manière d'un CV : l'étape à gauche, les dates et le détail à droite.
 
 // Noms des structures, pour le texte alternatif des logos
-const ORG = { esatic: "ESATIC", it13: "IT13", ccd: "CCD", a2e: "A2E", ace: "ACE", ametech: "AMÉ TECH", dntic: "DNTIC", paradigm: "Paradigm Initiative", waveguards: "WaveGuards", ci: "Club Informatique", cisco: "Cisco", eburnikan: "EBURNI-KAN", ecowas: "ECOWAS CTF" };
+const ORG = { esatic: "ESATIC", it13: "IT13", ccd: "CCD", a2e: "A2E", ace: "ACE", ametech: "AMÉ TECH", dntic: "DNTIC", paradigm: "Paradigm Initiative", waveguards: "WaveGuards", ci: "Club Informatique", cisco: "Cisco", eburnikan: "EBURNI-KAN", ecowas: "ECOWAS CTF", ameshop: "AME SHOP" };
 
 function Item({ it, nowLabel, logos }) {
   const isNow = it.kind === "now";
