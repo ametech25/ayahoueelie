@@ -54,7 +54,7 @@ const fr = {
   meta: {
     title: "AYAHOUÉ Mawuflimi Élie | Étudiant en cybersécurité et IA (ESATIC)",
     description:
-      "Portfolio d'AYAHOUÉ Mawuflimi Élie, étudiant en Licence 3 Cybersécurité et IA à l'ESATIC (Abidjan), disponible pour un stage de 3 mois dès fin février 2027 : parcours, réalisations et projets, de la sécurité applicative à la sécurité Cloud.",
+      "Portfolio d'AYAHOUÉ Mawuflimi Élie, étudiant en Licence 3 Cybersécurité et IA à l'ESATIC (Abidjan), disponible pour un stage de 3 mois dès fin février 2027 : parcours, projets et réalisations, des réseaux et systèmes à la sécurité Cloud.",
   },
   ui: {
     nav: [
@@ -84,9 +84,9 @@ const fr = {
     availability: "Je cherche un stage de 3 mois, dès fin février 2027",
     role: "Étudiant en Cybersécurité & Intelligence Artificielle",
     school: "ESATIC · Licence 3 · promotion IT13",
-    headline: "J'apprends à sécuriser les applications, puis le Cloud.",
+    headline: "J'apprends à sécuriser les réseaux et les systèmes, puis le Cloud.",
     pitch:
-      "Je suis en 3e année de Cybersécurité et IA à l'ESATIC, à Abidjan. En ce moment, je m'exerce au test d'intrusion web et aux réseaux. À côté, j'anime AMÉ TECH et je représente ma classe.",
+      "Je suis en 3e année de Cybersécurité et IA à l'ESATIC, à Abidjan. En ce moment, je poursuis le parcours CCNA de Cisco et je consolide mes bases en Linux et en Windows Server. À côté, j'anime AMÉ TECH et je représente ma classe.",
     strip: [
       { v: "1 000+", k: "abonnés de la chaîne AMÉ TECH" },
       { v: "4", k: "certificats Cisco et badge Microsoft" },
@@ -307,8 +307,8 @@ const fr = {
         level: "Pratiqué",
         hint: "Utilisé en lab, en projet ou en stage",
         groups: [
-          { name: "Sécurité offensive", items: ["Kali Linux", "Nmap", "OWASP ZAP", "WebGoat", "Wireshark", "CTF (Jeopardy)"] },
           { name: "Réseaux", items: ["Cisco Packet Tracer", "VLAN", "Routage", "TCP/IP"] },
+          { name: "Sécurité offensive", items: ["Kali Linux", "Nmap", "OWASP ZAP", "WebGoat", "Wireshark", "CTF (Jeopardy)"] },
           { name: "Dev & outils", items: ["Python", "HTML/CSS", "JavaScript", "Git/GitHub"] },
           { name: "Support", items: ["Windows 10/11", "Diagnostic matériel"] },
         ],
@@ -570,7 +570,7 @@ const en = {
   meta: {
     title: "AYAHOUÉ Mawuflimi Élie | Cybersecurity and AI student (ESATIC)",
     description:
-      "Portfolio of AYAHOUÉ Mawuflimi Élie, third-year Cybersecurity and AI student at ESATIC (Abidjan, Côte d'Ivoire), available for a 3-month internship from late February 2027: journey, achievements and projects, from application security to cloud security.",
+      "Portfolio of AYAHOUÉ Mawuflimi Élie, third-year Cybersecurity and AI student at ESATIC (Abidjan, Côte d'Ivoire), available for a 3-month internship from late February 2027: education, projects and work, from networks and systems to cloud security.",
   },
   ui: {
     nav: [
@@ -600,9 +600,9 @@ const en = {
     availability: "Looking for a 3-month internship from late February 2027",
     role: "Cybersecurity & Artificial Intelligence Student",
     school: "ESATIC · 3rd year · IT13 cohort",
-    headline: "I'm learning to secure applications, then the cloud.",
+    headline: "I'm learning to secure networks and systems, then the cloud.",
     pitch:
-      "I'm a third-year Cybersecurity and AI student at ESATIC in Abidjan. Right now I'm practising web penetration testing and networking. On the side, I run AMÉ TECH and represent my class.",
+      "I'm a third-year Cybersecurity and AI student at ESATIC in Abidjan. Right now I'm following Cisco's CCNA track and strengthening my Linux and Windows Server basics. On the side, I run AMÉ TECH and represent my class.",
     strip: [
       { v: "1,000+", k: "AMÉ TECH channel followers" },
       { v: "4", k: "Cisco certificates and Microsoft badge" },
@@ -823,8 +823,8 @@ const en = {
         level: "Practised",
         hint: "Used in labs, projects or an internship",
         groups: [
-          { name: "Offensive security", items: ["Kali Linux", "Nmap", "OWASP ZAP", "WebGoat", "Wireshark", "CTF (Jeopardy)"] },
           { name: "Networking", items: ["Cisco Packet Tracer", "VLAN", "Routing", "TCP/IP"] },
+          { name: "Offensive security", items: ["Kali Linux", "Nmap", "OWASP ZAP", "WebGoat", "Wireshark", "CTF (Jeopardy)"] },
           { name: "Dev & tools", items: ["Python", "HTML/CSS", "JavaScript", "Git/GitHub"] },
           { name: "Support", items: ["Windows 10/11", "Hardware troubleshooting"] },
         ],
