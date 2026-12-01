@@ -554,7 +554,7 @@ export const realisations = {
     eyebrow: "Projet personnel · AME SHOP",
     title: "Concevoir les affiches de mon activité de vente",
     intro:
-      "AME SHOP est mon activité de vente auprès des étudiants : des calculatrices Casio et des livrets de préparation aux concours, que je revends. J'ai conçu toutes les affiches. Les premières campagnes sont parues sous le nom d'AMÉ TECH, avant que l'activité prenne son propre nom.",
+      "AME SHOP est mon activité de vente auprès des étudiants : des calculatrices Casio et des livrets de préparation aux concours, que je revends. J'ai conçu toutes les affiches.",
     back: "Retour aux engagements",
     facts: ["Calculatrices et livrets de concours", "4 affiches conçues par moi", "Vente à l'ESATIC et via WhatsApp"],
     roleTitle: "Mon rôle",
@@ -574,9 +574,9 @@ export const realisations = {
         identity: "Identité : fond clair à motif de formules, bleu vif, jaune et cyan pour les prix, logo en tête.",
         ratio: "aspect-square",
         steps: [
-          { tag: "Lancement", title: "« La préparation, c'est maintenant ! »", text: "Les livrets pour les licences et les masters, de 3 000 à 8 000 F selon le niveau, avec 10 % de réduction avant le 25 juillet. Publiée sous le nom d'AMÉ TECH.", src: sh("preparation") },
-          { tag: "Offre", title: "« Concours INPHB-ESATIC »", text: "Les documents à 5 000 F, et une promotion à 4 500 F pour les dix premiers. Publiée sous le nom d'AMÉ TECH.", src: sh("inphb-esatic") },
-          { tag: "Filières payantes", title: "« Préparez bien les formations payantes ! »", text: "Le livret des concours des filières payantes (licence 3 et master 1), à 3 000 F. Publiée sous le nom d'AME SHOP.", src: sh("filieres-payantes") },
+          { tag: "Lancement", title: "« La préparation, c'est maintenant ! »", text: "Les livrets pour les licences et les masters, de 3 000 à 8 000 F selon le niveau, avec 10 % de réduction avant le 25 juillet.", src: sh("preparation") },
+          { tag: "Offre", title: "« Concours INPHB-ESATIC »", text: "Les documents à 5 000 F, et une promotion à 4 500 F pour les dix premiers.", src: sh("inphb-esatic") },
+          { tag: "Filières payantes", title: "« Préparez bien les formations payantes ! »", text: "Le livret des concours des filières payantes (licence 3 et master 1), à 3 000 F.", src: sh("filieres-payantes") },
         ],
       },
       {
@@ -587,7 +587,7 @@ export const realisations = {
         identity: "Identité : blanc et rouge, en écho à la marque Casio.",
         ratio: "aspect-square",
         steps: [
-          { tag: "Rentrée", title: "« C'est la rentrée ! »", text: "Les calculatrices Casio à bon prix, 5 000 ou 10 000 F. Publiée sous le nom d'AME SHOP.", src: sh("calculatrices") },
+          { tag: "Rentrée", title: "« C'est la rentrée ! »", text: "Les calculatrices Casio à bon prix, 5 000 ou 10 000 F.", src: sh("calculatrices") },
         ],
       },
     ],
@@ -598,7 +598,7 @@ export const realisations = {
     eyebrow: "Personal project · AME SHOP",
     title: "Designing the posters for my student sales activity",
     intro:
-      "AME SHOP is my sales activity for students: Casio calculators and entrance-exam prep booklets, which I resell. I designed every poster. The first campaigns came out under the AMÉ TECH name, before the activity got its own.",
+      "AME SHOP is my sales activity for students: Casio calculators and entrance-exam prep booklets, which I resell. I designed every poster.",
     back: "Back to involvement",
     facts: ["Calculators and exam prep booklets", "4 posters I designed", "Sold at ESATIC and via WhatsApp"],
     roleTitle: "My role",
@@ -618,9 +618,9 @@ export const realisations = {
         identity: "Identity: light background with a formula pattern, bright blue, yellow and cyan for prices, logo at the top.",
         ratio: "aspect-square",
         steps: [
-          { tag: "Launch", title: "“Preparation starts now!”", text: "Booklets for bachelor's and master's levels, from 3,000 to 8,000 F depending on the level, with 10% off before 25 July. Published under the AMÉ TECH name.", src: sh("preparation") },
-          { tag: "Offer", title: "“INPHB-ESATIC entrance exam”", text: "Documents at 5,000 F, with a 4,500 F deal for the first ten buyers. Published under the AMÉ TECH name.", src: sh("inphb-esatic") },
-          { tag: "Fee-paying tracks", title: "“Prepare well for the fee-paying programmes!”", text: "The booklet for the fee-paying tracks' exams (3rd-year bachelor's and 1st-year master's), at 3,000 F. Published under the AME SHOP name.", src: sh("filieres-payantes") },
+          { tag: "Launch", title: "“Preparation starts now!”", text: "Booklets for bachelor's and master's levels, from 3,000 to 8,000 F depending on the level, with 10% off before 25 July.", src: sh("preparation") },
+          { tag: "Offer", title: "“INPHB-ESATIC entrance exam”", text: "Documents at 5,000 F, with a 4,500 F deal for the first ten buyers.", src: sh("inphb-esatic") },
+          { tag: "Fee-paying tracks", title: "“Prepare well for the fee-paying programmes!”", text: "The booklet for the fee-paying tracks' exams (3rd-year bachelor's and 1st-year master's), at 3,000 F.", src: sh("filieres-payantes") },
         ],
       },
       {
@@ -631,7 +631,7 @@ export const realisations = {
         identity: "Identity: white and red, echoing the Casio brand.",
         ratio: "aspect-square",
         steps: [
-          { tag: "Back to school", title: "“It's back to school!”", text: "Casio calculators at a good price, 5,000 or 10,000 F. Published under the AME SHOP name.", src: sh("calculatrices") },
+          { tag: "Back to school", title: "“It's back to school!”", text: "Casio calculators at a good price, 5,000 or 10,000 F.", src: sh("calculatrices") },
         ],
       },
     ],
