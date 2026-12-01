@@ -337,9 +337,9 @@ const fr = {
   },
   initiatives: {
     index: "07",
-    eyebrow: "Initiatives & engagements",
-    title: "Au-delà des cours",
-    intro: "En dehors des cours, je représente ma classe, je forme d'autres étudiants au design et je fais vivre AMÉ TECH.",
+    eyebrow: "Engagements & réalisations",
+    title: "Ce que j'ai réalisé au-delà des cours",
+    intro: "Campagnes de communication, affiches, logo : pour chaque engagement, ouvrez la page pour voir les visuels que j'ai conçus, étape par étape.",
     items: [
       { title: "AMÉ TECH", role: "Fondateur · depuis juillet 2025", text: "Média de veille et de vulgarisation technologique : cybersécurité, Cloud, IA, réseaux, avec un regard sur la Côte d'Ivoire et l'Afrique.", link: "channel", linkLabel: "Voir la chaîne", logo: "ametech" },
       { title: "Club Informatique de l'ESATIC (CI)", role: "Membre · section cybersécurité · depuis 2026-2027", text: "J'ai rejoint la section cybersécurité du club à la rentrée 2026-2027.", logo: "ci" },
@@ -858,9 +858,9 @@ const en = {
   },
   initiatives: {
     index: "07",
-    eyebrow: "Initiatives & involvement",
-    title: "Beyond the classroom",
-    intro: "Outside class, I represent my class, train other students in design and keep AMÉ TECH running.",
+    eyebrow: "Commitments & work",
+    title: "What I've built beyond class",
+    intro: "Communication campaigns, posters, a logo: for each commitment, open the page to see the visuals I designed, step by step.",
     items: [
       { title: "AMÉ TECH", role: "Founder · since July 2025", text: "Technology news and explainer media covering cybersecurity, cloud, AI and networking, with a focus on Côte d'Ivoire and Africa.", link: "channel", linkLabel: "View the channel", logo: "ametech" },
       { title: "ESATIC Computer Club (CI)", role: "Member · cybersecurity section · since 2026-2027", text: "I joined the club's cybersecurity section at the start of the 2026-2027 academic year.", logo: "ci" },
