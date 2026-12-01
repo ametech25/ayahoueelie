@@ -53,7 +53,7 @@ export default function Navbar({ onHome = true }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open || !onHome ? "border-b border-ink/10 bg-surface/95 backdrop-blur" : "bg-surface"
+        scrolled || open || !onHome ? "border-b border-ink/10 bg-surface/80 backdrop-blur-xl backdrop-saturate-150" : "bg-surface"
       }`}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-md focus:bg-card focus:px-4 focus:py-2">

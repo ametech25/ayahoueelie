@@ -190,9 +190,48 @@
   }
 }
 
+/* Mots qui s'allument au défilement (citation, à la manière d'Apple).
+   Sans JavaScript, le texte reste lisible en entier. */
+.js .lit-word {
+  color: rgb(var(--ink) / 0.22);
+  transition: color 0.35s cubic-bezier(0, 0, 0.2, 1);
+}
+.js .lit-word.is-lit {
+  color: rgb(var(--ink));
+}
+
+/* Transitions entre les pages du site (accueil, événements, réalisations) :
+   l'ancienne page s'efface, la nouvelle monte légèrement. Navigateurs récents ; ailleurs,
+   la navigation reste normale. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: vt-out 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(root) {
+  animation: vt-in 0.4s cubic-bezier(0, 0, 0.2, 1) both;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
   *,
   *::before,

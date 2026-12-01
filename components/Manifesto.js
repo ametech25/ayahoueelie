@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { usePrefs } from "@/lib/prefs";
 
 // « Élie » en Great Vibes, vectorisé une fois pour toutes : pas de police à charger
@@ -13,14 +14,58 @@ function Signature({ text }) {
   );
 }
 
-// Principe de travail : citation et signature
+// Principe de travail : citation et signature.
+// Comme sur les pages d'Apple, les mots s'allument un à un pendant que la citation traverse l'écran.
 export default function ManifestoQuote() {
   const { t, shared } = usePrefs();
   const mf = t.manifesto;
+  const words = mf.text.split(" ");
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const spans = [...el.querySelectorAll("[data-w]")];
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) {
+      spans.forEach((s) => s.classList.add("is-lit"));
+      return;
+    }
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // 0 quand le haut de la citation atteint 85 % de l'écran, 1 quand son bas atteint 45 %
+      const start = vh * 0.85, end = vh * 0.45;
+      const p = Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height)));
+      const n = Math.round(p * spans.length);
+      spans.forEach((s, i) => s.classList.toggle("is-lit", i < n));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [mf.text]);
+
   return (
-    <figure data-reveal="" className="mt-10 border-l-2 border-link pl-6">
+    <figure className="mt-10 border-l-2 border-link pl-6">
       <figcaption className="text-[14px] font-semibold text-link">{mf.caption}</figcaption>
-      <blockquote className="mt-3 text-[1.2rem] font-medium leading-snug sm:text-[1.35rem]">{mf.text}</blockquote>
+      <blockquote ref={ref} className="mt-3 text-[1.2rem] font-medium leading-snug sm:text-[1.35rem]">
+        {words.map((w, i) => (
+          <span key={i} data-w="" className="lit-word">
+            {w}
+            {i < words.length - 1 ? " " : ""}
+          </span>
+        ))}
+      </blockquote>
       <div className="mt-4 flex flex-wrap items-end gap-x-4 gap-y-1">
         <Signature text={mf.signature} />
         <p className="pb-2 text-[14px] text-ink/60">
