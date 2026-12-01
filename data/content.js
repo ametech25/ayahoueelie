@@ -14,7 +14,7 @@ export const shared = {
   linkedin: "https://www.linkedin.com/in/ayahoueelie",
   github: "https://github.com/ametech25",
   cvPath: "/pdf/CV_AYAHOUE_ELIE_CYBERSECURITE.pdf",
-  logos: { esatic: "/images/logos/esatic.webp", ccd: "/images/logos/ccd.webp", a2e: "/images/logos/a2e.webp", ametech: "/images/logos/ametech.webp", ci: "/images/logos/ci.webp", paradigm: "/images/logos/paradigm.webp" },
+  logos: { esatic: "/images/logos/esatic.webp", ccd: "/images/logos/ccd.webp", a2e: "/images/logos/a2e.webp", ametech: "/images/logos/ametech.webp", ci: "/images/logos/ci.webp", paradigm: "/images/logos/paradigm.webp", waveguards: "/images/logos/waveguards.webp" },
   ameTechChannel: "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a",
   ameTechLinks: [
     { label: "WhatsApp", href: "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a" },
@@ -184,7 +184,9 @@ const fr = {
         code: "APP 3 · 2026-2027",
         title: "FloodSense AI",
         summary: "Système IoT et IA de prévention des inondations et d'aide à la décision en situation de crise, pour une commune du district d'Abidjan : capteurs reliés à un ESP32, estimation du risque, carte des incidents et priorisation des interventions.",
-        role: "Volet intelligence artificielle · équipe de 5",
+        role: "Volet intelligence artificielle · équipe WaveGuards (5 membres)",
+        logo: "waveguards",
+        logoAlt: "Logo de l'équipe WaveGuards",
         contributions: [
           "Concevoir la règle ou le petit modèle qui classe le risque d'inondation (faible, moyen, élevé) à partir des mesures des capteurs",
         ],
@@ -640,7 +642,9 @@ const en = {
         code: "APP 3 · 2026-2027",
         title: "FloodSense AI",
         summary: "An IoT and AI system for flood prevention and crisis decision support in a district of Abidjan: sensors wired to an ESP32, risk estimation, an incident map and prioritised interventions.",
-        role: "AI workstream · team of 5",
+        role: "AI workstream · WaveGuards team (5 members)",
+        logo: "waveguards",
+        logoAlt: "WaveGuards team logo",
         contributions: [
           "Designing the rule or small model that classifies flood risk (low, medium, high) from the sensor readings",
         ],

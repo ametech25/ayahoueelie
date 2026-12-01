@@ -1,6 +1,7 @@
 import Reveal, { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import { IconArrow } from "@/components/Icons";
+import Logo from "@/components/Logo";
 
 const statusStyle = {
   done: "text-ok border-ok/25 bg-ok/[0.07]",
@@ -9,6 +10,7 @@ const statusStyle = {
 };
 
 function ProjectCard({ p, t }) {
+  const { shared } = usePrefs();
   return (
     <article className="card tilt flex h-full flex-col p-6 transition-shadow duration-300 hover:shadow-lift sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -18,7 +20,10 @@ function ProjectCard({ p, t }) {
         </span>
       </div>
 
-      <h3 className="mt-4 font-display text-xl font-semibold tracking-tight">{p.title}</h3>
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <h3 className="font-display text-xl font-semibold tracking-tight">{p.title}</h3>
+        {p.logo && <Logo src={shared.logos[p.logo]} alt={p.logoAlt || `Logo ${p.title}`} className="h-14" />}
+      </div>
       <p className="mt-3 text-ink/75">{p.summary}</p>
 
       <div className="mt-6">
