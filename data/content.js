@@ -166,7 +166,7 @@ const fr = {
           { year: "2025-2026", title: "Licence 2, orientation en CSIA", org: "Première promotion de la licence Cybersécurité & IA", text: "Délégué de ma classe (CSIA 2), graphiste à l'A2E, membre du bureau de l'ACE, formateur et responsable communication du CCD.", kind: "lead" },
           { year: "Janv. à mai 2026", title: "APP 2 : EBURNI-KAN et premiers badges", org: "Application mobile · Cisco NetAcad · Microsoft Learn", kind: "edu" },
           { year: "Depuis mai 2026", title: "AMÉ TECH publie régulièrement", org: "Sur la chaîne WhatsApp", text: "Partie de 24 abonnés, la chaîne en compte aujourd'hui plus de 1 000.", kind: "lead" },
-          { year: "Depuis juin 2026", title: "Responsable de la communication, Paradigm Initiative", org: "Ambassade de Côte d'Ivoire, sous la direction de l'Ambassadeur Mohamed Ballo", text: "Campagne de l'atelier DRIBLE du 27 juin 2026 sur les droits numériques, la sécurité en ligne et l'inclusion.", kind: "lead", logo: "paradigm" },
+          { year: "Depuis juin 2026", title: "Responsable de la communication, Paradigm Initiative", org: "Ambassade de Côte d'Ivoire, sous la direction de l'Ambassadeur Mohamed Ballo", text: "5 campagnes de communication sous ma direction, la première pour l'atelier DRIBLE du 27 juin 2026 sur les droits numériques et la sécurité en ligne.", kind: "lead", logo: "paradigm" },
           { year: "2026-2027", title: "Licence 3 CSIA", org: "APP 3 FloodSense AI (volet IA) · section cybersécurité du club informatique · comité digital de l'A2E (applications et sécurité) · responsable communication du CCD · délégué de ma classe (CSIA 3)", kind: "now" },
         ],
       },
@@ -278,7 +278,7 @@ const fr = {
     items: [
       { title: "AMÉ TECH", role: "Fondateur · depuis juillet 2025", text: "Média de veille et de vulgarisation technologique : cybersécurité, Cloud, IA, réseaux, avec un regard sur la Côte d'Ivoire et l'Afrique.", link: "channel", linkLabel: "Voir la chaîne", logo: "ametech" },
       { title: "Club Informatique de l'ESATIC (CI)", role: "Membre · section cybersécurité · depuis 2026-2027", text: "J'ai rejoint la section cybersécurité du club à la rentrée 2026-2027.", logo: "ci" },
-      { title: "Paradigm Initiative (Côte d'Ivoire)", role: "Responsable de la communication · depuis juin 2026", text: "Au sein de l'ambassade de Paradigm Initiative en Côte d'Ivoire, dirigée par l'Ambassadeur Mohamed Ballo, je coordonne la communication des activités sur les droits numériques. Pour l'atelier DRIBLE du 27 juin 2026, j'ai piloté la stratégie et le calendrier éditorial de la campagne : trois semaines, 12 visuels et 3 vidéos prévus.", logo: "paradigm" },
+      { title: "Paradigm Initiative (Côte d'Ivoire)", role: "Responsable de la communication · depuis juin 2026", text: "Au sein de l'ambassade de Paradigm Initiative en Côte d'Ivoire, dirigée par l'Ambassadeur Mohamed Ballo, je coordonne la communication des activités sur les droits numériques. J'ai dirigé 5 campagnes de communication, à commencer par celle de l'atelier DRIBLE du 27 juin 2026.", logo: "paradigm" },
       { title: "Association Estudiantine de l'ESATIC (A2E)", role: "Comité digital · 2026-2027", text: "Développement d'applications pour l'association, dont je prends en charge la partie sécurité. Auparavant graphiste au sein de la communication (2025-2026).", logo: "a2e" },
       { title: "Club Communication Digitale (CCD)", role: "Formateur & responsable communication · 2025-2027", text: "Formé à la Section Design Graphique (2024-2025), j'en suis devenu formateur et responsable de la communication du club.", logo: "ccd" },
       { title: "Délégué de classe", role: "CSIA 2 et CSIA 3 · depuis 2025", text: "Délégué de ma classe : relais entre mes camarades, les enseignants et l'administration de l'ESATIC." },
@@ -349,7 +349,7 @@ const fr = {
         body: [
           "Beaucoup d'entre nous ne connaissent pas leurs droits numériques. On parle d'inclusion ou de sécurité en ligne, mais rarement de ces droits, qui viennent pourtant en premier.",
           "J'ai participé à cet atelier de sensibilisation organisé par Paradigm Initiative à travers DRIBLE Côte d'Ivoire Youth. Même en m'intéressant à la cybersécurité, j'y ai appris beaucoup de choses que j'ignorais.",
-          "J'y étais aussi en tant que responsable de la communication de l'ambassade de Paradigm Initiative en Côte d'Ivoire : j'ai coordonné la campagne qui a annoncé l'atelier. Je vise une carrière technique, mais quand l'équipe a besoin de mes compétences en communication, je les mets à disposition.",
+          "J'y étais aussi en tant que responsable de la communication de l'ambassade de Paradigm Initiative en Côte d'Ivoire : j'ai dirigé la campagne qui a annoncé l'atelier, la première d'une série de cinq. Je vise une carrière technique, mais quand l'équipe a besoin de mes compétences en communication, je les mets à disposition.",
           "L'atelier était organisé sous la direction de l'Ambassadeur Mohamed Ballo et animé par Ako Jean Gérard Digbo. L'intervention d'Aime Joël Kouakou m'a particulièrement plu : il a rendu un sujet difficile accessible à tous.",
           "Une phrase m'est restée :", "Elle résume bien l'atelier : sans sensibilisation ni bonnes pratiques, la technique seule ne protège pas grand-chose.",
         ],
@@ -622,7 +622,7 @@ const en = {
           { year: "2025-2026", title: "2nd year, now in CSIA", org: "First-ever Cybersecurity & AI bachelor's cohort", text: "Representative of my class (CSIA 2), graphic designer at A2E, board member of ACE, trainer and communications lead at CCD.", kind: "lead" },
           { year: "Jan to May 2026", title: "APP 2: EBURNI-KAN and first badges", org: "Mobile app · Cisco NetAcad · Microsoft Learn", kind: "edu" },
           { year: "Since May 2026", title: "AMÉ TECH starts posting regularly", org: "On the WhatsApp channel", text: "From 24 followers to more than 1,000 today.", kind: "lead" },
-          { year: "Since June 2026", title: "Communications lead, Paradigm Initiative", org: "Côte d'Ivoire team, led by Ambassador Mohamed Ballo", text: "Campaign for the DRIBLE workshop on 27 June 2026 on digital rights, online safety and inclusion.", kind: "lead", logo: "paradigm" },
+          { year: "Since June 2026", title: "Communications lead, Paradigm Initiative", org: "Côte d'Ivoire team, led by Ambassador Mohamed Ballo", text: "5 communication campaigns under my lead, the first for the DRIBLE workshop on 27 June 2026 on digital rights and online safety.", kind: "lead", logo: "paradigm" },
           { year: "2026-2027", title: "3rd year CSIA", org: "APP 3 FloodSense AI (AI workstream) · cybersecurity section of the computer club · A2E digital committee (apps and security) · CCD communications lead · representative of my class (CSIA 3)", kind: "now" },
         ],
       },
@@ -734,7 +734,7 @@ const en = {
     items: [
       { title: "AMÉ TECH", role: "Founder · since July 2025", text: "Technology news and explainer media covering cybersecurity, cloud, AI and networking, with a focus on Côte d'Ivoire and Africa.", link: "channel", linkLabel: "View the channel", logo: "ametech" },
       { title: "ESATIC Computer Club (CI)", role: "Member · cybersecurity section · since 2026-2027", text: "I joined the club's cybersecurity section at the start of the 2026-2027 academic year.", logo: "ci" },
-      { title: "Paradigm Initiative (Côte d'Ivoire)", role: "Communications lead · since June 2026", text: "Within Paradigm Initiative's team in Côte d'Ivoire, led by Ambassador Mohamed Ballo, I coordinate communications for its digital rights activities. For the DRIBLE workshop on 27 June 2026, I led the campaign strategy and editorial calendar: three weeks, 12 visuals and 3 videos planned.", logo: "paradigm" },
+      { title: "Paradigm Initiative (Côte d'Ivoire)", role: "Communications lead · since June 2026", text: "Within Paradigm Initiative's team in Côte d'Ivoire, led by Ambassador Mohamed Ballo, I coordinate communications for its digital rights activities. I have led 5 communication campaigns, starting with the one for the DRIBLE workshop on 27 June 2026.", logo: "paradigm" },
       { title: "ESATIC Student Association (A2E)", role: "Digital committee · 2026-2027", text: "Building applications for the association, where I own the security side. Previously a graphic designer on the communications team (2025-2026).", logo: "a2e" },
       { title: "Digital Communication Club (CCD)", role: "Trainer & communications lead · 2025-2027", text: "Trained in the Graphic Design section (2024-2025), I became a trainer there and lead the club's communications.", logo: "ccd" },
       { title: "Class representative", role: "CSIA 2 & CSIA 3 · since 2025", text: "Representative of my class: the link between my classmates, the teaching staff and ESATIC's administration." },
@@ -805,7 +805,7 @@ const en = {
         body: [
           "Many of us don't know our digital rights. We talk about inclusion or online safety, but rarely about these rights, even though they come first.",
           "I took part in this awareness workshop organised by Paradigm Initiative through DRIBLE Côte d'Ivoire Youth. Even with my interest in cybersecurity, I learned a lot of things I didn't know.",
-          "I was also there as communications lead for Paradigm Initiative's team in Côte d'Ivoire: I coordinated the campaign that announced the workshop. I'm aiming for a technical career, but when the team needs my communication skills, I put them to use.",
+          "I was also there as communications lead for Paradigm Initiative's team in Côte d'Ivoire: I led the campaign that announced the workshop, the first of five. I'm aiming for a technical career, but when the team needs my communication skills, I put them to use.",
           "The workshop was organised under the direction of Ambassador Mohamed Ballo and led by Ako Jean Gérard Digbo. I especially liked the talk by Aime Joël Kouakou, who made a difficult subject easy for everyone to follow.",
           "One sentence stayed with me:", "It sums up the workshop well: without awareness and good practices, technology alone doesn't protect much.",
         ],
