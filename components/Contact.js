@@ -2,28 +2,8 @@ import Reveal, { KineticTitle } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import Logo from "@/components/Logo";
+import SkillOrbit from "@/components/SkillOrbit";
 import { IconMail, IconLinkedin, IconGithub, IconChat, IconDownload } from "@/components/Icons";
-
-const FRAMES = [
-  { size: "100%", dur: "26s", delay: "0s", color: "border-azur-light/45" },
-  { size: "74%", dur: "20s", delay: "-6s", color: "border-azur/60" },
-  { size: "48%", dur: "16s", delay: "-3s", color: "border-white/35" },
-];
-
-// Cadres filaires qui pivotent en 3D (au-dessus du sol de grille)
-function Frames({ className }) {
-  return (
-    <div aria-hidden className={`frame-stage pointer-events-none ${className}`}>
-      {FRAMES.map((f) => (
-        <span
-          key={f.size}
-          className={`frame-spin absolute inset-0 m-auto rounded-[22px] border ${f.color}`}
-          style={{ width: f.size, height: f.size, animationDuration: f.dur, animationDelay: f.delay }}
-        />
-      ))}
-    </div>
-  );
-}
 
 export default function Contact() {
   const { t, shared } = usePrefs();
@@ -42,8 +22,9 @@ export default function Contact() {
         <div className="grid-floor absolute inset-0" />
       </div>
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-[38%] h-[300px] w-[900px] -translate-x-1/2 rounded-full bg-azur/10 blur-3xl" />
-      <Frames className="absolute right-[4%] top-[14%] hidden h-[380px] w-[380px] lg:block xl:right-[8%]" />
       <div className="container-site relative py-20 sm:py-28">
+        <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_440px] xl:items-center xl:gap-12">
+        <div>
         <Reveal className="max-w-2xl">
           <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-azur-light">
             <span className="text-white/55">[{c.index}]</span>
@@ -81,8 +62,12 @@ export default function Contact() {
             <IconDownload width={18} height={18} /> {c.downloadCv}
           </a>
         </div>
+        </div>
+        {/* Logos des compétences en orbite : colonne de droite sur grand écran, sous le bouton CV ailleurs */}
+        <SkillOrbit className="hidden w-[440px] xl:block" />
+        </div>
 
-        <Frames className="relative mx-auto mt-14 h-40 w-40 lg:hidden" />
+        <SkillOrbit small className="mx-auto mt-10 w-[300px] sm:w-[420px] xl:hidden" />
 
         <div className="mt-14 flex flex-col gap-6 border-t lg:mt-20 border-white/10 pt-8 text-[14px] text-white/55 md:flex-row md:items-center md:justify-between">
           <p>

@@ -327,24 +327,6 @@ html[data-intro="skip"] .scan-once {
   -webkit-text-stroke: 1.5px rgb(var(--accent) / 0.28);
 }
 
-/* Cadres filaires en 3D au-dessus du sol de grille (pied de page) */
-.frame-stage {
-  perspective: 900px;
-  transform-style: preserve-3d;
-}
-.frame-spin {
-  animation: frame-spin 24s linear infinite;
-  box-shadow: 0 0 18px rgb(102 178 255 / 0.25), inset 0 0 18px rgb(102 178 255 / 0.12);
-}
-@keyframes frame-spin {
-  from {
-    transform: rotateX(14deg) rotateY(0deg);
-  }
-  to {
-    transform: rotateX(14deg) rotateY(360deg);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
