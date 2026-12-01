@@ -23,7 +23,7 @@ export const realisations = {
   ace: {
   name: "ACE",
   logo: "ace",
-  tools: [{ icon: "photoshop", fr: "Adobe Photoshop", en: "Adobe Photoshop" }],
+  tools: [{ icon: "photoshop", fr: "Adobe Photoshop", en: "Adobe Photoshop" }, { icon: "illustrator", fr: "Adobe Illustrator", en: "Adobe Illustrator" }],
   fr: {
     pageTitle: "Communication de l'ACE",
     eyebrow: "Engagement · ACE ESATIC · 2026",
@@ -130,7 +130,7 @@ export const realisations = {
   paradigm: {
   name: "Paradigm Initiative",
   logo: "paradigm",
-  tools: [{ icon: "photoshop", fr: "Adobe Photoshop", en: "Adobe Photoshop" }],
+  tools: [{ icon: "photoshop", fr: "Adobe Photoshop", en: "Adobe Photoshop" }, { icon: "illustrator", fr: "Adobe Illustrator", en: "Adobe Illustrator" }],
   fr: {
     pageTitle: "Communication de Paradigm Initiative",
     eyebrow: "Engagement · Paradigm Initiative Côte d'Ivoire · 2026",
@@ -227,7 +227,7 @@ export const realisations = {
   ccd: {
   name: "CCD",
   logo: "ccd",
-  tools: [{ icon: "photoshop", fr: "Adobe Photoshop", en: "Adobe Photoshop" }],
+  tools: [{ icon: "photoshop", fr: "Adobe Photoshop", en: "Adobe Photoshop" }, { icon: "illustrator", fr: "Adobe Illustrator", en: "Adobe Illustrator" }],
   fr: {
     pageTitle: "Communication du CCD",
     eyebrow: "Engagement · Club Communication Digitale de l'ESATIC · 2026-2027",
@@ -348,7 +348,7 @@ export const realisations = {
   a2e: {
   name: "A2E",
   logo: "a2e",
-  tools: [{ icon: "photoshop", fr: "Adobe Photoshop", en: "Adobe Photoshop" }],
+  tools: [{ icon: "photoshop", fr: "Adobe Photoshop", en: "Adobe Photoshop" }, { icon: "illustrator", fr: "Adobe Illustrator", en: "Adobe Illustrator" }],
   fr: {
     pageTitle: "Communication de l'A2E",
     eyebrow: "Engagement · Association Estudiantine de l'ESATIC · 2025-2027",
@@ -461,7 +461,7 @@ export const realisations = {
   it13: {
   name: "IT13",
   logo: "it13",
-  tools: [{ icon: "illustrator", fr: "Adobe Illustrator · logo", en: "Adobe Illustrator · logo" }, { icon: "photoshop", fr: "Adobe Photoshop · affiches", en: "Adobe Photoshop · posters" }],
+  tools: [{ icon: "illustrator", fr: "Adobe Illustrator · logo et affiches", en: "Adobe Illustrator · logo and posters" }, { icon: "photoshop", fr: "Adobe Photoshop · affiches", en: "Adobe Photoshop · posters" }],
   fr: {
     pageTitle: "Identité et communication de la promotion IT13",
     eyebrow: "Engagement · Promotion IT13 de l'ESATIC · 2026-2027",
@@ -548,7 +548,7 @@ export const realisations = {
   ameshop: {
   name: "AME SHOP",
   logo: "ameshop",
-  tools: [{ icon: "photoshop", fr: "Adobe Photoshop · affiches", en: "Adobe Photoshop · posters" }],
+  tools: [{ icon: "photoshop", fr: "Adobe Photoshop", en: "Adobe Photoshop" }, { icon: "illustrator", fr: "Adobe Illustrator", en: "Adobe Illustrator" }],
   fr: {
     pageTitle: "Les affiches de vente d'AME SHOP",
     eyebrow: "Projet personnel · AME SHOP",
@@ -560,7 +560,7 @@ export const realisations = {
     roleTitle: "Mon rôle",
     role: [
       "Revendre aux étudiants des calculatrices et des livrets de préparation aux concours, conçus par d'autres éditeurs.",
-      "Concevoir les affiches de vente, sur Photoshop.",
+      "Concevoir les affiches de vente, sur Photoshop et Illustrator.",
       "Suivre les ventes, le stock et les frais de transport.",
     ],
     stepLabel: "Visuel",
@@ -604,7 +604,7 @@ export const realisations = {
     roleTitle: "My role",
     role: [
       "Reselling calculators and entrance-exam prep booklets, made by other publishers, to students.",
-      "Designing the sales posters, in Photoshop.",
+      "Designing the sales posters, in Photoshop and Illustrator.",
       "Tracking sales, stock and shipping costs.",
     ],
     stepLabel: "Visual",

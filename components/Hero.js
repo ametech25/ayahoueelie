@@ -33,10 +33,6 @@ export default function Hero() {
               <span className="block text-white/85">{shared.firstName}</span>
             </h1>
 
-            <p {...fade(0.1)} className="hero-in mt-5 text-[17px] text-white/75">
-              {h.role} · {h.school}
-            </p>
-
             <p {...fade(0.15)} className="hero-in mt-8 max-w-xl text-[1.35rem] font-medium leading-snug sm:text-[1.6rem]">
               {h.headline}
             </p>
