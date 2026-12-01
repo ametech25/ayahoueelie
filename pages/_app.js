@@ -3,6 +3,7 @@ import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import { useEffect } from "react";
 import { PrefsProvider } from "@/lib/prefs";
 import { sans } from "@/lib/fonts";
+import Notice from "@/components/Notice";
 
 // Apparitions au scroll : un seul observateur pour tous les [data-reveal]
 function useReveal() {
@@ -40,6 +41,7 @@ export default function App({ Component, pageProps }) {
       <LazyMotion features={domAnimation} strict>
         <MotionConfig reducedMotion="user">
           <Component {...pageProps} />
+          <Notice />
         </MotionConfig>
       </LazyMotion>
     </PrefsProvider>

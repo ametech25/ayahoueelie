@@ -190,6 +190,42 @@
   }
 }
 
+/* Annonce de stage : fond qui s'assombrit, fenêtre qui monte légèrement */
+.notice-backdrop {
+  animation: nb-in 0.3s cubic-bezier(0, 0, 0.2, 1) both;
+}
+.notice-box {
+  animation: box-in 0.45s cubic-bezier(0, 0, 0.2, 1) both;
+}
+.notice-backdrop.is-leaving {
+  animation: nb-out 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+}
+.notice-backdrop.is-leaving .notice-box {
+  animation: box-out 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+}
+@keyframes nb-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes nb-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes box-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+@keyframes box-out {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
 /* Mots qui s'allument au défilement (citation, à la manière d'Apple).
    Sans JavaScript, le texte reste lisible en entier. */
 .js .lit-word {
