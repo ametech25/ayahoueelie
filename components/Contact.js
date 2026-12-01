@@ -66,15 +66,22 @@ export default function Contact() {
               <a href={shared.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-white transition-transform duration-300 ease-out hover:-translate-y-0.5">
                 <SocialIcon name="github" />
               </a>
+              {shared.ameTechLinks
+                .filter((l) => l.label === "X")
+                .map((l) => (
+                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" aria-label="X" title="X" className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-white transition-transform duration-300 ease-out hover:-translate-y-0.5">
+                    <SocialIcon name="x" />
+                  </a>
+                ))}
             </div>
-            {/* Mon média : AMÉ TECH (chaîne WhatsApp, page Facebook) */}
+            {/* Mon média : AMÉ TECH (chaîne WhatsApp, Facebook, Instagram) */}
             <div className="flex items-center gap-2">
               <span className="mr-1 text-[13px] text-white/60">{c.mediaLabel}</span>
               <a href={shared.ameTechChannel} target="_blank" rel="noopener noreferrer" aria-label="AMÉ TECH · WhatsApp" title="AMÉ TECH · WhatsApp" className="transition-transform duration-300 ease-out hover:-translate-y-0.5">
                 <Logo src={shared.logos.ametech} alt="Logo AMÉ TECH" className="h-7" />
               </a>
               {shared.ameTechLinks
-                .filter((l) => l.label === "Facebook")
+                .filter((l) => ["WhatsApp", "Facebook", "Instagram"].includes(l.label))
                 .map((l) => (
                   <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`AMÉ TECH · ${l.label}`} title={`AMÉ TECH · ${l.label}`} className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-white transition-transform duration-300 ease-out hover:-translate-y-0.5">
                     <SocialIcon name={socialKey(l.label)} />
