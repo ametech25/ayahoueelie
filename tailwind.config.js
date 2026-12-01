@@ -21,7 +21,7 @@ module.exports = {
         night: "#07152E",
         azur: { DEFAULT: "#007FFF", deep: "#0066CC", light: "#66B2FF", pale: "#E6F1FF" },
       },
-      // Une seule famille (IBM Plex Sans) : les anciens noms pointent tous vers elle
+      // Une seule famille (Outfit) : les anciens noms pointent tous vers elle
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "Segoe UI", "Arial", "sans-serif"],
         display: ["var(--font-sans)", "system-ui", "sans-serif"],
