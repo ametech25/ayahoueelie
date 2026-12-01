@@ -2,8 +2,8 @@ import { Html, Head, Main, NextScript } from "next/document";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-// Applique le thème avant l'affichage pour éviter un flash clair → sombre
-const themeScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){d.classList.add('dark')}}catch(e){}})();`;
+// Thème clair par défaut ; le thème sombre seulement si le visiteur l'a choisi (bouton du menu)
+const themeScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'){d.classList.add('dark')}}catch(e){}})();`;
 
 export default function Document() {
   return (

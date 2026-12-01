@@ -2,6 +2,8 @@ import Reveal, { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import { IconArrow } from "@/components/Icons";
 import Logo from "@/components/Logo";
+import ToolLogo from "@/components/ToolLogo";
+import { toolIcons } from "@/lib/toolIcons";
 
 const statusStyle = {
   done: "text-ok bg-ok/[0.08]",
@@ -52,7 +54,10 @@ function ProjectCard({ p, t }) {
         {p.stack.length > 0 && (
           <ul className="flex flex-wrap gap-2" aria-label={t.ui.techs}>
             {p.stack.map((s) => (
-              <li key={s} className="tag">{s}</li>
+              <li key={s} className="tag gap-1.5">
+                {toolIcons(s).map((i) => <ToolLogo key={i.t} i={i} h={16} />)}
+                {s}
+              </li>
             ))}
           </ul>
         )}
