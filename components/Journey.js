@@ -3,12 +3,12 @@ import { m as motion, useInView, useReducedMotion, useScroll, useSpring, useTran
 import { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import Logo from "@/components/Logo";
-import { IconCap, IconBriefcase, IconFlag, IconRadar, IconPin } from "@/components/Icons";
+import { IconCap, IconBriefcase, IconFlag, IconRadar, IconPin, IconShield } from "@/components/Icons";
 
 // Parcours en « trajectoire réseau » : une piste de circuit se trace au scroll,
 // un paquet lumineux la parcourt et chaque nœud s'allume quand il est atteint.
 
-const kindIcon = { edu: IconCap, exp: IconBriefcase, lead: IconFlag, now: IconRadar };
+const kindIcon = { edu: IconCap, exp: IconBriefcase, lead: IconFlag, now: IconRadar, ctf: IconShield };
 
 function Trace({ active, side }) {
   // Piste de circuit entre le nœud et la carte : horizontale, puis coude à 45°

@@ -175,6 +175,7 @@ const fr = {
         items: [
           { year: "2025-2026", title: "Licence 2, orientation en CSIA", org: "Première promotion de la licence Cybersécurité & IA", text: "Délégué de ma classe (CSIA 2), graphiste à l'A2E, membre du bureau de l'ACE, formateur et responsable communication du CCD.", kind: "lead", logos: ["esatic", "a2e", "ace", "ccd"] },
           { year: "Janv. à mai 2026", title: "APP 2 : EBURNI-KAN et premiers badges", org: "Application mobile · Cisco NetAcad · Microsoft Learn", kind: "edu", logos: ["eburnikan", "cisco"] },
+          { year: "2026", title: "ECOWAS CTF 2026, phase nationale", org: "Compétition régionale de cybersécurité de la CEDEAO · équipe de 4", text: "CTF en équipe : cryptographie, stéganographie, web et forensique. Notre équipe s'est arrêtée à la phase nationale : seules les meilleures équipes de chaque pays accèdent à la finale régionale.", kind: "ctf" },
           { year: "Depuis mai 2026", title: "AMÉ TECH publie régulièrement", org: "Sur la chaîne WhatsApp", text: "Partie de 24 abonnés, la chaîne en compte aujourd'hui plus de 1 000.", kind: "lead", logo: "ametech" },
           { year: "Depuis juin 2026", title: "Responsable de la communication, Paradigm Initiative", org: "Ambassade de Côte d'Ivoire, sous la direction de l'Ambassadeur Mohamed Ballo", text: "5 campagnes de communication sous ma direction, la première pour l'atelier DRIBLE du 27 juin 2026 sur les droits numériques et la sécurité en ligne.", kind: "lead", logo: "paradigm" },
           { year: "2026-2027", title: "Licence 3 CSIA", org: "APP 3 FloodSense AI (volet IA) · section cybersécurité du club informatique · comité digital de l'A2E (applications et sécurité) · responsable communication du CCD · délégué de ma classe (CSIA 3) · équipe communication du bureau IT13", kind: "now", logos: ["esatic", "waveguards", "ci", "a2e", "ccd", "it13"] },
@@ -263,7 +264,7 @@ const fr = {
         level: "Pratiqué",
         hint: "Utilisé en lab, en projet ou en stage",
         groups: [
-          { name: "Sécurité offensive", items: ["Kali Linux", "Nmap", "OWASP ZAP", "WebGoat", "Wireshark"] },
+          { name: "Sécurité offensive", items: ["Kali Linux", "Nmap", "OWASP ZAP", "WebGoat", "Wireshark", "CTF (Jeopardy)"] },
           { name: "Réseaux", items: ["Cisco Packet Tracer", "VLAN", "Routage", "TCP/IP"] },
           { name: "Dev & outils", items: ["Python", "HTML/CSS", "JavaScript", "Git/GitHub"] },
           { name: "Support", items: ["Windows 10/11", "Diagnostic matériel"] },
@@ -645,6 +646,7 @@ const en = {
         items: [
           { year: "2025-2026", title: "2nd year, now in CSIA", org: "First-ever Cybersecurity & AI bachelor's cohort", text: "Representative of my class (CSIA 2), graphic designer at A2E, board member of ACE, trainer and communications lead at CCD.", kind: "lead", logos: ["esatic", "a2e", "ace", "ccd"] },
           { year: "Jan to May 2026", title: "APP 2: EBURNI-KAN and first badges", org: "Mobile app · Cisco NetAcad · Microsoft Learn", kind: "edu", logos: ["eburnikan", "cisco"] },
+          { year: "2026", title: "ECOWAS CTF 2026, national round", org: "ECOWAS regional cybersecurity competition · team of 4", text: "Team CTF: cryptography, steganography, web and forensics. Our team stopped at the national round: only each country's top teams go on to the regional final.", kind: "ctf" },
           { year: "Since May 2026", title: "AMÉ TECH starts posting regularly", org: "On the WhatsApp channel", text: "From 24 followers to more than 1,000 today.", kind: "lead", logo: "ametech" },
           { year: "Since June 2026", title: "Communications lead, Paradigm Initiative", org: "Côte d'Ivoire team, led by Ambassador Mohamed Ballo", text: "5 communication campaigns under my lead, the first for the DRIBLE workshop on 27 June 2026 on digital rights and online safety.", kind: "lead", logo: "paradigm" },
           { year: "2026-2027", title: "3rd year CSIA", org: "APP 3 FloodSense AI (AI workstream) · cybersecurity section of the computer club · A2E digital committee (apps and security) · CCD communications lead · representative of my class (CSIA 3) · IT13 board communications team", kind: "now", logos: ["esatic", "waveguards", "ci", "a2e", "ccd", "it13"] },
@@ -733,7 +735,7 @@ const en = {
         level: "Practised",
         hint: "Used in labs, projects or an internship",
         groups: [
-          { name: "Offensive security", items: ["Kali Linux", "Nmap", "OWASP ZAP", "WebGoat", "Wireshark"] },
+          { name: "Offensive security", items: ["Kali Linux", "Nmap", "OWASP ZAP", "WebGoat", "Wireshark", "CTF (Jeopardy)"] },
           { name: "Networking", items: ["Cisco Packet Tracer", "VLAN", "Routing", "TCP/IP"] },
           { name: "Dev & tools", items: ["Python", "HTML/CSS", "JavaScript", "Git/GitHub"] },
           { name: "Support", items: ["Windows 10/11", "Hardware troubleshooting"] },
