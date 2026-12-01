@@ -8,7 +8,7 @@ export default function Initiatives() {
   const { t, shared } = usePrefs();
   const s = t.initiatives;
   return (
-    <section id="initiatives" className="section">
+    <section id="initiatives" className="section bg-soft">
       <div className="container-site">
         <SectionHeader s={s} />
 

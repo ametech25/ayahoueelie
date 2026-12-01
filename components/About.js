@@ -49,20 +49,27 @@ export default function About() {
 
           <Reveal className="self-start rounded-card border border-ink/10 bg-soft p-6 sm:p-8">
             <h3 className="text-[15px] font-semibold">{a.rolesTitle}</h3>
-            <ul className="mt-4 divide-y divide-ink/10">
-              {a.orbit.map((r) => (
-                <li key={r.label} className="flex items-center gap-4 py-3">
-                  {r.logo ? (
-                    <Logo src={shared.logos[r.logo]} alt="" className="h-6" tile="w-12 justify-center" />
-                  ) : (
-                    <span className="inline-flex h-[38px] w-12 shrink-0 items-center justify-center rounded-md border border-ink/10 bg-white text-[#0066CC]">
-                      <IconUsers width={18} height={18} />
-                    </span>
-                  )}
-                  <span className="text-[15px]">{r.label}</span>
-                </li>
-              ))}
-            </ul>
+            {["esatic", "outside"].map((scope) => (
+              <div key={scope} className="mt-5">
+                <p className="text-[14px] text-ink/60">{a.rolesScopes[scope]}</p>
+                <ul className="mt-1 divide-y divide-ink/10">
+                  {a.orbit
+                    .filter((r) => r.scope === scope)
+                    .map((r) => (
+                      <li key={r.label} className="flex items-center gap-4 py-2.5">
+                        {r.logo ? (
+                          <Logo src={shared.logos[r.logo]} alt="" className="h-6" tile="w-12 justify-center" />
+                        ) : (
+                          <span className="inline-flex h-[38px] w-12 shrink-0 items-center justify-center rounded-md border border-ink/10 bg-white text-[#0066CC]">
+                            <IconUsers width={18} height={18} />
+                          </span>
+                        )}
+                        <span className="text-[15px]">{r.label}</span>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
           </Reveal>
         </div>
       </div>

@@ -60,14 +60,14 @@ export default function Navbar({ onHome = true }) {
         {t.ui.skip}
       </a>
       <nav className="container-site flex h-[72px] items-center justify-between gap-4" aria-label="Navigation">
-        <a href={onHome ? "#top" : HOME_URL} className="text-[17px] font-semibold tracking-[-0.01em] text-ink">
-          AYAHOUÉ <span className="hidden font-normal sm:inline">Mawuflimi </span>Élie
+        <a href={onHome ? "#top" : HOME_URL} className="whitespace-nowrap text-[17px] font-semibold tracking-[-0.01em] text-ink">
+          AYAHOUÉ <span className="hidden font-normal 2xl:inline">Mawuflimi </span>Élie
         </a>
 
-        <ul className="hidden items-center gap-6 xl:flex">
+        <ul className="hidden items-center gap-5 xl:flex">
           {nav.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="text-[15px] text-ink/75 transition-colors hover:text-ink">
+              <a href={l.href} className="whitespace-nowrap text-[15px] text-ink/75 transition-colors hover:text-ink">
                 {l.label}
               </a>
             </li>

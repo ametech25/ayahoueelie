@@ -3,7 +3,7 @@ import { usePrefs } from "@/lib/prefs";
 import Logo from "@/components/Logo";
 import { IconPin } from "@/components/Icons";
 
-// Parcours en trois étapes, à la manière d'un CV : l'étape à gauche, les dates et le détail à droite.
+// Frises à la manière d'un CV : l'étape à gauche, les dates et le détail à droite.
 
 // Noms des structures, pour le texte alternatif des logos
 const ORG = { esatic: "ESATIC", it13: "IT13", ccd: "CCD", a2e: "A2E", ace: "ACE", ametech: "AMÉ TECH", dntic: "DNTIC", paradigm: "Paradigm Initiative", waveguards: "WaveGuards", ci: "Club Informatique", cisco: "Cisco", eburnikan: "EBURNI-KAN", ecowas: "ECOWAS CTF" };
@@ -53,23 +53,23 @@ function Item({ it, nowLabel, logos }) {
   );
 }
 
-export default function Journey() {
-  const { t, shared } = usePrefs();
-  const j = t.journey;
+// Section en frise : en-tête, puis une colonne d'étapes (titre, période) et leurs éléments
+function Timeline({ id, data, className = "" }) {
+  const { shared } = usePrefs();
   return (
-    <section id="parcours" className="section">
+    <section id={id} className={`section ${className}`}>
       <div className="container-site">
-        <SectionHeader s={j} />
+        <SectionHeader s={data} />
         <div className="space-y-14">
-          {j.phases.map((ph) => (
+          {data.phases.map((ph) => (
             <Reveal key={ph.id} className="grid gap-x-12 gap-y-4 lg:grid-cols-[220px_minmax(0,1fr)]">
-              <div className="lg:sticky lg:top-24 lg:self-start">
+              <div>
                 <h3 className="text-[1.3rem] font-semibold">{ph.label}</h3>
-                <p className="mt-1 text-[15px] text-ink/60">{ph.period}</p>
+                {ph.period && <p className="mt-1 text-[15px] text-ink/60">{ph.period}</p>}
               </div>
               <ol className="border-b border-ink/10">
                 {ph.items.map((it) => (
-                  <Item key={it.title} it={it} nowLabel={j.now} logos={shared.logos} />
+                  <Item key={it.title + it.year} it={it} nowLabel={data.now} logos={shared.logos} />
                 ))}
               </ol>
             </Reveal>
@@ -78,4 +78,16 @@ export default function Journey() {
       </div>
     </section>
   );
+}
+
+// Parcours scolaire et universitaire (ESATIC)
+export default function Journey() {
+  const { t } = usePrefs();
+  return <Timeline id="parcours" data={t.journey} />;
+}
+
+// Expériences et engagements en dehors de l'ESATIC
+export function Outside() {
+  const { t } = usePrefs();
+  return <Timeline id="hors-esatic" data={t.outside} className="bg-soft" />;
 }

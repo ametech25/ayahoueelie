@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
-import Journey from "@/components/Journey";
+import Journey, { Outside } from "@/components/Journey";
 import Credentials from "@/components/Credentials";
 import Skills from "@/components/Skills";
 import Initiatives from "@/components/Initiatives";
@@ -39,6 +39,7 @@ export default function Home() {
         <Credentials />
         <Skills />
         <Journey />
+        <Outside />
         <FieldNotes />
         <Initiatives />
       </main>

@@ -50,7 +50,7 @@ export default function FieldNotes() {
   if (!posts.length) return null;
 
   return (
-    <section id="terrain" className="section bg-soft">
+    <section id="terrain" className="section">
       <div className="container-site">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <Reveal className="max-w-2xl">
@@ -67,7 +67,11 @@ export default function FieldNotes() {
           {posts.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.06}>
               <a href={`${JOURNAL_URL}#${p.slug}`} className="card group block h-full overflow-hidden">
-                <Cover post={p} label={j.photoTodo} />
+                <div className="overflow-hidden">
+                  <div className="reveal-img">
+                    <Cover post={p} label={j.photoTodo} className="aspect-[4/3] transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
+                  </div>
+                </div>
                 <div className="p-5">
                   <PostMeta post={p} />
                   <h3 className="mt-2 text-[1.15rem] font-semibold leading-snug group-hover:text-link">{p.title}</h3>

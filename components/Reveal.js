@@ -13,9 +13,11 @@ export default function Reveal({ children, delay = 0, className = "", as = "div"
 export function SectionHeader({ s }) {
   return (
     <Reveal className="mb-12 max-w-2xl">
-      <p className="eyebrow mb-3">{s.eyebrow}</p>
-      <h2 className="h2">{s.title}</h2>
-      {s.intro && <p className="mt-4 text-[18px] text-ink/70">{s.intro}</p>}
+      <div className="stagger">
+        <p className="eyebrow mb-3">{s.eyebrow}</p>
+        <h2 className="h2">{s.title}</h2>
+        {s.intro && <p className="mt-4 text-[18px] text-ink/70">{s.intro}</p>}
+      </div>
     </Reveal>
   );
 }

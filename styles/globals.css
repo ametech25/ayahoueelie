@@ -69,12 +69,21 @@
   .h2 {
     @apply text-[1.75rem] font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-[2.25rem];
   }
+  /* Carte plate ; au survol, une ombre douce sort sous la carte (et un lien se soulève de 2 px) */
   .card {
-    @apply relative rounded-card border border-ink/10 bg-card transition-[border-color,box-shadow] duration-200;
+    @apply relative rounded-card border border-ink/10 bg-card;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
   }
-  a.card:hover,
-  .card-link:hover {
-    @apply border-ink/20 shadow-soft;
+  .card:hover {
+    box-shadow: 0 10px 15px -3px rgb(7 21 46 / 0.1), 0 4px 6px -4px rgb(7 21 46 / 0.1);
+  }
+  a.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgb(7 21 46 / 0.1), 0 8px 10px -6px rgb(7 21 46 / 0.1);
+  }
+  .dark .card:hover {
+    border-color: rgb(var(--ink) / 0.2);
+    box-shadow: 0 12px 28px -8px rgb(0 0 0 / 0.6);
   }
   .tag {
     @apply inline-flex items-center rounded bg-soft px-2.5 py-1 text-[13px] text-ink/80;
@@ -99,14 +108,40 @@
   }
 }
 
-/* Apparition discrète au défilement (data-reveal, piloté par _app.js).
-   Sans JavaScript, tout reste visible. */
+/* Apparition au défilement (data-reveal, piloté par _app.js) : montée douce,
+   courbe de décélération longue. Sans JavaScript, tout reste visible. */
 .js [data-reveal] {
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease, border-color 0.3s ease;
 }
 .js [data-reveal]:not([data-in]) {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(28px);
+}
+/* Les cartes reprennent une transition courte une fois apparues (survol réactif) */
+.js .card[data-reveal][data-in] {
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+/* En-tête de section : intitulé, titre puis phrase arrivent l'un après l'autre */
+.js [data-reveal] .stagger > * {
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.js [data-reveal] .stagger > :nth-child(2) {
+  transition-delay: 0.08s;
+}
+.js [data-reveal] .stagger > :nth-child(3) {
+  transition-delay: 0.16s;
+}
+.js [data-reveal]:not([data-in]) .stagger > * {
+  opacity: 0;
+  transform: translateY(16px);
+}
+/* Images : léger zoom arrière à l'apparition */
+.js [data-reveal] .reveal-img {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.js [data-reveal]:not([data-in]) .reveal-img {
+  transform: scale(1.06);
 }
 
 /* Apparition du haut de page, sans JavaScript */
