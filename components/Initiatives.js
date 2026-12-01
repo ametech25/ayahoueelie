@@ -2,12 +2,10 @@ import Reveal, { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import { IconArrow } from "@/components/Icons";
 import Logo from "@/components/Logo";
-import { ACE_URL } from "@/lib/links";
-
-const PAGES = { ace: ACE_URL };
+import { realisationUrl } from "@/lib/links";
 
 export default function Initiatives() {
-  const { t, shared, lang } = usePrefs();
+  const { t, shared } = usePrefs();
   const s = t.initiatives;
   return (
     <section id="initiatives" className="section">
@@ -26,7 +24,7 @@ export default function Initiatives() {
               </div>
               <p className="mt-2 text-[15px] text-ink/70">{it.text}</p>
               {it.page && (
-                <a href={PAGES[it.page]} className="btn mt-5 inline-flex w-fit items-center gap-2 border border-link/40 text-link hover:border-link hover:bg-soft">
+                <a href={realisationUrl(it.page)} className="btn mt-5 inline-flex w-fit items-center gap-2 border border-link/40 text-link hover:border-link hover:bg-soft">
                   {it.pageLabel} <span aria-hidden>→</span>
                 </a>
               )}
@@ -37,20 +35,6 @@ export default function Initiatives() {
               )}
             </Reveal>
           ))}
-
-          <Reveal delay={0.05} className={`card tilt p-6 ${s.items.length % 2 ? "sm:col-span-2" : ""}`}>
-            <h3 className="eyebrow">{s.designTitle}</h3>
-            <p className="mt-3 text-[15px] text-ink/70">{s.designText}</p>
-            <ul className="mt-4 flex flex-col gap-2">
-              {shared.behance.map((b) => (
-                <li key={b.href}>
-                  <a href={b.href} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1 text-[15px]">
-                    Behance · {b[lang]} <IconArrow width={16} height={16} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
         </div>
       </div>
     </section>
