@@ -2,6 +2,9 @@ import Reveal, { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import { IconArrow } from "@/components/Icons";
 import Logo from "@/components/Logo";
+import { ACE_URL } from "@/lib/links";
+
+const PAGES = { ace: ACE_URL };
 
 export default function Initiatives() {
   const { t, shared, lang } = usePrefs();
@@ -22,6 +25,11 @@ export default function Initiatives() {
                 {it.logo && <Logo src={shared.logos[it.logo]} alt={`Logo ${it.title}`} />}
               </div>
               <p className="mt-2 text-[15px] text-ink/70">{it.text}</p>
+              {it.page && (
+                <a href={PAGES[it.page]} className="btn mt-5 inline-flex w-fit items-center gap-2 border border-link/40 text-link hover:border-link hover:bg-soft">
+                  {it.pageLabel} <span aria-hidden>→</span>
+                </a>
+              )}
               {it.link && (
                 <a href={it.link === "channel" ? shared.ameTechChannel : it.link} target="_blank" rel="noopener noreferrer" className="link mt-4 inline-flex items-center gap-1 text-[15px]">
                   {it.linkLabel} <IconArrow width={16} height={16} />
