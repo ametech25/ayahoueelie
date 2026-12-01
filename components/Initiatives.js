@@ -20,17 +20,17 @@ export default function Initiatives() {
                   <h3 className="text-[1.15rem] font-semibold leading-snug">{it.title}</h3>
                   <p className="mt-1 text-[15px] text-ink/60">{it.role}</p>
                 </div>
-                {it.logo && <Logo src={shared.logos[it.logo]} alt={`Logo ${it.title}`} />}
+                {it.logo && <Logo src={shared.logos[it.logo]} alt={it.logoAlt || `Logo ${it.title}`} />}
               </div>
               <p className="mt-3 text-[15px] text-ink/75">{it.text}</p>
               {it.page && (
                 <a href={realisationUrl(it.page)} className="link mt-5 inline-flex w-fit items-center gap-1 text-[15px]">
-                  {it.pageLabel} <span aria-hidden>→</span>
+                  {it.pageLabel} <span aria-hidden className="link-arrow">→</span>
                 </a>
               )}
               {it.link && (
                 <a href={it.link === "channel" ? shared.ameTechChannel : it.link} target="_blank" rel="noopener noreferrer" className="link mt-4 inline-flex items-center gap-1 text-[15px]">
-                  {it.linkLabel} <IconArrow width={16} height={16} />
+                  {it.linkLabel} <span className="link-arrow-ext"><IconArrow width={16} height={16} /></span>
                 </a>
               )}
             </Reveal>

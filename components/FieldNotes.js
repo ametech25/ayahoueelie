@@ -4,7 +4,7 @@ import { useAssetPath } from "@/hooks/useAssetPath";
 import { dims } from "@/lib/imageSizes";
 import { visiblePosts } from "@/lib/posts";
 import { JOURNAL_URL } from "@/lib/links";
-import { IconArrow, IconPin } from "@/components/Icons";
+import { IconPin } from "@/components/Icons";
 
 // Photo de couverture, ou cadre « photo à ajouter » pour un brouillon
 export function Cover({ post, label, className = "aspect-[4/3]", priority = false }) {
@@ -30,10 +30,10 @@ export function Cover({ post, label, className = "aspect-[4/3]", priority = fals
   );
 }
 
-export function PostMeta({ post }) {
+export function PostMeta({ post, hideCategory = false }) {
   return (
     <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-ink/60">
-      <span className="font-medium text-link">{post.category}</span>
+      {!hideCategory && <span className="font-medium text-link">{post.category}</span>}
       <span>{post.dateLabel}</span>
       <span className="inline-flex items-center gap-1">
         <IconPin width={13} height={13} /> {post.place}
@@ -59,7 +59,7 @@ export default function FieldNotes() {
             <p className="mt-4 text-[18px] text-ink/70">{j.intro}</p>
           </Reveal>
           <a href={JOURNAL_URL} className="btn-ghost">
-            {j.all} <IconArrow width={16} height={16} />
+            {j.all} <span aria-hidden className="link-arrow">→</span>
           </a>
         </div>
 
@@ -67,13 +67,14 @@ export default function FieldNotes() {
           {posts.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.06}>
               <a href={`${JOURNAL_URL}#${p.slug}`} className="card group block h-full overflow-hidden">
-                <div className="overflow-hidden">
+                <div className="relative overflow-hidden">
                   <div className="reveal-img">
-                    <Cover post={p} label={j.photoTodo} className="aspect-[4/3] transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
+                    <Cover post={p} label={j.photoTodo} className="zoom-img aspect-[4/3]" />
                   </div>
+                  <span className="absolute left-3 top-3 rounded bg-white/85 px-2 py-0.5 text-[13px] font-medium text-night backdrop-blur-sm">{p.category}</span>
                 </div>
                 <div className="p-5">
-                  <PostMeta post={p} />
+                  <PostMeta post={p} hideCategory />
                   <h3 className="mt-2 text-[1.15rem] font-semibold leading-snug group-hover:text-link">{p.title}</h3>
                   <p className="mt-2 text-[15px] text-ink/70">{p.excerpt}</p>
                   {p.draft && <p className="mt-4 text-[13px] font-medium text-[#9A5B00]">{j.draft}</p>}

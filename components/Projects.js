@@ -58,7 +58,7 @@ function ProjectCard({ p, t }) {
         )}
         {p.link && (
           <a href={p.link} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1 text-[15px]">
-            {p.linkLabel || t.ui.seeProject} <IconArrow width={16} height={16} />
+            {p.linkLabel || t.ui.seeProject} <span className="link-arrow-ext"><IconArrow width={16} height={16} /></span>
           </a>
         )}
       </div>

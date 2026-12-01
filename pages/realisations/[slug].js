@@ -17,9 +17,9 @@ import ToolLogo from "@/components/ToolLogo";
 function Step({ s, n, label, zoom, onOpen, ratio = "aspect-square" }) {
   const src = useAssetPath(s.src);
   return (
-    <figure className="card flex h-full flex-col overflow-hidden">
-      <button type="button" onClick={() => onOpen({ src, title: s.title, caption: s.text })} className="block bg-soft" aria-label={`${zoom} : ${s.title}`}>
-        <img src={src} alt={s.title} {...dims(s.src)} loading="lazy" decoding="async" className={`${ratio} w-full object-contain`} />
+    <figure className="card group flex h-full flex-col overflow-hidden">
+      <button type="button" onClick={() => onOpen({ src, title: s.title, caption: s.text })} className="block overflow-hidden bg-soft" aria-label={`${zoom} : ${s.title}`}>
+        <img src={src} alt={s.title} {...dims(s.src)} loading="lazy" decoding="async" className={`zoom-img ${ratio} w-full object-contain`} />
       </button>
       <figcaption className="flex flex-1 flex-col p-5">
         <p className="text-[14px] text-ink/60">

@@ -13,7 +13,7 @@ function CertCard({ c, labels, onOpen }) {
     <article className="card group flex h-full flex-col overflow-hidden">
       {c.image ? (
         <button type="button" onClick={() => onOpen({ src, title: c.name, caption: `${c.name} · ${c.issuer} · ${c.date}` })} className="relative block aspect-[3/2] overflow-hidden border-b border-ink/[0.08] bg-white max-sm:hidden" aria-label={`${labels.view} : ${c.name}`}>
-          <img src={src} alt="" {...dims(c.image)} loading="lazy" decoding="async" className="h-full w-full object-cover object-center" />
+          <img src={src} alt="" {...dims(c.image)} loading="lazy" decoding="async" className="zoom-img h-full w-full object-cover object-center" />
           <span className="absolute bottom-3 right-3 rounded bg-night/85 px-2.5 py-1 text-[13px] text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{labels.view}</span>
         </button>
       ) : (
@@ -37,7 +37,7 @@ function CertCard({ c, labels, onOpen }) {
           )}
           {c.verify ? (
             <a href={c.verify} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1 text-[14px]">
-              {labels.verify} <IconArrow width={14} height={14} />
+              {labels.verify} <span className="link-arrow-ext"><IconArrow width={14} height={14} /></span>
             </a>
           ) : c.id ? (
             <span className="max-w-[60%] truncate text-[13px] text-ink/60" title={c.id}>

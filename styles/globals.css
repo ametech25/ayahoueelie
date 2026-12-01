@@ -72,7 +72,8 @@
   /* Carte plate ; au survol, une ombre douce sort sous la carte (et un lien se soulève de 2 px) */
   .card {
     @apply relative rounded-card border border-ink/10 bg-card;
-    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    transition: box-shadow 0.3s cubic-bezier(0, 0, 0.2, 1), border-color 0.3s cubic-bezier(0, 0, 0.2, 1),
+      transform 0.3s cubic-bezier(0, 0, 0.2, 1);
   }
   .card:hover {
     box-shadow: 0 10px 15px -3px rgb(7 21 46 / 0.1), 0 4px 6px -4px rgb(7 21 46 / 0.1);
@@ -100,8 +101,42 @@
   .icon-btn {
     @apply inline-flex h-10 min-w-10 items-center justify-center rounded-md border border-ink/15 px-2.5 text-ink/80 transition-colors hover:border-ink/30 hover:text-ink;
   }
+  /* Lien d'action (comme sur AWS) : le soulignement se trace de gauche à droite au survol,
+     la flèche avance de quelques pixels */
   .link {
-    @apply font-medium text-link underline decoration-link/30 underline-offset-4 transition-colors hover:decoration-link;
+    @apply font-medium text-link;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.3s cubic-bezier(0, 0, 0.2, 1), color 0.3s cubic-bezier(0, 0, 0.2, 1);
+  }
+  .link:hover,
+  .link:focus-visible,
+  .group:hover .link {
+    background-size: 100% 1px;
+  }
+  .link-arrow {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0, 0, 0.2, 1);
+  }
+  .link-arrow-ext {
+    display: inline-flex;
+    transition: transform 0.3s cubic-bezier(0, 0, 0.2, 1);
+  }
+  a:hover > .link-arrow,
+  .btn:hover .link-arrow {
+    transform: translateX(4px);
+  }
+  a:hover > .link-arrow-ext {
+    transform: translate(2px, -2px);
+  }
+  /* Image d'une carte : léger zoom au survol (comme les cartes d'AWS) */
+  .zoom-img {
+    transition: transform 0.3s cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  .group:hover .zoom-img {
+    transform: scale(1.08);
   }
   .dot {
     @apply mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-ink/40;

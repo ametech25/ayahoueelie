@@ -2,6 +2,7 @@ import Reveal from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import Logo from "@/components/Logo";
+import SocialIcon, { socialKey } from "@/components/SocialIcon";
 import { IconMail, IconLinkedin, IconGithub, IconChat, IconDownload } from "@/components/Icons";
 
 // Contact et pied de page, sur fond bleu nuit
@@ -55,13 +56,21 @@ export default function Contact() {
           <p>
             © {new Date().getFullYear()} {shared.fullName} · Abidjan, Côte d'Ivoire
           </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="flex flex-wrap items-center gap-2">
             <a href={shared.ameTechChannel} target="_blank" rel="noopener noreferrer" aria-label="AMÉ TECH">
               <Logo src={shared.logos.ametech} alt="Logo AMÉ TECH" className="h-7" />
             </a>
             {shared.ameTechLinks.map((l) => (
-              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline hover:underline-offset-4">
-                {l.label}
+              <a
+                key={l.label}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`AMÉ TECH · ${l.label}`}
+                title={l.label}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-white transition-transform duration-300 ease-out hover:-translate-y-0.5"
+              >
+                <SocialIcon name={socialKey(l.label)} />
               </a>
             ))}
           </div>
