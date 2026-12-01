@@ -23,7 +23,7 @@ export default function Initiatives() {
               </div>
               <p className="mt-2 text-[15px] text-ink/70">{it.text}</p>
               {it.link && (
-                <a href={shared.ameTechChannel} target="_blank" rel="noopener noreferrer" className="link mt-4 inline-flex items-center gap-1 text-[15px]">
+                <a href={it.link === "channel" ? shared.ameTechChannel : it.link} target="_blank" rel="noopener noreferrer" className="link mt-4 inline-flex items-center gap-1 text-[15px]">
                   {it.linkLabel} <IconArrow width={16} height={16} />
                 </a>
               )}

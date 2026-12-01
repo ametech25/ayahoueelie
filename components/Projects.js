@@ -49,11 +49,13 @@ function ProjectCard({ p, t }) {
       {p.note && <p className="mt-5 text-[14px] italic text-ink/60">{p.note}</p>}
 
       <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-6">
-        <ul className="flex flex-wrap gap-2" aria-label={t.ui.techs}>
-          {p.stack.map((s) => (
-            <li key={s} className="tag">{s}</li>
-          ))}
-        </ul>
+        {p.stack.length > 0 && (
+          <ul className="flex flex-wrap gap-2" aria-label={t.ui.techs}>
+            {p.stack.map((s) => (
+              <li key={s} className="tag">{s}</li>
+            ))}
+          </ul>
+        )}
         {p.link && (
           <a href={p.link} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1 text-[15px]">
             {p.linkLabel || t.ui.seeProject} <IconArrow width={16} height={16} />
