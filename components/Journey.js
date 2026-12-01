@@ -102,7 +102,7 @@ function PhaseChip({ ph }) {
   const ref = useRef(null);
   const active = useInView(ref, { once: true, margin: "-30% 0px -40% 0px" });
   return (
-    <div ref={ref} className="relative z-10 py-5 lg:flex lg:justify-center">
+    <div ref={ref} className="relative z-30 py-5 lg:flex lg:justify-center">
       <div
         className={`inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full border bg-surface px-4 py-2 font-mono text-[12px] uppercase tracking-[0.12em] transition-colors duration-500 ${
           active ? "border-accent/55" : "border-ink/10"
@@ -140,7 +140,7 @@ function PhaseNumber({ n, side }) {
     >
       <motion.span
         style={{ y, opacity }}
-        className="stroke-num block select-none font-display text-[5.5rem] font-bold leading-none tracking-tight sm:text-[7.5rem] lg:pt-10 lg:text-[15rem]"
+        className="stroke-num block select-none font-brand text-[4.5rem] leading-none sm:text-[6rem] lg:pt-10 lg:text-[12rem]"
       >
         {n}
       </motion.span>
