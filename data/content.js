@@ -14,7 +14,7 @@ export const shared = {
   linkedin: "https://www.linkedin.com/in/ayahoueelie",
   github: "https://github.com/ametech25",
   cvPath: "/pdf/CV_AYAHOUE_ELIE_CYBERSECURITE.pdf",
-  logos: { esatic: "/images/logos/esatic.webp", ccd: "/images/logos/ccd.webp", a2e: "/images/logos/a2e.webp", ametech: "/images/logos/ametech.webp" },
+  logos: { esatic: "/images/logos/esatic.webp", ccd: "/images/logos/ccd.webp", a2e: "/images/logos/a2e.webp", ametech: "/images/logos/ametech.webp", ci: "/images/logos/ci.webp" },
   ameTechChannel: "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a",
   ameTechLinks: [
     { label: "WhatsApp", href: "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a" },
@@ -109,7 +109,7 @@ const fr = {
       "Je m'appelle AYAHOUÉ Mawuflimi Élie. Après un baccalauréat scientifique (série C), j'ai rejoint l'ESATIC en 2024 avec la 13e promotion (IT13) : une première année en tronc commun Systèmes, Réseaux et Télécommunications, puis une orientation en Cybersécurité et Intelligence Artificielle, dont ma promotion est la toute première en licence. Les outils de sécurité m'intéressent, mais je veux surtout comprendre comment on conçoit et protège une infrastructure numérique.",
       "En dehors des cours, j'ai créé AMÉ TECH pour partager ma veille technologique avec d'autres étudiants et passionnés. Je m'intéresse aussi à la philosophie, en particulier au stoïcisme : elle m'aide à apprendre avec méthode et à prendre de meilleures décisions.",
     ],
-    orbit: ["IT13", "1re promo CSIA", "Délégué CSIA 3", "Fondateur AMÉ TECH", "Formateur design · CCD", "Comité digital · A2E", "Volet IA · FloodSense"],
+    orbit: ["IT13", "1re promo CSIA", "Délégué CSIA 3", "Section cyber · CI", "Fondateur AMÉ TECH", "Formateur design · CCD", "Comité digital · A2E", "Volet IA · FloodSense"],
     terminalTitle: "profil.sh",
     facts: [
       { k: "nom", v: "AYAHOUÉ Mawuflimi Élie" },
@@ -166,7 +166,7 @@ const fr = {
           { year: "2025-2026", title: "Licence 2, orientation en CSIA", org: "Première promotion de la licence Cybersécurité & IA", text: "Délégué de ma classe (CSIA 2), graphiste à l'A2E, membre du bureau de l'ACE, formateur et responsable communication du CCD.", kind: "lead" },
           { year: "Janv. à mai 2026", title: "APP 2 : EBURNI-KAN et premiers badges", org: "Application mobile · Cisco NetAcad · Microsoft Learn", kind: "edu" },
           { year: "Depuis mai 2026", title: "AMÉ TECH publie régulièrement", org: "Sur la chaîne WhatsApp", text: "Partie de 24 abonnés, la chaîne en compte aujourd'hui plus de 1 000.", kind: "lead" },
-          { year: "2026-2027", title: "Licence 3 CSIA", org: "APP 3 FloodSense AI (volet IA) · comité digital de l'A2E (applications et sécurité) · responsable communication du CCD · délégué de ma classe (CSIA 3)", kind: "now" },
+          { year: "2026-2027", title: "Licence 3 CSIA", org: "APP 3 FloodSense AI (volet IA) · section cybersécurité du club informatique · comité digital de l'A2E (applications et sécurité) · responsable communication du CCD · délégué de ma classe (CSIA 3)", kind: "now" },
         ],
       },
     ],
@@ -276,6 +276,7 @@ const fr = {
     intro: "En dehors des cours, je représente ma classe, je forme d'autres étudiants au design et je fais vivre AMÉ TECH.",
     items: [
       { title: "AMÉ TECH", role: "Fondateur · depuis juillet 2025", text: "Média de veille et de vulgarisation technologique : cybersécurité, Cloud, IA, réseaux, avec un regard sur la Côte d'Ivoire et l'Afrique.", link: "channel", linkLabel: "Voir la chaîne", logo: "ametech" },
+      { title: "Club Informatique de l'ESATIC (CI)", role: "Membre · section cybersécurité · depuis 2026-2027", text: "J'ai rejoint la section cybersécurité du club à la rentrée 2026-2027.", logo: "ci" },
       { title: "Association Estudiantine de l'ESATIC (A2E)", role: "Comité digital · 2026-2027", text: "Développement d'applications pour l'association, dont je prends en charge la partie sécurité. Auparavant graphiste au sein de la communication (2025-2026).", logo: "a2e" },
       { title: "Club Communication Digitale (CCD)", role: "Formateur & responsable communication · 2025-2027", text: "Formé à la Section Design Graphique (2024-2025), j'en suis devenu formateur et responsable de la communication du club.", logo: "ccd" },
       { title: "Délégué de classe", role: "CSIA 2 et CSIA 3 · depuis 2025", text: "Délégué de ma classe : relais entre mes camarades, les enseignants et l'administration de l'ESATIC." },
@@ -562,7 +563,7 @@ const en = {
       "My name is AYAHOUÉ Mawuflimi Élie. After a science-track baccalaureate (série C, mathematics and physics), I joined ESATIC in 2024 as part of its 13th cohort (IT13): a first year in the common Systems, Networks and Telecommunications track, then a move into Cybersecurity and Artificial Intelligence, where my class is the very first bachelor's cohort. Security tools interest me, but above all I want to understand how digital infrastructure is designed and protected.",
       "Outside class, I started AMÉ TECH to share my tech watch with other students and enthusiasts. I'm also drawn to philosophy, Stoicism in particular: it helps me learn with method and make better decisions.",
     ],
-    orbit: ["IT13", "1st CSIA cohort", "Class rep · CSIA 3", "Founder · AMÉ TECH", "Design trainer · CCD", "Digital committee · A2E", "AI workstream · FloodSense"],
+    orbit: ["IT13", "1st CSIA cohort", "Class rep · CSIA 3", "Cyber section · CI", "Founder · AMÉ TECH", "Design trainer · CCD", "Digital committee · A2E", "AI workstream · FloodSense"],
     terminalTitle: "profile.sh",
     facts: [
       { k: "name", v: "AYAHOUÉ Mawuflimi Élie" },
@@ -619,7 +620,7 @@ const en = {
           { year: "2025-2026", title: "2nd year, now in CSIA", org: "First-ever Cybersecurity & AI bachelor's cohort", text: "Representative of my class (CSIA 2), graphic designer at A2E, board member of ACE, trainer and communications lead at CCD.", kind: "lead" },
           { year: "Jan to May 2026", title: "APP 2: EBURNI-KAN and first badges", org: "Mobile app · Cisco NetAcad · Microsoft Learn", kind: "edu" },
           { year: "Since May 2026", title: "AMÉ TECH starts posting regularly", org: "On the WhatsApp channel", text: "From 24 followers to more than 1,000 today.", kind: "lead" },
-          { year: "2026-2027", title: "3rd year CSIA", org: "APP 3 FloodSense AI (AI workstream) · A2E digital committee (apps and security) · CCD communications lead · representative of my class (CSIA 3)", kind: "now" },
+          { year: "2026-2027", title: "3rd year CSIA", org: "APP 3 FloodSense AI (AI workstream) · cybersecurity section of the computer club · A2E digital committee (apps and security) · CCD communications lead · representative of my class (CSIA 3)", kind: "now" },
         ],
       },
     ],
@@ -729,6 +730,7 @@ const en = {
     intro: "Outside class, I represent my class, train other students in design and keep AMÉ TECH running.",
     items: [
       { title: "AMÉ TECH", role: "Founder · since July 2025", text: "Technology news and explainer media covering cybersecurity, cloud, AI and networking, with a focus on Côte d'Ivoire and Africa.", link: "channel", linkLabel: "View the channel", logo: "ametech" },
+      { title: "ESATIC Computer Club (CI)", role: "Member · cybersecurity section · since 2026-2027", text: "I joined the club's cybersecurity section at the start of the 2026-2027 academic year.", logo: "ci" },
       { title: "ESATIC Student Association (A2E)", role: "Digital committee · 2026-2027", text: "Building applications for the association, where I own the security side. Previously a graphic designer on the communications team (2025-2026).", logo: "a2e" },
       { title: "Digital Communication Club (CCD)", role: "Trainer & communications lead · 2025-2027", text: "Trained in the Graphic Design section (2024-2025), I became a trainer there and lead the club's communications.", logo: "ccd" },
       { title: "Class representative", role: "CSIA 2 & CSIA 3 · since 2025", text: "Representative of my class: the link between my classmates, the teaching staff and ESATIC's administration." },

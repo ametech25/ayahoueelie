@@ -30,7 +30,7 @@ export default function Initiatives() {
             </Reveal>
           ))}
 
-          <Reveal delay={0.05} className="card tilt p-6 sm:col-span-2">
+          <Reveal delay={0.05} className={`card tilt p-6 ${s.items.length % 2 ? "sm:col-span-2" : ""}`}>
             <h3 className="eyebrow">{s.designTitle}</h3>
             <p className="mt-3 text-[15px] text-ink/70">{s.designText}</p>
             <ul className="mt-4 flex flex-col gap-2">
