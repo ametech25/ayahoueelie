@@ -1,16 +1,8 @@
 import Reveal, { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import { toolIcons } from "@/lib/toolIcons";
+import ToolLogo from "@/components/ToolLogo";
 
-const H = 14; // hauteur des logos (px)
-function ToolMark({ i }) {
-  const [, , w, h] = i.vb.split(" ").map(Number);
-  return (
-    <svg aria-hidden viewBox={i.vb} width={Math.round((H * w) / h)} height={H} className="shrink-0 fill-current text-ink/70" fillRule={i.e ? "evenodd" : undefined}>
-      {i.d.map((d, k) => <path key={k} d={d} />)}
-    </svg>
-  );
-}
 
 const levelStyle = [
   { dot: "bg-ink", box: "border-ink/10" },
@@ -40,7 +32,7 @@ export default function Skills() {
                     <ul className="mt-2 flex flex-wrap gap-2">
                       {g.items.map((x) => (
                         <li key={x} className="tag inline-flex items-center gap-1.5">
-                          {toolIcons(x).map((i) => <ToolMark key={i.t} i={i} />)}
+                          {toolIcons(x).map((i) => <ToolLogo key={i.t} i={i} />)}
                           {x}
                         </li>
                       ))}

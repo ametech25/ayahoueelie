@@ -11,6 +11,7 @@ import Logo from "@/components/Logo";
 import Reveal, { KineticTitle } from "@/components/Reveal";
 import Lightbox from "@/components/Lightbox";
 import { toolIcon } from "@/lib/toolIcons";
+import ToolLogo from "@/components/ToolLogo";
 
 // Une étape de campagne : visuel (agrandissable) + rôle du visuel dans la campagne
 function Step({ s, n, label, zoom, onOpen, ratio = "aspect-square" }) {
@@ -46,17 +47,6 @@ export async function getStaticProps({ params }) {
 
 const gridFor = (n) => (n % 4 === 0 ? "md:grid-cols-2 xl:grid-cols-4" : n <= 2 ? "md:grid-cols-2" : "md:grid-cols-3");
 
-// Logo d'outil (Photoshop, Illustrator) en une couleur
-function ToolMark({ k }) {
-  const i = toolIcon(k);
-  if (!i) return null;
-  const [, , w, h] = i.vb.split(" ").map(Number);
-  return (
-    <svg aria-hidden viewBox={i.vb} width={Math.round((16 * w) / h)} height={16} className="shrink-0 fill-current">
-      {i.d.map((d, n) => <path key={n} d={d} />)}
-    </svg>
-  );
-}
 
 export default function RealisationPage({ slug }) {
   const { t, shared, lang } = usePrefs();
@@ -109,7 +99,7 @@ export default function RealisationPage({ slug }) {
                 <span className="mr-2 font-mono text-[12px] uppercase tracking-[0.16em] text-white/60">{lang === "en" ? "Tools" : "Outils"}</span>
                 {r.tools.map((tl) => (
                   <span key={tl.icon + tl.fr} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 font-mono text-[12px] text-white/85">
-                    <ToolMark k={tl.icon} /> {lang === "en" ? tl.en : tl.fr}
+                    {toolIcon(tl.icon) && <ToolLogo i={toolIcon(tl.icon)} h={16} onDark />} {lang === "en" ? tl.en : tl.fr}
                   </span>
                 ))}
               </div>
