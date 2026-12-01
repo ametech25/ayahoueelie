@@ -4,6 +4,7 @@ import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import { dims } from "@/lib/imageSizes";
 import Lightbox from "@/components/Lightbox";
+import Logo from "@/components/Logo";
 import { IconArrow, IconShield } from "@/components/Icons";
 
 function CertCard({ c, labels, onOpen }) {
@@ -50,7 +51,7 @@ function CertCard({ c, labels, onOpen }) {
 }
 
 export default function Credentials() {
-  const { t } = usePrefs();
+  const { t, shared } = usePrefs();
   const c = t.credentials;
   const [open, setOpen] = useState(null);
   return (
@@ -73,6 +74,14 @@ export default function Credentials() {
               <li key={x.name} className="flex gap-4">
                 <span className="font-mono text-[12px] text-link">{String(i + 1).padStart(2, "0")}</span>
                 <div>
+                  {x.logos && (
+                    <div className="mb-3 flex items-center gap-2">
+                      {x.logos.map((k) => (
+                        // Le mot ORACLE est très large : on le réduit, tuile de même hauteur que les autres
+                        <Logo key={k} src={shared.logos[k]} alt="" className={k === "oracle" ? "h-3.5" : "h-7"} tile={k === "oracle" ? "py-[13px]" : ""} />
+                      ))}
+                    </div>
+                  )}
                   <p className="font-semibold">{x.name}</p>
                   <p className="text-[14px] text-ink/60">{x.target}</p>
                 </div>

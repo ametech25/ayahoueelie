@@ -14,7 +14,7 @@ export const shared = {
   linkedin: "https://www.linkedin.com/in/ayahoueelie",
   github: "https://github.com/ametech25",
   cvPath: "/pdf/CV_AYAHOUE_ELIE_CYBERSECURITE.pdf",
-  logos: { esatic: "/images/logos/esatic.webp", ccd: "/images/logos/ccd.webp", a2e: "/images/logos/a2e.webp", ametech: "/images/logos/ametech.webp", ci: "/images/logos/ci.webp", paradigm: "/images/logos/paradigm.webp", waveguards: "/images/logos/waveguards.webp", dntic: "/images/logos/dntic.webp", ace: "/images/logos/ace.webp", it13: "/images/logos/it13.webp" },
+  logos: { esatic: "/images/logos/esatic.webp", ccd: "/images/logos/ccd.webp", a2e: "/images/logos/a2e.webp", ametech: "/images/logos/ametech.webp", ci: "/images/logos/ci.webp", paradigm: "/images/logos/paradigm.webp", waveguards: "/images/logos/waveguards.webp", dntic: "/images/logos/dntic.webp", ace: "/images/logos/ace.webp", it13: "/images/logos/it13.webp", cisco: "/images/logos/cisco.svg", azure: "/images/logos/azure.svg", aws: "/images/logos/aws.svg", oracle: "/images/logos/oracle.svg" },
   ameTechChannel: "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a",
   ameTechLinks: [
     { label: "WhatsApp", href: "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a" },
@@ -246,9 +246,9 @@ const fr = {
     ],
     labels: { id: "ID", verify: "Vérifier", view: "Voir le certificat", close: "Fermer" },
     next: [
-      { name: "CCNA v7 : SRWE et ENSA", target: "Fin du parcours CCNA" },
-      { name: "Microsoft Azure Fundamentals (AZ-900)", target: "Première certification Cloud" },
-      { name: "AWS Cloud Practitioner / OCI Foundations", target: "Ouverture multi-cloud" },
+      { name: "CCNA v7 : SRWE et ENSA", target: "Fin du parcours CCNA", logos: ["cisco"] },
+      { name: "Microsoft Azure Fundamentals (AZ-\u2060900)", target: "Première certification Cloud", logos: ["azure"] },
+      { name: "AWS Cloud Practitioner / OCI Foundations", target: "Ouverture multi-cloud", logos: ["aws", "oracle"] },
     ],
   },
   skills: {
@@ -716,9 +716,9 @@ const en = {
     ],
     labels: { id: "ID", verify: "Verify", view: "View certificate", close: "Close" },
     next: [
-      { name: "CCNA v7: SRWE and ENSA", target: "Complete the CCNA track" },
-      { name: "Microsoft Azure Fundamentals (AZ-900)", target: "First cloud certification" },
-      { name: "AWS Cloud Practitioner / OCI Foundations", target: "Multi-cloud foundations" },
+      { name: "CCNA v7: SRWE and ENSA", target: "Complete the CCNA track", logos: ["cisco"] },
+      { name: "Microsoft Azure Fundamentals (AZ-\u2060900)", target: "First cloud certification", logos: ["azure"] },
+      { name: "AWS Cloud Practitioner / OCI Foundations", target: "Multi-cloud foundations", logos: ["aws", "oracle"] },
     ],
   },
   skills: {
