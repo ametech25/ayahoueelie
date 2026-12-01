@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 // s'allument, se relient entre eux et au curseur, avec un halo Azur discret.
 // Souris uniquement ; s'éteint en fondu quand la souris s'arrête ; désactivé si
 // l'utilisateur réduit les animations. Le calque ne capte aucun clic.
-const RADIUS = 190; // zone d'influence du pointeur (px)
-const LINK = 105; // distance max entre deux nœuds reliés (px)
+const RADIUS = 95; // zone d'influence du pointeur (px)
+const LINK = 55; // distance max entre deux nœuds reliés (px)
 const IDLE_MS = 2200; // extinction après immobilité
 
 export default function PointerNetwork() {
@@ -34,7 +34,7 @@ export default function PointerNetwork() {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round((w * h) / 8500);
+      const count = Math.round((w * h) / 4200); // plus dense : la zone est petite
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -98,14 +98,14 @@ export default function PointerNetwork() {
       for (const { n, f } of near) {
         ctx.fillStyle = `rgb(${accent} / ${(n.big ? 0.95 : 0.7) * f * p.a})`;
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.big ? 2.4 : 1.6, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.big ? 2 : 1.4, 0, Math.PI * 2);
         ctx.fill();
       }
 
       // Point de visée au centre
       ctx.fillStyle = `rgb(${accent} / ${0.9 * p.a})`;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
       ctx.fill();
 
       raf = requestAnimationFrame(draw);
