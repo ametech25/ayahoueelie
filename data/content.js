@@ -14,7 +14,7 @@ export const shared = {
   linkedin: "https://www.linkedin.com/in/ayahoueelie",
   github: "https://github.com/ametech25",
   cvPath: "/pdf/CV_AYAHOUE_ELIE_CYBERSECURITE.pdf",
-  logos: { esatic: "/images/logos/esatic.webp", ccd: "/images/logos/ccd.webp", a2e: "/images/logos/a2e.webp", ametech: "/images/logos/ametech.webp", ci: "/images/logos/ci.webp", paradigm: "/images/logos/paradigm.webp", waveguards: "/images/logos/waveguards.webp", dntic: "/images/logos/dntic.webp", ace: "/images/logos/ace.webp", it13: "/images/logos/it13.webp", cisco: "/images/logos/cisco.svg", azure: "/images/logos/azure.svg", aws: "/images/logos/aws.svg", oracle: "/images/logos/oracle.svg" },
+  logos: { esatic: "/images/logos/esatic.webp", ccd: "/images/logos/ccd.webp", a2e: "/images/logos/a2e.webp", ametech: "/images/logos/ametech.webp", ci: "/images/logos/ci.webp", paradigm: "/images/logos/paradigm.webp", waveguards: "/images/logos/waveguards.webp", dntic: "/images/logos/dntic.webp", ace: "/images/logos/ace.webp", it13: "/images/logos/it13.webp", eburnikan: "/images/logos/eburnikan.webp", cisco: "/images/logos/cisco.svg", azure: "/images/logos/azure.svg", aws: "/images/logos/aws.svg", oracle: "/images/logos/oracle.svg" },
   ameTechChannel: "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a",
   ameTechLinks: [
     { label: "WhatsApp", href: "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a" },
@@ -215,6 +215,8 @@ const fr = {
         status: "done",
         link: "https://github.com/MSK225/eburni-kan",
         linkLabel: "Voir le dépôt GitHub",
+        logo: "eburnikan",
+        logoAlt: "Logo d'EBURNI-KAN",
         lesson: "La validation côté client améliore l'expérience mais ne protège rien : un attaquant la contourne en une requête. La sécurité se joue côté serveur (validation, encodage en sortie).",
       },
       {
@@ -683,6 +685,8 @@ const en = {
         status: "done",
         link: "https://github.com/MSK225/eburni-kan",
         linkLabel: "View the GitHub repo",
+        logo: "eburnikan",
+        logoAlt: "EBURNI-KAN logo",
         lesson: "Client-side validation improves the experience but protects nothing: an attacker bypasses it with a single request. Security happens on the server (validation, output encoding).",
       },
       {
