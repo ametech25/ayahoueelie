@@ -14,7 +14,7 @@ export default function Initiatives() {
         <div className="grid gap-5 [perspective:1400px] sm:grid-cols-2">
           {s.items.map((it, i) => (
             <Reveal key={it.title} delay={(i % 2) * 0.05} className={`card tilt flex flex-col p-6 ${i === 0 ? "sm:col-span-2" : ""}`}>
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
                 <div>
                   <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-ink/60">{it.role}</p>
                   <h3 className="mt-2 text-lg font-semibold">{it.title}</h3>
