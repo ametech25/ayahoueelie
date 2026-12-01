@@ -10,7 +10,6 @@ import Credentials from "@/components/Credentials";
 import Skills from "@/components/Skills";
 import Initiatives from "@/components/Initiatives";
 import FieldNotes from "@/components/FieldNotes";
-import Intro from "@/components/Intro";
 import Contact from "@/components/Contact";
 
 const URL = "https://ametech25.github.io/ayahoueelie/";
@@ -32,7 +31,6 @@ export default function Home() {
         <link rel="preload" as="image" href={portrait} fetchpriority="high" />
         <meta name="twitter:card" content="summary" />
       </Head>
-      <Intro />
       <Navbar />
       <main id="main">
         <Hero />

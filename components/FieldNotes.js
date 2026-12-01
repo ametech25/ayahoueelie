@@ -1,5 +1,4 @@
-import Reveal, { KineticTitle } from "@/components/Reveal";
-import Scramble from "@/components/Scramble";
+import Reveal from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import { dims } from "@/lib/imageSizes";
@@ -25,20 +24,19 @@ export function Cover({ post, label, className = "aspect-[4/3]", priority = fals
     );
   }
   return (
-    <div className={`relative flex w-full items-center justify-center overflow-hidden bg-[#0B1E3D] ${className}`}>
-      <div aria-hidden className="absolute inset-0 [background-image:linear-gradient(rgb(102_178_255/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(102_178_255/0.08)_1px,transparent_1px)] [background-size:28px_28px]" />
-      <span className="relative rounded-full border border-dashed border-azur-light/50 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-azur-light">{label}</span>
+    <div className={`flex w-full items-center justify-center bg-soft ${className}`}>
+      <span className="text-[14px] text-ink/60">{label}</span>
     </div>
   );
 }
 
 export function PostMeta({ post }) {
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em]">
-      <span className="text-azur-light">{post.category}</span>
-      <span className="text-white/55">{post.dateLabel}</span>
-      <span className="inline-flex items-center gap-1 text-white/60">
-        <IconPin width={12} height={12} /> {post.place}
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-ink/60">
+      <span className="font-medium text-link">{post.category}</span>
+      <span>{post.dateLabel}</span>
+      <span className="inline-flex items-center gap-1">
+        <IconPin width={13} height={13} /> {post.place}
       </span>
     </p>
   );
@@ -52,21 +50,15 @@ export default function FieldNotes() {
   if (!posts.length) return null;
 
   return (
-    <section id="terrain" className="section relative overflow-hidden bg-[#07152E] text-white dark:bg-[#040D1D]">
-      <div aria-hidden className="absolute inset-0 opacity-60 [background-image:linear-gradient(rgb(102_178_255/0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(102_178_255/0.06)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]" />
-      <div className="container-site relative">
+    <section id="terrain" className="section bg-soft">
+      <div className="container-site">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <Reveal className="max-w-2xl">
-            <p className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-azur-light">
-              <span className="text-white/55">[{j.index}]</span>
-              <span className="text-white/55">//</span>
-              <Scramble text={j.eyebrow} />
-              <span aria-hidden className="inline-block h-3 w-1.5 animate-blink bg-azur-light" />
-            </p>
-            <KineticTitle text={j.title} className="font-display text-[1.6rem] font-semibold leading-[1.15] tracking-tight sm:text-[2.1rem]" markClass="bg-azur/35" />
-            <p className="mt-4 text-white/70">{j.intro}</p>
+            <p className="eyebrow mb-3">{j.eyebrow}</p>
+            <h2 className="h2">{j.title}</h2>
+            <p className="mt-4 text-[18px] text-ink/70">{j.intro}</p>
           </Reveal>
-          <a href={JOURNAL_URL} className="btn border border-white/20 text-white hover:border-azur-light hover:text-azur-light">
+          <a href={JOURNAL_URL} className="btn-ghost">
             {j.all} <IconArrow width={16} height={16} />
           </a>
         </div>
@@ -74,17 +66,13 @@ export default function FieldNotes() {
         <div className="grid gap-5 md:grid-cols-3">
           {posts.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.06}>
-              <a href={`${JOURNAL_URL}#${p.slug}`} className="spot tilt group block h-full overflow-hidden rounded-card border border-white/10 bg-white/[0.03] transition-colors hover:border-azur-light/50">
-                <div className="overflow-hidden">
-                  <div className="transition-transform duration-500 group-hover:scale-[1.03]">
-                    <Cover post={p} label={j.photoTodo} />
-                  </div>
-                </div>
+              <a href={`${JOURNAL_URL}#${p.slug}`} className="card group block h-full overflow-hidden">
+                <Cover post={p} label={j.photoTodo} />
                 <div className="p-5">
                   <PostMeta post={p} />
-                  <h3 className="mt-3 font-display text-lg font-semibold leading-snug tracking-tight">{p.title}</h3>
-                  <p className="mt-2 text-[15px] text-white/70">{p.excerpt}</p>
-                  {p.draft && <p className="mt-4 font-mono text-[11px] text-[#F5B94A]">{j.draft}</p>}
+                  <h3 className="mt-2 text-[1.15rem] font-semibold leading-snug group-hover:text-link">{p.title}</h3>
+                  <p className="mt-2 text-[15px] text-ink/70">{p.excerpt}</p>
+                  {p.draft && <p className="mt-4 text-[13px] font-medium text-[#9A5B00]">{j.draft}</p>}
                 </div>
               </a>
             </Reveal>

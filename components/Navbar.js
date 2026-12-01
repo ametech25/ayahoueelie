@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { m as motion, useScroll, useSpring } from "framer-motion";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import { IconMenu, IconClose, IconDownload, IconSun, IconMoon } from "@/components/Icons";
@@ -13,7 +12,7 @@ export function Toggles() {
       <button
         type="button"
         onClick={toggleLang}
-        className="icon-btn font-mono text-[12px] font-medium tracking-wider"
+        className="icon-btn text-[13px] font-medium"
         aria-label={`FR / EN, ${t.ui.langSwitch}`}
         title={t.ui.langSwitch}
       >
@@ -43,8 +42,6 @@ export default function Navbar({ onHome = true }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const cv = useAssetPath(shared.cvPath);
-  const { scrollYProgress } = useScroll();
-  const bar = useSpring(scrollYProgress, { stiffness: 200, damping: 40, mass: 0.2 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -56,22 +53,21 @@ export default function Navbar({ onHome = true }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open || !onHome ? "border-b border-ink/[0.08] bg-surface/90 backdrop-blur-md" : "bg-transparent"
+        scrolled || open || !onHome ? "border-b border-ink/10 bg-surface/95 backdrop-blur" : "bg-surface"
       }`}
     >
-      <motion.div aria-hidden style={{ scaleX: bar }} className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-accent/40 via-accent to-azur-light" />
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-full focus:bg-card focus:px-4 focus:py-2">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-md focus:bg-card focus:px-4 focus:py-2">
         {t.ui.skip}
       </a>
       <nav className="container-site flex h-[72px] items-center justify-between gap-4" aria-label="Navigation">
-        <a href={onHome ? "#top" : HOME_URL} className="font-brand text-[12px] tracking-[0.12em] text-ink">
-          <span className="text-link">AYAHOUÉ</span> <span className="hidden sm:inline">MAWUFLIMI </span>ÉLIE
+        <a href={onHome ? "#top" : HOME_URL} className="text-[17px] font-semibold tracking-[-0.01em] text-ink">
+          AYAHOUÉ <span className="hidden font-normal sm:inline">Mawuflimi </span>Élie
         </a>
 
         <ul className="hidden items-center gap-6 xl:flex">
           {nav.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="text-[15px] text-ink/70 transition-colors hover:text-link">
+              <a href={l.href} className="text-[15px] text-ink/75 transition-colors hover:text-ink">
                 {l.label}
               </a>
             </li>
@@ -102,7 +98,7 @@ export default function Navbar({ onHome = true }) {
           <ul className="flex flex-col gap-1">
             {nav.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-ink/80 hover:bg-soft">
+                <a href={l.href} onClick={() => setOpen(false)} className="block rounded-md px-3 py-3 text-ink/80 hover:bg-soft">
                   {l.label}
                 </a>
               </li>

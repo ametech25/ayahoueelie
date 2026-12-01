@@ -2,55 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Thème clair (brand book) */
+/* Thème clair : blanc, gris très clair pour les bandes, bleu nuit pour le texte,
+   un seul bleu d'accent (#0066CC, lisible sur blanc). */
 :root {
   --ink: 7 21 46; /* #07152E */
   --surface: 255 255 255;
   --card: 255 255 255;
-  --soft: 240 246 255; /* azur pâle adouci */
+  --soft: 245 247 250; /* #F5F7FA */
   --link: 0 102 204; /* #0066CC */
   --brand: 0 102 204;
   --on-brand: 255 255 255;
-  --accent: 0 127 255; /* #007FFF */
+  --accent: 0 102 204;
   --ok: 0 104 55; /* #006837 */
-  --grid: 0 127 255;
+  --line: 7 21 46;
   color-scheme: light;
 }
 
-/* Thème sombre : même idée, de nuit */
+/* Thème sombre : mêmes rôles, de nuit, sans effets */
 .dark {
-  --ink: 230 241 255; /* #E6F1FF */
-  --surface: 7 21 46; /* #07152E */
-  --card: 13 31 62;
-  --soft: 10 26 52;
+  --ink: 230 237 247;
+  --surface: 8 18 36;
+  --card: 14 28 52;
+  --soft: 11 23 44;
   --link: 102 178 255; /* #66B2FF */
   --brand: 102 178 255;
   --on-brand: 7 21 46;
-  --accent: 51 153 255; /* Azur éclairci pour le contraste sur fond nuit */
+  --accent: 102 178 255;
   --ok: 74 200 130;
-  --grid: 102 178 255;
+  --line: 230 237 247;
   color-scheme: dark;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
-    scrollbar-gutter: stable; /* pas de saut quand l'entrée bloque le défilement */
+    scroll-padding-top: 80px;
   }
   body {
-    @apply bg-surface font-sans text-ink antialiased transition-colors duration-300;
+    @apply bg-surface font-sans text-ink antialiased;
     font-size: 17px;
     line-height: 1.6;
+    font-feature-settings: "kern";
   }
   ::selection {
-    background: #66b2ff;
+    background: #cfe4ff;
     color: #07152e;
   }
   :focus-visible {
     outline: 2px solid rgb(var(--link));
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 4px;
   }
 }
 
@@ -59,272 +60,64 @@
     @apply mx-auto w-full max-w-site px-5 sm:px-8;
   }
   .section {
-    @apply py-20 sm:py-28;
+    @apply py-20 sm:py-24;
   }
+  /* Petit intitulé au-dessus d'un titre de section */
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.18em] text-link;
+    @apply text-[14px] font-semibold text-link;
   }
   .h2 {
-    @apply font-display text-[1.6rem] font-semibold leading-[1.15] tracking-tight text-ink sm:text-[2.1rem];
+    @apply text-[1.75rem] font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-[2.25rem];
   }
   .card {
-    @apply relative rounded-card border border-ink/[0.08] bg-card shadow-soft transition-[border-color,box-shadow,transform] duration-300;
+    @apply relative rounded-card border border-ink/10 bg-card transition-[border-color,box-shadow] duration-200;
   }
-  .spot {
-    position: relative;
-  }
-  .card::after,
-  .spot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.10), transparent 45%);
-  }
-  .card:hover {
-    @apply border-accent/30;
-  }
-  .card:hover::after,
-  .spot:hover::after {
-    opacity: 1;
+  a.card:hover,
+  .card-link:hover {
+    @apply border-ink/20 shadow-soft;
   }
   .tag {
-    @apply inline-flex items-center rounded-full border border-ink/10 bg-soft px-3 py-1 font-mono text-[12px] text-ink/80;
+    @apply inline-flex items-center rounded bg-soft px-2.5 py-1 text-[13px] text-ink/80;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-medium transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-[15px] font-medium transition-colors duration-200;
   }
   .btn-primary {
-    @apply btn bg-brand text-on-brand hover:bg-ink hover:text-surface;
+    @apply btn bg-brand text-on-brand hover:bg-[#004F9E] dark:hover:bg-[#8CC6FF];
   }
   .btn-ghost {
-    @apply btn border border-ink/15 bg-card text-ink hover:border-link hover:text-link;
+    @apply btn border border-ink/20 bg-transparent text-ink hover:border-ink/40 hover:bg-soft;
   }
   .icon-btn {
-    @apply inline-flex h-10 min-w-10 items-center justify-center rounded-full border border-ink/10 px-2.5 text-ink/80 transition-colors hover:border-link hover:text-link;
+    @apply inline-flex h-10 min-w-10 items-center justify-center rounded-md border border-ink/15 px-2.5 text-ink/80 transition-colors hover:border-ink/30 hover:text-ink;
   }
   .link {
     @apply font-medium text-link underline decoration-link/30 underline-offset-4 transition-colors hover:decoration-link;
   }
   .dot {
-    @apply mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent;
+    @apply mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-ink/40;
   }
 }
 
-/* Pointillés qui circulent (liaisons « données en transit ») */
-.dash-flow {
-  animation: dash-flow 2.4s linear infinite;
+/* Apparition discrète au défilement (data-reveal, piloté par _app.js).
+   Sans JavaScript, tout reste visible. */
+.js [data-reveal] {
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
-.dash-flow-slow {
-  animation: dash-flow-slow 3s linear infinite;
-}
-@keyframes dash-flow-slow {
-  to {
-    stroke-dashoffset: -44;
-  }
-}
-@keyframes dash-flow {
-  to {
-    stroke-dashoffset: -8.8;
-  }
-}
-
-/* Sol de grille en perspective (bas de page) */
-.grid-floor {
-  background-image: linear-gradient(rgb(102 178 255 / 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(102 178 255 / 0.22) 1px, transparent 1px);
-  background-size: 56px 56px;
-  transform: perspective(520px) rotateX(62deg);
-  transform-origin: center top;
-  animation: grid-floor 4s linear infinite;
-  mask-image: linear-gradient(to bottom, black, transparent 85%);
-}
-@keyframes grid-floor {
-  to {
-    background-position: 0 56px;
-  }
-}
-
-/* Thème sombre : cartes en verre, halos bleus en fond (esprit « tableau de bord ») */
-.dark body {
-  background-image: radial-gradient(900px 600px at 85% -5%, rgb(0 127 255 / 0.16), transparent 60%),
-    radial-gradient(700px 500px at -10% 40%, rgb(0 102 204 / 0.10), transparent 60%);
-  background-attachment: fixed;
-}
-.dark .card {
-  background-color: rgb(var(--card) / 0.72);
-  backdrop-filter: blur(10px);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 0 0 1px rgb(102 178 255 / 0.06), 0 24px 48px -24px rgb(0 0 0 / 0.7);
-}
-.dark .bg-soft {
-  background-color: rgb(var(--soft) / 0.6);
-}
-
-/* L'écran d'entrée n'apparaît qu'une fois par session */
-html[data-intro="skip"] .intro-overlay {
-  display: none;
-}
-/* Filet de sécurité : si le script ne démarre pas, l'écran s'efface seul */
-.intro-overlay {
-  animation: intro-failsafe 0.4s ease 8s forwards;
-}
-@keyframes intro-failsafe {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-/* Grille réseau discrète (univers « réseaux » du brand book) */
-.bg-grid {
-  background-image: linear-gradient(rgb(var(--grid) / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--grid) / 0.07) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Apparitions au scroll (data-reveal, piloté par _app.js) */
-.js [data-reveal]:not([data-reveal="kinetic"]) {
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    rotate 0.3s cubic-bezier(0.22, 1, 0.36, 1), scale 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s,
-    box-shadow 0.3s;
-}
-.js [data-reveal]:not([data-reveal="kinetic"]):not([data-in]) {
+.js [data-reveal]:not([data-in]) {
   opacity: 0;
-  transform: translateY(16px);
-}
-.js [data-reveal="kinetic"] .kw {
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--i) * 70ms);
-}
-.js [data-reveal="kinetic"]:not([data-in]) .kw {
-  opacity: 0;
-  transform: translateY(0.35em);
-  filter: blur(10px);
-}
-.js [data-reveal="kinetic"] .km {
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--n) * 70ms + 450ms);
-}
-.js [data-reveal="kinetic"]:not([data-in]) .km {
-  transform: scaleX(0);
-}
-
-/* Surligneur du principe de travail (s'étend à l'apparition) */
-.mq-mark {
-  background-image: linear-gradient(rgb(var(--accent) / 0.22), rgb(var(--accent) / 0.22));
-  background-repeat: no-repeat;
-  background-position: 0 88%;
-  background-size: 100% 0.42em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  transition: background-size 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
-}
-.js [data-reveal]:not([data-in]) .mq-mark {
-  background-size: 0% 0.42em;
-}
-
-/* Halos qui dérivent lentement (fond « tableau de bord ») */
-.drift-a {
-  animation: drift-a 18s ease-in-out infinite alternate;
-}
-.drift-b {
-  animation: drift-b 22s ease-in-out infinite alternate;
-}
-@keyframes drift-a {
-  to {
-    transform: translate(-90px, 70px) scale(1.12);
-  }
-}
-@keyframes drift-b {
-  to {
-    transform: translate(110px, -60px) scale(0.9);
-  }
-}
-
-/* Anneaux de visée autour du portrait */
-.hud-spin,
-.hud-spin-rev {
-  will-change: transform;
-}
-.hud-spin {
-  animation: hud-spin 90s linear infinite;
-}
-.hud-spin-rev {
-  animation: hud-spin 60s linear infinite reverse;
-}
-@keyframes hud-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Balayage de vérification sur le portrait, puis pause (transform seulement) */
-.scan-once {
-  animation: scan-photo 10s cubic-bezier(0.45, 0, 0.2, 1) 3s infinite both;
-}
-html[data-intro="skip"] .scan-once {
-  animation-delay: 1s;
-}
-@keyframes scan-photo {
-  0% {
-    transform: translateY(0);
-  }
-  16%,
-  100% {
-    transform: translateY(calc(100% + 6rem));
-  }
+  transform: translateY(12px);
 }
 
 /* Apparition du haut de page, sans JavaScript */
 .hero-in {
-  animation: hero-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-in 0.7s ease-out both;
 }
 @keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
-}
-
-/* Économie sur téléphone : halos fixes */
-@media (max-width: 767px) {
-  .drift-a,
-  .drift-b {
-    animation: none;
-  }
-}
-
-/* Animations en pause tant que la section n'est pas à l'écran (voir _app.js) */
-[data-offscreen],
-[data-offscreen] * {
-  animation-play-state: paused !important;
-}
-
-/* Cartes qui s'inclinent sous le pointeur (propriété rotate, compatible Framer Motion) */
-.tilt {
-  transition-property: color, background-color, border-color, box-shadow, transform, rotate, scale;
-  transition-duration: 0.3s;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: none) {
-  .tilt:active {
-    scale: 0.985;
-  }
-  .tilt:active::after,
-  .spot:active::after {
-    opacity: 1;
-  }
-}
-
-/* Grands numéros de phase en contour (parcours) */
-.stroke-num {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgb(var(--accent) / 0.28);
 }
 
 @media (prefers-reduced-motion: reduce) {

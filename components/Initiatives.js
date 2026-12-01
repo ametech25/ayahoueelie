@@ -12,19 +12,19 @@ export default function Initiatives() {
       <div className="container-site">
         <SectionHeader s={s} />
 
-        <div className="grid gap-5 [perspective:1400px] sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
           {s.items.map((it, i) => (
-            <Reveal key={it.title} delay={(i % 2) * 0.05} className={`card tilt flex flex-col p-6 ${i === 0 ? "sm:col-span-2" : ""}`}>
+            <Reveal key={it.title} delay={(i % 2) * 0.05} className={`card flex flex-col p-6 sm:p-7 ${i === 0 ? "sm:col-span-2" : ""}`}>
               <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
                 <div>
-                  <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-ink/60">{it.role}</p>
-                  <h3 className="mt-2 text-lg font-semibold">{it.title}</h3>
+                  <h3 className="text-[1.15rem] font-semibold leading-snug">{it.title}</h3>
+                  <p className="mt-1 text-[15px] text-ink/60">{it.role}</p>
                 </div>
                 {it.logo && <Logo src={shared.logos[it.logo]} alt={`Logo ${it.title}`} />}
               </div>
-              <p className="mt-2 text-[15px] text-ink/70">{it.text}</p>
+              <p className="mt-3 text-[15px] text-ink/75">{it.text}</p>
               {it.page && (
-                <a href={realisationUrl(it.page)} className="btn mt-5 inline-flex w-fit items-center gap-2 border border-link/40 text-link hover:border-link hover:bg-soft">
+                <a href={realisationUrl(it.page)} className="link mt-5 inline-flex w-fit items-center gap-1 text-[15px]">
                   {it.pageLabel} <span aria-hidden>→</span>
                 </a>
               )}

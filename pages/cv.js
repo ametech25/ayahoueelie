@@ -17,7 +17,7 @@ export default function CV() {
       <header className="fixed inset-x-0 top-0 z-10 border-b border-ink/[0.08] bg-surface/95 backdrop-blur">
         <div className="container-site flex h-16 items-center justify-between gap-3">
           <Link href="/" className="link text-[15px] no-underline">{t.cvPage.portfolio}</Link>
-          <span className="hidden font-display text-[12px] font-semibold uppercase tracking-[0.12em] md:block">{t.cvPage.title}</span>
+          <span className="hidden text-[15px] font-semibold md:block">{t.cvPage.title}</span>
           <div className="flex items-center gap-2">
             <div className="hidden items-center gap-2 sm:flex"><Toggles /></div>
             <a href={pdf} download className="btn-primary !py-2">

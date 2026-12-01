@@ -4,31 +4,31 @@ import { IconArrow } from "@/components/Icons";
 import Logo from "@/components/Logo";
 
 const statusStyle = {
-  done: "text-ok border-ok/25 bg-ok/[0.07]",
-  ongoing: "text-link border-link/25 bg-soft",
-  writeup: "text-ink/70 border-ink/15 bg-card",
+  done: "text-ok bg-ok/[0.08]",
+  ongoing: "text-link bg-link/[0.08]",
+  writeup: "text-ink/70 bg-soft",
 };
 
 function ProjectCard({ p, t }) {
   const { shared } = usePrefs();
   return (
-    <article className="card tilt flex h-full flex-col p-6 transition-shadow duration-300 hover:shadow-lift sm:p-8">
+    <article className="card flex h-full flex-col p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-ink/60">{p.code}</p>
-        <span className={`rounded-full border px-2.5 py-1 font-mono text-[11px] ${statusStyle[p.status]}`}>
+        <p className="text-[14px] font-medium text-ink/60">{p.code}</p>
+        <span className={`rounded px-2 py-0.5 text-[13px] font-medium ${statusStyle[p.status]}`}>
           {t.projects.status[p.status]}
         </span>
       </div>
 
       <div className="mt-4 flex items-start justify-between gap-4">
-        <h3 className="font-display text-xl font-semibold tracking-tight">{p.title}</h3>
+        <h3 className="text-[1.3rem] font-semibold leading-snug">{p.title}</h3>
         {p.logo && <Logo src={shared.logos[p.logo]} alt={p.logoAlt || `Logo ${p.title}`} className="h-14" />}
       </div>
       <p className="mt-3 text-ink/75">{p.summary}</p>
 
       <div className="mt-6">
-        <p className="eyebrow !text-ink/60">{t.ui.role}</p>
-        <p className="mt-1.5 font-semibold">{p.role}</p>
+        <p className="text-[14px] font-semibold text-ink/60">{t.ui.role}</p>
+        <p className="mt-1 font-medium">{p.role}</p>
         <ul className="mt-3 space-y-2 text-[15px] text-ink/75">
           {p.contributions.map((c) => (
             <li key={c} className="flex gap-3">
@@ -40,8 +40,8 @@ function ProjectCard({ p, t }) {
       </div>
 
       {p.lesson && (
-        <div className="mt-6 rounded-xl border-l-2 border-accent bg-soft p-4">
-          <p className="eyebrow !text-ink/60">{t.ui.lesson}</p>
+        <div className="mt-6 rounded-md bg-soft p-4">
+          <p className="text-[14px] font-semibold text-ink/60">{t.ui.lesson}</p>
           <p className="mt-1.5 text-[15px] text-ink/80">{p.lesson}</p>
         </div>
       )}
@@ -69,12 +69,12 @@ function ProjectCard({ p, t }) {
 export default function Projects() {
   const { t } = usePrefs();
   return (
-    <section id="projets" className="section">
+    <section id="projets" className="section bg-soft">
       <div className="container-site">
         <SectionHeader s={t.projects} />
         <div className="grid gap-5 lg:grid-cols-2">
           {t.projects.items.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 2) * 0.06} className="[perspective:1400px]">
+            <Reveal key={p.id} delay={(i % 2) * 0.06}>
               <ProjectCard p={p} t={t} />
             </Reveal>
           ))}

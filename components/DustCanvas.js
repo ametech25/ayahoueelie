@@ -1,11 +1,10 @@
 import { useEffect, useRef } from "react";
 
-// Souffle de poussière qui se change en pixels (fond du hero).
+// Souffle de poussière qui se change en pixels (fond du haut de page), en image fixe.
 // Un nuage dense part du bas à gauche, file sous la bande de repères et remonte le long
 // du portrait ; en avançant, la poussière se disperse et se change en pixels.
-// Deux calques : le nuage, dessiné une seule fois, et la poussière fine qui dérive par-dessus
-// (repoussée par le pointeur). Couleurs lues dans les variables CSS (suit le thème).
-// Image fixe si l'utilisateur réduit les animations ou sur téléphone.
+// Dessiné une seule fois (puis au redimensionnement et au changement de thème), sans animation.
+// Couleurs lues dans les variables CSS (suit le thème).
 
 // Générateur pseudo-aléatoire à graine : le nuage garde la même forme à chaque visite
 function rng(seed) {
@@ -65,11 +64,9 @@ export default function DustCanvas({ className = "" }) {
     const cloud = cloudRef.current, dust = dustRef.current;
     if (!cloud || !dust) return;
     const cctx = cloud.getContext("2d"), dctx = dust.getContext("2d");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 767px)").matches;
-    let w = 0, h = 0, dpr = 1, raf = 0, visible = true, started = false, last = 0;
+    let w = 0, h = 0, dpr = 1;
     let path = null, spread = () => 0, parts = [], clear = [];
     let ink = "7 21 46", accent = "0 127 255";
-    const pointer = { x: -9999, y: -9999 };
 
     const readColors = () => {
       const cs = getComputedStyle(document.documentElement);
@@ -181,8 +178,6 @@ export default function DustCanvas({ className = "" }) {
       p.y = b.y + b.tx * g1 * s + b.ty * gauss(rand) * s * 0.4;
       p.vx = b.tx * (6 + 22 * u) * (0.6 + rand() * 0.8);
       p.vy = b.ty * (6 + 22 * u) * (0.6 + rand() * 0.8) - 3;
-      p.ox = 0;
-      p.oy = 0;
       p.life = 7 + rand() * 9;
       p.age = fresh ? 0 : rand() * p.life;
       p.pixel = u > 0.5 && rand() < 0.55;
@@ -203,7 +198,7 @@ export default function DustCanvas({ className = "" }) {
       }
       layout();
       drawCloud();
-      const n = w >= 1024 ? 520 : 220;
+      const n = w >= 1024 ? 260 : 110;
       const rand = rng(99);
       parts = Array.from({ length: n }, () => {
         const p = {};
@@ -217,7 +212,7 @@ export default function DustCanvas({ className = "" }) {
       dctx.clearRect(0, 0, w, h);
       for (const p of parts) {
         const env = Math.sin(Math.PI * Math.min(1, p.age / p.life));
-        const x = p.x + p.ox, y = p.y + p.oy;
+        const x = p.x, y = p.y;
         const a = p.alpha * env * (clear.length ? keep(x, y) : 1);
         if (a < 0.02) continue;
         const col = p.accent ? accent : ink;
@@ -232,85 +227,21 @@ export default function DustCanvas({ className = "" }) {
       }
     };
 
-    const step = (now) => {
-      const dt = Math.min(0.05, (now - (last || now)) / 1000);
-      last = now;
-      for (const p of parts) {
-        p.age += dt;
-        if (p.age >= p.life) {
-          spawn(p, Math.random, true);
-          continue;
-        }
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        // Le pointeur souffle la poussière ; elle revient doucement à sa trajectoire
-        const dx = p.x + p.ox - pointer.x, dy = p.y + p.oy - pointer.y;
-        const d2 = dx * dx + dy * dy;
-        if (d2 < 130 * 130) {
-          const d = Math.sqrt(d2) || 1;
-          const f = (1 - d / 130) * 220 * dt;
-          p.ox += (dx / d) * f;
-          p.oy += (dy / d) * f;
-        }
-        p.ox *= 0.985;
-        p.oy *= 0.985;
-      }
-      drawDust();
-      raf = visible && started ? requestAnimationFrame(step) : 0;
-    };
-
-    const onMove = (e) => {
-      const r = dust.getBoundingClientRect();
-      pointer.x = e.clientX - r.left;
-      pointer.y = e.clientY - r.top;
-    };
-    const onLeave = () => {
-      pointer.x = pointer.y = -9999;
-    };
-
     readColors();
     resize();
     drawDust();
-    if (reduce) {
-      const ro = new ResizeObserver(() => { resize(); drawDust(); });
-      ro.observe(cloud);
-      const themeObs = new MutationObserver(() => { readColors(); drawCloud(); drawDust(); });
-      themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-      return () => { ro.disconnect(); themeObs.disconnect(); };
-    }
-
-    // L'animation démarre après le premier affichage
-    const startTimer = setTimeout(() => {
-      started = true;
-      if (visible) raf = requestAnimationFrame(step);
-    }, 1200);
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      cancelAnimationFrame(raf);
-      last = 0;
-      if (visible && started) raf = requestAnimationFrame(step);
-    });
-    io.observe(dust);
     let rsTimer = 0;
     const ro = new ResizeObserver(() => {
       clearTimeout(rsTimer);
       rsTimer = setTimeout(() => { resize(); drawDust(); }, 120);
     });
     ro.observe(cloud);
-    const themeObs = new MutationObserver(() => { readColors(); drawCloud(); });
+    const themeObs = new MutationObserver(() => { readColors(); drawCloud(); drawDust(); });
     themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerleave", onLeave);
-
     return () => {
-      clearTimeout(startTimer);
       clearTimeout(rsTimer);
-      cancelAnimationFrame(raf);
-      io.disconnect();
       ro.disconnect();
       themeObs.disconnect();
-      window.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 

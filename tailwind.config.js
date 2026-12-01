@@ -16,33 +16,24 @@ module.exports = {
         link: v("link"), // liens, petits accents lisibles
         brand: v("brand"), // fond des boutons principaux
         "on-brand": v("on-brand"), // texte sur boutons principaux
-        accent: v("accent"), // Azur #007FFF : seule couleur d'accent (grands titres, points)
+        accent: v("accent"), // même bleu que les liens : une seule couleur d'accent
         ok: v("ok"), // validation uniquement
         night: "#07152E",
         azur: { DEFAULT: "#007FFF", deep: "#0066CC", light: "#66B2FF", pale: "#E6F1FF" },
       },
+      // Une seule famille (IBM Plex Sans) : les anciens noms pointent tous vers elle
       fontFamily: {
-        display: ["var(--font-display)", "sans-serif"],
-        brand: ["var(--font-brand)", "sans-serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "Segoe UI", "Arial", "sans-serif"],
+        display: ["var(--font-sans)", "system-ui", "sans-serif"],
+        brand: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
-      borderRadius: { card: "16px" },
+      borderRadius: { card: "8px" },
       boxShadow: {
-        soft: "0 1px 2px rgb(7 21 46 / 0.04), 0 8px 24px rgb(7 21 46 / 0.06)",
-        lift: "0 2px 4px rgb(7 21 46 / 0.05), 0 16px 40px rgb(7 21 46 / 0.10)",
+        soft: "0 1px 2px rgb(7 21 46 / 0.05), 0 4px 12px rgb(7 21 46 / 0.05)",
+        lift: "0 2px 6px rgb(7 21 46 / 0.06), 0 12px 28px rgb(7 21 46 / 0.08)",
       },
       maxWidth: { site: "1120px" },
-      keyframes: {
-        blink: { "0%, 49%": { opacity: "1" }, "50%, 100%": { opacity: "0" } },
-        radar: { "0%": { transform: "scale(1)", opacity: "0.55" }, "100%": { transform: "scale(2.6)", opacity: "0" } },
-        scan: { "0%": { transform: "translateY(-100%)" }, "100%": { transform: "translateY(100%)" } },
-      },
-      animation: {
-        blink: "blink 1.1s steps(1) infinite",
-        radar: "radar 2.2s cubic-bezier(0.2,0.6,0.3,1) infinite",
-        scan: "scan 6s linear infinite",
-      },
     },
   },
   plugins: [],

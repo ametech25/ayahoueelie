@@ -127,6 +127,7 @@ const fr = {
       { k: "niveau", v: "Licence 3 · délégué de classe CSIA 3" },
       { k: "focus", v: "sécurité applicative, puis Cloud" },
     ],
+    rolesTitle: "Rôles et engagements",
     languagesTitle: "Langues",
     languages: [
       { name: "Français", level: "Langue maternelle" },
@@ -140,7 +141,7 @@ const fr = {
     eyebrow: "Parcours",
     title: "Mon parcours, de Saint-Paul à Abidjan",
     intro: "L'école primaire à Saint-Paul puis à Bangolo, le collège à San-Pédro, le lycée à Yakassé-Attobrou, et aujourd'hui l'ESATIC.",
-    now: "Position actuelle",
+    now: "En cours",
     phases: [
       {
         id: "p1",
@@ -598,6 +599,7 @@ const en = {
       { k: "level", v: "3rd year · class rep, CSIA 3" },
       { k: "focus", v: "application security, then cloud" },
     ],
+    rolesTitle: "Roles and commitments",
     languagesTitle: "Languages",
     languages: [
       { name: "French", level: "Native" },
@@ -611,7 +613,7 @@ const en = {
     eyebrow: "Journey",
     title: "My path, from Saint-Paul to Abidjan",
     intro: "Primary school in Saint-Paul then Bangolo, middle school in San-Pédro, high school in Yakassé-Attobrou, and now ESATIC.",
-    now: "Current position",
+    now: "Ongoing",
     phases: [
       {
         id: "p1",

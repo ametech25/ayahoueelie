@@ -1,19 +1,20 @@
 import Reveal, { SectionHeader } from "@/components/Reveal";
-import Orbit from "@/components/Orbit";
 import ManifestoQuote from "@/components/Manifesto";
+import Logo from "@/components/Logo";
+import { IconUsers } from "@/components/Icons";
 import { usePrefs } from "@/lib/prefs";
 
-// À propos : récit personnel à gauche, portrait entouré de ses rôles à droite
+// À propos : récit personnel à gauche, rôles et engagements à droite
 export default function About() {
-  const { t } = usePrefs();
+  const { t, shared } = usePrefs();
   const a = t.about;
 
   return (
-    <section id="apropos" className="section !pt-12 sm:!pt-16">
+    <section id="apropos" className="section">
       <div className="container-site">
         <SectionHeader s={a} />
 
-        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
             <Reveal className="space-y-5 text-[18px] leading-relaxed text-ink/80">
               {a.paragraphs.map((p) => (
@@ -23,20 +24,20 @@ export default function About() {
 
             <ManifestoQuote />
 
-            <Reveal delay={0.06} className="mt-10 grid gap-8 sm:grid-cols-2">
+            <Reveal className="mt-10 grid gap-8 sm:grid-cols-2">
               <div>
-                <h3 className="eyebrow mb-3">{a.languagesTitle}</h3>
+                <h3 className="mb-3 text-[15px] font-semibold">{a.languagesTitle}</h3>
                 <ul className="space-y-2 text-[15px]">
                   {a.languages.map((l) => (
                     <li key={l.name}>
-                      <span className="font-semibold">{l.name}</span>
+                      <span className="font-medium">{l.name}</span>
                       <span className="block text-ink/60">{l.level}</span>
                     </li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h3 className="eyebrow mb-3">{a.interestsTitle}</h3>
+                <h3 className="mb-3 text-[15px] font-semibold">{a.interestsTitle}</h3>
                 <ul className="flex flex-wrap gap-2">
                   {a.interests.map((i) => (
                     <li key={i} className="tag">{i}</li>
@@ -46,8 +47,22 @@ export default function About() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.1}>
-            <Orbit />
+          <Reveal className="self-start rounded-card border border-ink/10 bg-soft p-6 sm:p-8">
+            <h3 className="text-[15px] font-semibold">{a.rolesTitle}</h3>
+            <ul className="mt-4 divide-y divide-ink/10">
+              {a.orbit.map((r) => (
+                <li key={r.label} className="flex items-center gap-4 py-3">
+                  {r.logo ? (
+                    <Logo src={shared.logos[r.logo]} alt="" className="h-6" tile="w-12 justify-center" />
+                  ) : (
+                    <span className="inline-flex h-[38px] w-12 shrink-0 items-center justify-center rounded-md border border-ink/10 bg-white text-[#0066CC]">
+                      <IconUsers width={18} height={18} />
+                    </span>
+                  )}
+                  <span className="text-[15px]">{r.label}</span>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </div>

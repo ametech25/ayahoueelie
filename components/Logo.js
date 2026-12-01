@@ -5,7 +5,7 @@ import { dims } from "@/lib/imageSizes";
 export default function Logo({ src, alt, className = "h-12", tile = "" }) {
   const url = useAssetPath(src);
   return (
-    <span className={`inline-flex shrink-0 items-center rounded-xl border border-ink/10 bg-white p-1.5 ${tile}`}>
+    <span className={`inline-flex shrink-0 items-center rounded-md border border-ink/10 bg-white p-1.5 ${tile}`}>
       <img src={url} alt={alt} {...dims(src)} className={`${className} w-auto object-contain`} loading="lazy" decoding="async" />
     </span>
   );
