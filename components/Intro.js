@@ -127,7 +127,9 @@ export default function Intro() {
               <>
                 <p className="font-display text-[1.35rem] font-bold tracking-tight sm:text-4xl">
                   <Scramble text={shared.lastName.toUpperCase()} trigger="load" duration={800} />{" "}
-                  <Scramble text={shared.firstName.toUpperCase()} trigger="load" duration={800} className="max-sm:block" />
+                  <span className="max-sm:block">
+                    <Scramble text={shared.firstName.toUpperCase()} trigger="load" duration={800} />
+                  </span>
                 </p>
                 <motion.p
                   className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-azur-light sm:text-[12px]"

@@ -10,8 +10,9 @@ export default function Document() {
     <Html lang="fr">
       <Head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <link rel="icon" href={`${BASE}/images/favicon-ea.svg`} type="image/svg+xml" />
-        <link rel="apple-touch-icon" href={`${BASE}/images/favicon-ea.svg`} />
+        <link rel="icon" href={`${BASE}/images/favicon-32.png`} type="image/png" sizes="32x32" />
+        <link rel="icon" href={`${BASE}/images/icon-192.png`} type="image/png" sizes="192x192" />
+        <link rel="apple-touch-icon" href={`${BASE}/images/apple-touch-icon.png`} sizes="180x180" />
         <noscript>
           <style>{`.intro-overlay{display:none!important}`}</style>
         </noscript>
