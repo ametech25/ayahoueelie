@@ -56,23 +56,31 @@ export default function Contact() {
           <p>
             © {new Date().getFullYear()} {shared.fullName} · Abidjan, Côte d'Ivoire
           </p>
-          <div className="flex flex-wrap items-center gap-2">
-            <a href={shared.ameTechChannel} target="_blank" rel="noopener noreferrer" aria-label="AMÉ TECH">
-              <Logo src={shared.logos.ametech} alt="Logo AMÉ TECH" className="h-7" />
-            </a>
-            {shared.ameTechLinks.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`AMÉ TECH · ${l.label}`}
-                title={l.label}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-white transition-transform duration-300 ease-out hover:-translate-y-0.5"
-              >
-                <SocialIcon name={socialKey(l.label)} />
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            {/* Mes profils professionnels */}
+            <div className="flex items-center gap-2">
+              <span className="mr-1 text-[13px] text-white/60">{c.profilesLabel}</span>
+              <a href={shared.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-white transition-transform duration-300 ease-out hover:-translate-y-0.5">
+                <SocialIcon name="linkedin" />
               </a>
-            ))}
+              <a href={shared.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-white transition-transform duration-300 ease-out hover:-translate-y-0.5">
+                <SocialIcon name="github" />
+              </a>
+            </div>
+            {/* Mon média : AMÉ TECH (chaîne WhatsApp, page Facebook) */}
+            <div className="flex items-center gap-2">
+              <span className="mr-1 text-[13px] text-white/60">{c.mediaLabel}</span>
+              <a href={shared.ameTechChannel} target="_blank" rel="noopener noreferrer" aria-label="AMÉ TECH · WhatsApp" title="AMÉ TECH · WhatsApp" className="transition-transform duration-300 ease-out hover:-translate-y-0.5">
+                <Logo src={shared.logos.ametech} alt="Logo AMÉ TECH" className="h-7" />
+              </a>
+              {shared.ameTechLinks
+                .filter((l) => l.label === "Facebook")
+                .map((l) => (
+                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`AMÉ TECH · ${l.label}`} title={`AMÉ TECH · ${l.label}`} className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-white transition-transform duration-300 ease-out hover:-translate-y-0.5">
+                    <SocialIcon name={socialKey(l.label)} />
+                  </a>
+                ))}
+            </div>
           </div>
         </div>
       </div>

@@ -56,7 +56,7 @@ function bez(p, u) {
   return { x, y, tx: tx / l, ty: ty / l };
 }
 
-export default function DustCanvas({ className = "" }) {
+export default function DustCanvas({ className = "", tone = "" }) {
   const cloudRef = useRef(null);
   const dustRef = useRef(null);
 
@@ -69,6 +69,12 @@ export default function DustCanvas({ className = "" }) {
     let ink = "7 21 46", accent = "0 127 255";
 
     const readColors = () => {
+      // Sur fond bleu (tone="light") : poussière claire, quel que soit le thème
+      if (tone === "light") {
+        ink = "230 241 255";
+        accent = "102 178 255";
+        return;
+      }
       const cs = getComputedStyle(document.documentElement);
       ink = cs.getPropertyValue("--ink").trim() || ink;
       accent = cs.getPropertyValue("--accent").trim() || accent;
@@ -243,7 +249,7 @@ export default function DustCanvas({ className = "" }) {
       ro.disconnect();
       themeObs.disconnect();
     };
-  }, []);
+  }, [tone]);
 
   return (
     <div aria-hidden className={`pointer-events-none absolute inset-0 ${className}`}>

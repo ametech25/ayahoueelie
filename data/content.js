@@ -9,6 +9,7 @@ export const shared = {
   lastName: "AYAHOUÉ",
   fullName: "AYAHOUÉ Mawuflimi Élie",
   profileImage: "/images/profil-exec.webp",
+  heroImage: "/images/portrait-cutout.webp",
   email: "ametech06@gmail.com",
   whatsapp: "2250707612092",
   linkedin: "https://www.linkedin.com/in/ayahoueelie",
@@ -62,7 +63,7 @@ const fr = {
       { href: "#certifications", label: "Certifications" },
       { href: "#parcours", label: "Parcours" },
       { href: "#hors-esatic", label: "Hors ESATIC" },
-      { href: "#terrain", label: "Journal", needsPosts: true },
+      { href: "#terrain", label: "Événements", needsPosts: true },
       { href: "#contact", label: "Contact" },
     ],
     skip: "Aller au contenu",
@@ -86,14 +87,12 @@ const fr = {
     headline: "J'apprends à sécuriser les applications, puis le Cloud.",
     pitch:
       "Je suis en 3e année de Cybersécurité et IA à l'ESATIC, à Abidjan. En ce moment, je m'exerce au test d'intrusion web et aux réseaux. À côté, j'anime AMÉ TECH et je représente ma classe.",
-    whoami: "étudiant L3 CSIA · Abidjan",
     strip: [
       { v: "1 000+", k: "abonnés de la chaîne AMÉ TECH" },
       { v: "4", k: "certificats Cisco et badge Microsoft" },
       { v: "1", sup: "re", k: "promotion de la licence CSIA" },
       { v: "2", k: "mandats de délégué de classe" },
     ],
-    intro: { boot: "Initialisation de la connexion sécurisée", verify: "Vérification de l'identité", granted: "Accès autorisé", skip: "Passer", role: "Cybersécurité & Intelligence Artificielle · ESATIC" },
     photoAlt: "Portrait d'AYAHOUÉ Mawuflimi Élie",
   },
   manifesto: {
@@ -105,7 +104,7 @@ const fr = {
   about: {
     index: "01",
     eyebrow: "À propos",
-    title: "Qui je suis",
+    title: "Étudiant en cybersécurité, cap sur la sécurité Cloud",
     paragraphs: [
       "Je m'appelle AYAHOUÉ Mawuflimi Élie. Après un baccalauréat scientifique (série C), j'ai rejoint l'ESATIC en 2024 avec la 13e promotion (IT13) : une première année en tronc commun Systèmes, Réseaux et Télécommunications, puis une orientation en Cybersécurité et Intelligence Artificielle, dont ma promotion est la toute première en licence. Les outils de sécurité m'intéressent, mais je veux surtout comprendre comment on conçoit et protège une infrastructure numérique.",
       "En dehors des cours, j'ai créé AMÉ TECH pour partager ma veille technologique avec d'autres étudiants et passionnés. Je m'intéresse aussi à la philosophie, en particulier au stoïcisme : elle m'aide à apprendre avec méthode et à prendre de meilleures décisions.",
@@ -126,14 +125,6 @@ const fr = {
       { label: "ECOWAS CTF 2026", logo: "ecowas", scope: "outside" },
     ],
     rolesScopes: { esatic: "À l'ESATIC", outside: "Hors ESATIC" },
-    terminalTitle: "profil.sh",
-    facts: [
-      { k: "nom", v: "AYAHOUÉ Mawuflimi Élie" },
-      { k: "école", v: "ESATIC, Abidjan" },
-      { k: "promotion", v: "IT13 · 1re promo licence CSIA" },
-      { k: "niveau", v: "Licence 3 · délégué de classe CSIA 3" },
-      { k: "focus", v: "sécurité applicative, puis Cloud" },
-    ],
     rolesTitle: "Rôles et engagements",
     languagesTitle: "Langues",
     languages: [
@@ -146,8 +137,8 @@ const fr = {
   journey: {
     index: "05",
     eyebrow: "Parcours",
-    title: "Mon parcours, de Saint-Paul à Abidjan",
-    intro: "L'école primaire à Saint-Paul puis à Bangolo, le collège à San-Pédro, le lycée à Yakassé-Attobrou, et aujourd'hui l'ESATIC.",
+    title: "Parcours scolaire et universitaire",
+    intro: "Un baccalauréat scientifique (série C), puis l'ESATIC depuis 2024 : tronc commun SRIT en Licence 1, Cybersécurité et IA depuis la Licence 2.",
     now: "En cours",
     phases: [
       {
@@ -199,8 +190,8 @@ const fr = {
   },
   outside: {
     eyebrow: "Hors ESATIC",
-    title: "En dehors de l'école",
-    intro: "Ce que je fais en dehors de l'ESATIC : un stage, une compétition de cybersécurité, des engagements associatifs et mon média AMÉ TECH.",
+    title: "Stage, compétition et engagements",
+    intro: "Ce que je fais en dehors de l'ESATIC : un stage, une compétition de cybersécurité, des engagements associatifs et deux projets personnels, AMÉ TECH et AME SHOP.",
     now: "En cours",
     phases: [
       {
@@ -238,7 +229,7 @@ const fr = {
   projects: {
     index: "02",
     eyebrow: "Projets",
-    title: "Les projets sur lesquels j'ai travaillé",
+    title: "Projets d'équipe à l'ESATIC",
     intro: "Des projets d'école menés en équipe. Pour chacun, je précise ce que j'ai fait moi-même.",
     status: { done: "Terminé", ongoing: "En cours", writeup: "Write-up en préparation" },
     items: [
@@ -289,10 +280,10 @@ const fr = {
   credentials: {
     index: "03",
     eyebrow: "Certifications & formations",
-    title: "Mes certifications",
-    intro: "Cliquez sur un certificat pour l'agrandir. L'identifiant permet de le vérifier. En dessous, ce que je prépare ensuite.",
-    obtainedTitle: "Obtenu",
-    nextTitle: "Prochaines étapes",
+    title: "Certifications obtenues et en préparation",
+    intro: "Chaque certificat s'agrandit au clic et porte un identifiant vérifiable. En dessous, les certifications que je prépare.",
+    obtainedTitle: "Obtenues",
+    nextTitle: "En préparation",
     obtained: [
       { name: "Introduction à la cybersécurité", issuer: "Cisco Networking Academy", date: "16 juil. 2026", kind: "Certificat", id: "53926264-8666-4851-9be2-59c031d00074", image: "/images/certs/intro-cybersecurity.webp" },
       { name: "CCNA : Présentation des réseaux", issuer: "Cisco Networking Academy", via: "Délivré par l'ESATIC", date: "11 mai 2026", kind: "Certificat · CCNA 1/3", id: "075dec01-c519-476d-b7d4-4fba3ca99516", image: "/images/certs/ccna-itn.webp" },
@@ -309,7 +300,7 @@ const fr = {
   skills: {
     index: "04",
     eyebrow: "Compétences",
-    title: "Ce que je sais faire aujourd'hui",
+    title: "Compétences, classées par niveau de pratique",
     intro: "Je les classe selon ce que j'ai vraiment pratiqué : en lab, en projet ou en stage, ou seulement vu en cours.",
     levels: [
       {
@@ -340,8 +331,8 @@ const fr = {
   initiatives: {
     index: "07",
     eyebrow: "Engagements & réalisations",
-    title: "Ce que j'ai réalisé au-delà des cours",
-    intro: "Campagnes de communication, affiches, logo : pour chaque engagement, ouvrez la page pour voir les visuels que j'ai conçus, étape par étape.",
+    title: "Mes engagements et les visuels que j'y ai conçus",
+    intro: "Campagnes de communication, affiches, logo : ouvrez chaque page pour voir les visuels, étape par étape.",
     items: [
       { title: "AMÉ TECH", role: "Fondateur · depuis juillet 2025", text: "Média de veille et de vulgarisation technologique : cybersécurité, Cloud, IA, réseaux, avec un regard sur la Côte d'Ivoire et l'Afrique.", link: "channel", linkLabel: "Voir la chaîne", logo: "ametech" },
       { title: "AME SHOP", role: "Fondateur · vente aux étudiants", text: "Je revends aux étudiants des calculatrices Casio et des livrets de préparation aux concours de l'ESATIC et de l'INP-HB, et je conçois toutes les affiches de vente.", logo: "ameshop", page: "ameshop", pageLabel: "Voir les affiches" },
@@ -357,12 +348,12 @@ const fr = {
   },
   journal: {
     index: "06",
-    eyebrow: "Journal",
-    title: "Sur le terrain",
-    intro: "Quand je le peux, je vais aux événements tech pour écouter et rencontrer des gens du métier. Voici ce que j'en ai retenu.",
-    pageTitle: "Journal de terrain",
-    pageIntro: "Mes sorties dans l'écosystème tech à Abidjan, et ce que j'en ai retenu.",
-    all: "Voir tout le journal",
+    eyebrow: "Événements & conférences",
+    title: "Événements tech auxquels j'ai participé",
+    intro: "Conférences, hackathons et ateliers à Abidjan, et ce que j'en ai retenu.",
+    pageTitle: "Événements tech",
+    pageIntro: "Conférences, hackathons et ateliers auxquels j'ai participé à Abidjan, et ce que j'en ai retenu.",
+    all: "Voir tous les événements",
     read: "Lire",
     draft: "Brouillon · visible seulement dans l'aperçu",
     photoTodo: "Photo à ajouter",
@@ -560,9 +551,11 @@ const fr = {
   contact: {
     index: "08",
     eyebrow: "Contact",
-    title: "Un stage, un projet, un échange ?",
-    intro: "Je cherche un stage de trois mois en cybersécurité, à partir de fin février 2027. J'aime aussi échanger avec des professionnels du domaine. Écrivez-moi, je réponds moi-même.",
+    title: "Disponible pour un stage dès fin février 2027",
+    intro: "Je cherche un stage de trois mois en cybersécurité. Pour une offre, une question ou un échange sur le métier, écrivez-moi : je réponds moi-même.",
     whatsappValue: "Message direct",
+    profilesLabel: "Mes profils",
+    mediaLabel: "Mon média",
     downloadCv: "Télécharger mon CV (PDF)",
   },
   creationsPage: {
@@ -584,9 +577,9 @@ const en = {
       { href: "#apropos", label: "About" },
       { href: "#projets", label: "Projects" },
       { href: "#certifications", label: "Certifications" },
-      { href: "#parcours", label: "Journey" },
+      { href: "#parcours", label: "Education" },
       { href: "#hors-esatic", label: "Beyond ESATIC" },
-      { href: "#terrain", label: "Journal", needsPosts: true },
+      { href: "#terrain", label: "Events", needsPosts: true },
       { href: "#contact", label: "Contact" },
     ],
     skip: "Skip to content",
@@ -610,14 +603,12 @@ const en = {
     headline: "I'm learning to secure applications, then the cloud.",
     pitch:
       "I'm a third-year Cybersecurity and AI student at ESATIC in Abidjan. Right now I'm practising web penetration testing and networking. On the side, I run AMÉ TECH and represent my class.",
-    whoami: "3rd-year CSIA student · Abidjan",
     strip: [
       { v: "1,000+", k: "AMÉ TECH channel followers" },
       { v: "4", k: "Cisco certificates and Microsoft badge" },
       { v: "1", sup: "st", k: "CSIA bachelor's cohort" },
       { v: "2", k: "terms as class representative" },
     ],
-    intro: { boot: "Initialising secure connection", verify: "Verifying identity", granted: "Access granted", skip: "Skip", role: "Cybersecurity & Artificial Intelligence · ESATIC" },
     photoAlt: "Portrait of AYAHOUÉ Mawuflimi Élie",
   },
   manifesto: {
@@ -629,7 +620,7 @@ const en = {
   about: {
     index: "01",
     eyebrow: "About",
-    title: "Who I am",
+    title: "Cybersecurity student, heading for cloud security",
     paragraphs: [
       "My name is AYAHOUÉ Mawuflimi Élie. After a science-track baccalaureate (série C, mathematics and physics), I joined ESATIC in 2024 as part of its 13th cohort (IT13): a first year in the common Systems, Networks and Telecommunications track, then a move into Cybersecurity and Artificial Intelligence, where my class is the very first bachelor's cohort. Security tools interest me, but above all I want to understand how digital infrastructure is designed and protected.",
       "Outside class, I started AMÉ TECH to share my tech watch with other students and enthusiasts. I'm also drawn to philosophy, Stoicism in particular: it helps me learn with method and make better decisions.",
@@ -650,14 +641,6 @@ const en = {
       { label: "ECOWAS CTF 2026", logo: "ecowas", scope: "outside" },
     ],
     rolesScopes: { esatic: "At ESATIC", outside: "Beyond ESATIC" },
-    terminalTitle: "profile.sh",
-    facts: [
-      { k: "name", v: "AYAHOUÉ Mawuflimi Élie" },
-      { k: "school", v: "ESATIC, Abidjan" },
-      { k: "cohort", v: "IT13 · 1st CSIA bachelor's cohort" },
-      { k: "level", v: "3rd year · class rep, CSIA 3" },
-      { k: "focus", v: "application security, then cloud" },
-    ],
     rolesTitle: "Roles and commitments",
     languagesTitle: "Languages",
     languages: [
@@ -669,9 +652,9 @@ const en = {
   },
   journey: {
     index: "05",
-    eyebrow: "Journey",
-    title: "My path, from Saint-Paul to Abidjan",
-    intro: "Primary school in Saint-Paul then Bangolo, middle school in San-Pédro, high school in Yakassé-Attobrou, and now ESATIC.",
+    eyebrow: "Education",
+    title: "School and university",
+    intro: "A science baccalaureate (série C), then ESATIC since 2024: the common SRIT track in year 1, Cybersecurity and AI since year 2.",
     now: "Ongoing",
     phases: [
       {
@@ -723,8 +706,8 @@ const en = {
   },
   outside: {
     eyebrow: "Beyond ESATIC",
-    title: "Outside school",
-    intro: "What I do outside ESATIC: an internship, a cybersecurity competition, volunteer roles and my media outlet AMÉ TECH.",
+    title: "Internship, competition and commitments",
+    intro: "What I do outside ESATIC: an internship, a cybersecurity competition, volunteer roles and two personal projects, AMÉ TECH and AME SHOP.",
     now: "Ongoing",
     phases: [
       {
@@ -762,7 +745,7 @@ const en = {
   projects: {
     index: "02",
     eyebrow: "Projects",
-    title: "Projects I have worked on",
+    title: "Team projects at ESATIC",
     intro: "School projects built as a team. For each one, I say what I did myself.",
     status: { done: "Completed", ongoing: "In progress", writeup: "Write-up in progress" },
     items: [
@@ -813,10 +796,10 @@ const en = {
   credentials: {
     index: "03",
     eyebrow: "Certifications & training",
-    title: "My certifications",
-    intro: "Click a certificate to enlarge it. The ID lets you verify it. Below, what I'm preparing next.",
+    title: "Earned and upcoming certifications",
+    intro: "Each certificate opens on click and carries a verifiable ID. Below, the certifications I am preparing.",
     obtainedTitle: "Earned",
-    nextTitle: "Next steps",
+    nextTitle: "In preparation",
     obtained: [
       { name: "Introduction to Cybersecurity", issuer: "Cisco Networking Academy", date: "16 Jul 2026", kind: "Certificate", id: "53926264-8666-4851-9be2-59c031d00074", image: "/images/certs/intro-cybersecurity.webp" },
       { name: "CCNA: Introduction to Networks", issuer: "Cisco Networking Academy", via: "Issued through ESATIC", date: "11 May 2026", kind: "Certificate · CCNA 1/3", id: "075dec01-c519-476d-b7d4-4fba3ca99516", image: "/images/certs/ccna-itn.webp" },
@@ -833,7 +816,7 @@ const en = {
   skills: {
     index: "04",
     eyebrow: "Skills",
-    title: "What I can do today",
+    title: "Skills, sorted by hands-on practice",
     intro: "Sorted by what I have actually practised: in a lab, a project or an internship, or only seen in class.",
     levels: [
       {
@@ -864,8 +847,8 @@ const en = {
   initiatives: {
     index: "07",
     eyebrow: "Commitments & work",
-    title: "What I've built beyond class",
-    intro: "Communication campaigns, posters, a logo: for each commitment, open the page to see the visuals I designed, step by step.",
+    title: "My commitments and the visuals I designed",
+    intro: "Communication campaigns, posters, a logo: open each page to see the visuals, step by step.",
     items: [
       { title: "AMÉ TECH", role: "Founder · since July 2025", text: "Technology news and explainer media covering cybersecurity, cloud, AI and networking, with a focus on Côte d'Ivoire and Africa.", link: "channel", linkLabel: "View the channel", logo: "ametech" },
       { title: "AME SHOP", role: "Founder · selling to students", text: "I resell Casio calculators and ESATIC and INP-HB entrance-exam prep booklets to students, and I design every sales poster.", logo: "ameshop", page: "ameshop", pageLabel: "See the posters" },
@@ -881,12 +864,12 @@ const en = {
   },
   journal: {
     index: "06",
-    eyebrow: "Journal",
-    title: "In the field",
-    intro: "When I can, I go to tech events to listen and meet people who work in the field. Here is what I kept from them.",
-    pageTitle: "Field journal",
-    pageIntro: "My outings in Abidjan's tech scene, and what I kept from them.",
-    all: "See the full journal",
+    eyebrow: "Events & conferences",
+    title: "Tech events I attended",
+    intro: "Conferences, hackathons and workshops in Abidjan, and what I took away from them.",
+    pageTitle: "Tech events",
+    pageIntro: "Conferences, hackathons and workshops I attended in Abidjan, and what I took away from them.",
+    all: "See all events",
     read: "Read",
     draft: "Draft · visible in preview only",
     photoTodo: "Photo to add",
@@ -1084,9 +1067,11 @@ const en = {
   contact: {
     index: "08",
     eyebrow: "Contact",
-    title: "An internship, a project, a conversation?",
-    intro: "I'm looking for a three-month cybersecurity internship starting in late February 2027. I also enjoy talking with people in the field. Write to me, I reply myself.",
+    title: "Available for an internship from late February 2027",
+    intro: "I am looking for a three-month cybersecurity internship. For an offer, a question or a chat about the field, write to me: I reply myself.",
     whatsappValue: "Direct message",
+    profilesLabel: "My profiles",
+    mediaLabel: "My media",
     downloadCv: "Download my resume (PDF, French)",
   },
   creationsPage: {

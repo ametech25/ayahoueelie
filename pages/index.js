@@ -16,7 +16,7 @@ const URL = "https://ametech25.github.io/ayahoueelie/";
 
 export default function Home() {
   const { t, shared } = usePrefs();
-  const portrait = useAssetPath(shared.profileImage);
+  const portrait = useAssetPath(shared.heroImage);
   return (
     <>
       <Head>
