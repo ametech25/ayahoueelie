@@ -12,7 +12,7 @@ function CertCard({ c, labels, onOpen }) {
   return (
     <article className="card group flex h-full flex-col overflow-hidden">
       {c.image ? (
-        <button type="button" onClick={() => onOpen({ src, title: c.name, caption: `${c.name} · ${c.issuer} · ${c.date}` })} className="relative block aspect-[3/2] overflow-hidden border-b border-ink/[0.08] bg-white max-sm:hidden" aria-label={`${labels.view} : ${c.name}`}>
+        <button type="button" data-lb-src={src} data-lb-title={c.name} data-lb-caption={`${c.name} · ${c.issuer} · ${c.date}`} onClick={() => onOpen({ src, title: c.name, caption: `${c.name} · ${c.issuer} · ${c.date}` })} className="relative block aspect-[3/2] overflow-hidden border-b border-ink/[0.08] bg-white max-sm:hidden" aria-label={`${labels.view} : ${c.name}`}>
           <img src={src} alt="" {...dims(c.image)} loading="lazy" decoding="async" className="zoom-img h-full w-full object-cover object-center" />
           <span className="absolute bottom-3 right-3 rounded bg-night/85 px-2.5 py-1 text-[13px] text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{labels.view}</span>
         </button>

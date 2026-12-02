@@ -38,6 +38,12 @@ export const IconNetwork = (p) => (
 export const IconCloud = (p) => (
   <svg {...base} {...p}><path d="M7 18a5 5 0 01-.6-10A6 6 0 0118 9a4.5 4.5 0 01-1 9H7z" /></svg>
 );
+export const IconChevronLeft = (p) => (
+  <svg {...base} {...p}><path d="M15 5l-7 7 7 7" /></svg>
+);
+export const IconChevronRight = (p) => (
+  <svg {...base} {...p}><path d="M9 5l7 7-7 7" /></svg>
+);
 export const IconMenu = (p) => (
   <svg {...base} {...p}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
 );

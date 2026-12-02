@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import Reveal, { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
 import Logo from "@/components/Logo";
@@ -12,7 +13,8 @@ function Item({ it, nowLabel, logos }) {
   const isNow = it.kind === "now";
   const marks = it.logos || (it.logo ? [it.logo] : []);
   return (
-    <li className="grid gap-x-8 gap-y-2 border-t border-ink/10 py-6 sm:grid-cols-[150px_minmax(0,1fr)]">
+    <li data-tl-item="" data-now={isNow ? "" : undefined} className="relative grid gap-x-8 gap-y-2 border-t border-ink/10 py-6 sm:grid-cols-[150px_minmax(0,1fr)]">
+      <span aria-hidden className="tl-dot absolute -left-7 top-[30px] sm:-left-9" />
       <div className="text-[15px] text-ink/60">
         <p className="font-medium">{it.year}</p>
         {isNow && (
@@ -53,11 +55,61 @@ function Item({ it, nowLabel, logos }) {
   );
 }
 
+// Frise pilotée par le défilement, à la manière des pages produit d'Apple : le rail se remplit
+// quand on descend et se vide quand on remonte ; chaque point s'allume quand on l'atteint.
+// Sans JavaScript ou avec « réduire les animations », tout est affiché d'emblée.
+function useScrub(ref, deps) {
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const rails = [...root.querySelectorAll("[data-tl]")];
+    const items = [...root.querySelectorAll("[data-tl-item]")];
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      rails.forEach((r) => r.style.setProperty("--p", "1"));
+      items.forEach((li) => li.setAttribute("data-lit", ""));
+      return;
+    }
+    let raf = 0;
+    let near = false;
+    const update = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.6;
+      rails.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--p", Math.min(1, Math.max(0, (line - r.top) / r.height)).toFixed(4));
+      });
+      items.forEach((li) => li.toggleAttribute("data-lit", li.getBoundingClientRect().top + 36 <= line));
+    };
+    const onScroll = () => {
+      if (near && !raf) raf = requestAnimationFrame(update);
+    };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        near = e.isIntersecting;
+        onScroll();
+      },
+      { rootMargin: "300px 0px" }
+    );
+    io.observe(root);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, deps); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
 // Section en frise : en-tête, puis une colonne d'étapes (titre, période) et leurs éléments
 function Timeline({ id, data, className = "" }) {
   const { shared } = usePrefs();
+  const ref = useRef(null);
+  useScrub(ref, [data]);
   return (
-    <section id={id} className={`section ${className}`}>
+    <section id={id} ref={ref} className={`section ${className}`}>
       <div className="container-site">
         <SectionHeader s={data} />
         <div className="space-y-14">
@@ -67,11 +119,16 @@ function Timeline({ id, data, className = "" }) {
                 <h3 className="text-[1.3rem] font-semibold">{ph.label}</h3>
                 {ph.period && <p className="mt-1 text-[15px] text-ink/60">{ph.period}</p>}
               </div>
-              <ol className="border-b border-ink/10">
-                {ph.items.map((it) => (
-                  <Item key={it.title + it.year} it={it} nowLabel={data.now} logos={shared.logos} />
-                ))}
-              </ol>
+              <div data-tl className="relative pl-7 sm:pl-9">
+                <span aria-hidden className="absolute bottom-0 left-1 top-0 w-[2px] bg-ink/10">
+                  <span className="tl-fill absolute inset-0 origin-top bg-link" />
+                </span>
+                <ol className="border-b border-ink/10">
+                  {ph.items.map((it) => (
+                    <Item key={it.title + it.year} it={it} nowLabel={data.now} logos={shared.logos} />
+                  ))}
+                </ol>
+              </div>
             </Reveal>
           ))}
         </div>

@@ -18,7 +18,7 @@ function Step({ s, n, label, zoom, onOpen, ratio = "aspect-square" }) {
   const src = useAssetPath(s.src);
   return (
     <figure className="card group flex h-full flex-col overflow-hidden">
-      <button type="button" onClick={() => onOpen({ src, title: s.title, caption: s.text })} className="block overflow-hidden bg-soft" aria-label={`${zoom} : ${s.title}`}>
+      <button type="button" data-lb-src={src} data-lb-title={s.title} data-lb-caption={s.text} onClick={() => onOpen({ src, title: s.title, caption: s.text })} className="block overflow-hidden bg-soft" aria-label={`${zoom} : ${s.title}`}>
         <img src={src} alt={s.title} {...dims(s.src)} loading="lazy" decoding="async" className={`zoom-img ${ratio} w-full object-contain`} />
       </button>
       <figcaption className="flex flex-1 flex-col p-5">
@@ -116,7 +116,7 @@ export default function RealisationPage({ slug }) {
                 <p className="mt-5 max-w-3xl leading-relaxed text-ink/80">{ev.text}</p>
                 <p className="mt-2 max-w-3xl text-[15px] text-ink/60">{ev.identity}</p>
               </Reveal>
-              <ol className={`mt-8 grid gap-5 ${gridFor(ev.steps.length)}`}>
+              <ol data-lb-group className={`mt-8 grid gap-5 ${gridFor(ev.steps.length)}`}>
                 {ev.steps.map((s, i) => (
                   <Reveal as="li" key={s.src} delay={i * 0.06}>
                     <Step s={s} n={i + 1} label={a.stepLabel} zoom={a.zoom} onOpen={setOpen} ratio={ev.ratio} />

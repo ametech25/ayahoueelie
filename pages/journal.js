@@ -14,7 +14,7 @@ function Photo({ ph, onOpen }) {
   const src = useAssetPath(ph.src);
   return (
     <figure className="mb-4 break-inside-avoid overflow-hidden rounded-card border border-ink/10 bg-card">
-      <button type="button" onClick={() => onOpen({ src, title: ph.alt, caption: ph.caption })} className="block w-full" aria-label={ph.alt}>
+      <button type="button" data-lb-src={src} data-lb-title={ph.alt || ""} data-lb-caption={ph.caption || ""} onClick={() => onOpen({ src, title: ph.alt, caption: ph.caption })} className="block w-full" aria-label={ph.alt}>
         <img src={src} alt={ph.alt || ""} {...dims(ph.src)} loading="lazy" decoding="async" className="h-auto w-full" />
       </button>
       {ph.caption && <figcaption className="px-3 py-2.5 text-[14px] text-ink/70">{ph.caption}</figcaption>}
@@ -90,7 +90,7 @@ export default function Journal() {
                       </div>
                     </div>
                     {p.photos?.length > 1 && (
-                      <div className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3">
+                      <div data-lb-group className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3">
                         {p.photos.slice(1).map((ph) => (
                           <Photo key={ph.src} ph={ph} onOpen={setOpen} />
                         ))}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import { IconMenu, IconClose, IconDownload, IconSun, IconMoon } from "@/components/Icons";
@@ -33,6 +33,84 @@ export function Toggles() {
   );
 }
 
+// Section visible au milieu de l'écran (null tout en haut de page)
+function useActiveSection(hrefs, enabled) {
+  const [active, setActive] = useState(null);
+  const key = hrefs.join(" ");
+  useEffect(() => {
+    if (!enabled) return;
+    const targets = ["#top", ...hrefs].map((h) => document.querySelector(h)).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id === "top" ? null : `#${e.target.id}`)),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    targets.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [key, enabled]); // eslint-disable-line react-hooks/exhaustive-deps
+  return active;
+}
+
+// Repère de section : un seul trait qui glisse et change de largeur vers le lien de la section
+// visible (ou du lien survolé), sur le principe du menu de Stripe : un même élément qui se
+// déforme, plutôt que des soulignements qui apparaissent et disparaissent.
+function NavLinks({ nav, onHome }) {
+  const active = useActiveSection(
+    nav.map((l) => l.href),
+    onHome
+  );
+  const [hover, setHover] = useState(null);
+  const [bar, setBar] = useState({ x: 0, w: 0, on: false, instant: true });
+  const [tick, setTick] = useState(0);
+  const ul = useRef(null);
+  const target = hover ?? active;
+  const labels = nav.map((l) => l.label + l.href).join("|");
+
+  useEffect(() => {
+    const onResize = () => setTick((n) => n + 1);
+    window.addEventListener("resize", onResize);
+    document.fonts?.ready.then(onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  useLayoutEffect(() => {
+    const a = target && ul.current?.querySelector(`a[data-href="${target}"]`);
+    if (!a) return setBar((b) => ({ ...b, on: false }));
+    const ur = ul.current.getBoundingClientRect();
+    const ar = a.getBoundingClientRect();
+    setBar((b) => ({ x: ar.left - ur.left, w: ar.width, on: true, instant: !b.on }));
+  }, [target, tick, labels]);
+
+  return (
+    <ul ref={ul} className="relative hidden items-center gap-5 xl:flex" onMouseLeave={() => setHover(null)}>
+      {nav.map((l) => (
+        <li key={l.href} onMouseEnter={() => setHover(l.href)}>
+          <a
+            href={l.href}
+            data-href={l.href}
+            aria-current={active === l.href ? "location" : undefined}
+            onFocus={() => setHover(l.href)}
+            onBlur={() => setHover(null)}
+            className={`whitespace-nowrap text-[15px] transition-colors hover:text-ink ${active === l.href ? "text-ink" : "text-ink/75"}`}
+          >
+            {l.label}
+          </a>
+        </li>
+      ))}
+      <li aria-hidden className="pointer-events-none absolute -bottom-[7px] left-0 h-[2px] w-full">
+        <span
+          className="nav-bar absolute left-0 top-0 h-full bg-ink"
+          style={{
+            width: bar.w,
+            transform: `translateX(${bar.x}px)`,
+            opacity: bar.on ? 1 : 0,
+            transition: bar.instant ? "opacity 0.25s ease" : undefined,
+          }}
+        />
+      </li>
+    </ul>
+  );
+}
+
 export default function Navbar({ onHome = true }) {
   const { t, shared } = usePrefs();
   const hasPosts = visiblePosts(t.journal.posts).length > 0;
@@ -64,15 +142,7 @@ export default function Navbar({ onHome = true }) {
           AYAHOUÉ <span className="hidden font-normal 2xl:inline">Mawuflimi </span>Élie
         </a>
 
-        <ul className="hidden items-center gap-5 xl:flex">
-          {nav.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="whitespace-nowrap text-[15px] text-ink/75 transition-colors hover:text-ink">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <NavLinks nav={nav} onHome={onHome} />
 
         <div className="flex items-center gap-2">
           <div className="hidden items-center gap-2 sm:flex">

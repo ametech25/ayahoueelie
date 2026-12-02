@@ -159,7 +159,8 @@
 }
 /* En-tête de section : intitulé, titre puis phrase arrivent l'un après l'autre */
 .js [data-reveal] .stagger > * {
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .js [data-reveal] .stagger > :nth-child(2) {
   transition-delay: 0.08s;
@@ -170,6 +171,7 @@
 .js [data-reveal]:not([data-in]) .stagger > * {
   opacity: 0;
   transform: translateY(16px);
+  filter: blur(6px);
 }
 /* Images : léger zoom arrière à l'apparition */
 .js [data-reveal] .reveal-img {
@@ -179,14 +181,70 @@
   transform: scale(1.06);
 }
 
+/* Repère de section du menu : glisse et change de largeur */
+.nav-bar {
+  transition: transform 0.45s cubic-bezier(0.2, 0, 0, 1), width 0.45s cubic-bezier(0.2, 0, 0, 1), opacity 0.25s ease;
+}
+
+/* Frise du parcours : rail rempli selon le défilement (--p, de 0 à 1) et points allumés */
+.tl-fill {
+  transform: scaleY(var(--p, 1));
+}
+.tl-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  border: 2px solid rgb(var(--ink) / 0.22);
+  background: rgb(var(--surface));
+  transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.35s ease;
+}
+.bg-soft .tl-dot {
+  background: rgb(var(--soft));
+}
+.js [data-tl-item]:not([data-lit]) .tl-dot {
+  transform: scale(0.8);
+}
+[data-tl-item][data-lit] .tl-dot,
+html:not(.js) .tl-dot {
+  border-color: rgb(var(--link));
+  background: rgb(var(--link));
+}
+[data-tl-item][data-now][data-lit] .tl-dot {
+  border-color: rgb(var(--ok));
+  background: rgb(var(--ok));
+  box-shadow: 0 0 0 4px rgb(var(--ok) / 0.18);
+}
+
 /* Apparition du haut de page, sans JavaScript */
 .hero-in {
-  animation: hero-in 0.7s ease-out both;
+  animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
+  }
+}
+/* Texte : du flou au net, en montant légèrement */
+.hero-blur {
+  animation: hero-blur 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes hero-blur {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(10px);
+  }
+}
+/* Portrait : pas de flou, il monte et se pose */
+.hero-photo {
+  animation: hero-photo 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes hero-photo {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
   }
 }
 
