@@ -181,20 +181,50 @@
   transform: scale(1.06);
 }
 
-/* Diaporama des cartes d'événements : fondu lent, léger zoom sur la photo affichée */
-.slide {
+/* Carrousel des événements (accueil), sur le modèle d'AWS : diapo centrale, voisines
+   réduites et assombries sur les bords. --d : position par rapport à la diapo active. */
+.ev-track {
+  --sw: min(1080px, 76vw);
+  --gap: 24px;
+  height: clamp(340px, 38vw, 480px);
+}
+@media (max-width: 639px) {
+  .ev-track {
+    --sw: 82vw;
+    --gap: 12px;
+    height: 420px;
+  }
+}
+.ev-slide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--sw);
+  height: 100%;
+  cursor: pointer;
+  transform: translateX(calc(-50% + var(--d) * (var(--sw) + var(--gap)))) scale(0.9);
+  transition: transform 0.7s cubic-bezier(0.2, 0, 0, 1);
+}
+.ev-slide[data-active] {
+  cursor: auto;
+  transform: translateX(-50%) scale(1);
+}
+.ev-slide[data-jump] {
+  transition: none;
+}
+.ev-dim {
+  opacity: 0.45;
+  transition: opacity 0.7s cubic-bezier(0.2, 0, 0, 1);
+}
+.ev-slide[data-active] .ev-dim {
   opacity: 0;
-  transform: scale(1);
-  transition: opacity 1.2s ease, transform 0s linear 1.2s;
 }
-.slide[data-on] {
-  opacity: 1;
+.ev-img {
   transform: scale(1.06);
-  transition: opacity 1.2s ease, transform 7s cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition: transform 1.4s cubic-bezier(0.2, 0, 0, 1);
 }
-/* Sans JavaScript, la première photo reste affichée */
-html:not(.js) .slide-first {
-  opacity: 1;
+.ev-slide[data-active] .ev-img {
+  transform: scale(1);
 }
 
 /* Repère de section du menu : glisse et change de largeur */
