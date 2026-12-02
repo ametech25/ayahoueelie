@@ -140,7 +140,7 @@ const fr = {
     languagesTitle: "Langues",
     languages: [
       { name: "Français", level: "Langue maternelle", flag: "fr" },
-      { name: "Anglais", level: "B1, en progression (anglais technique)", flag: "us" },
+      { name: "Anglais", level: "B1, en progression", flag: "us" },
     ],
     interestsTitle: "Centres d'intérêt",
     interests: ["Philosophie & stoïcisme", "Pensée critique", "Design", "Leadership", "Écosystème tech africain"],
@@ -666,7 +666,7 @@ const en = {
     languagesTitle: "Languages",
     languages: [
       { name: "French", level: "Native", flag: "fr" },
-      { name: "English", level: "B1, improving (technical English)", flag: "us" },
+      { name: "English", level: "B1, improving", flag: "us" },
     ],
     interestsTitle: "Interests",
     interests: ["Philosophy & Stoicism", "Critical thinking", "Design", "Leadership", "African tech ecosystem"],
