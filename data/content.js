@@ -14,6 +14,7 @@ export const shared = {
   whatsapp: "2250707612092",
   linkedin: "https://www.linkedin.com/in/ayahoueelie",
   github: "https://github.com/ametech25",
+  facebook: "https://www.facebook.com/share/1E5fzqYsfr/",
   cvPath: "/pdf/CV_AYAHOUE_ELIE_CYBERSECURITE.pdf",
   logos: { esatic: "/images/logos/esatic.webp", ccd: "/images/logos/ccd.webp", a2e: "/images/logos/a2e.webp", ametech: "/images/logos/ametech.webp", ci: "/images/logos/ci.webp", paradigm: "/images/logos/paradigm.webp", waveguards: "/images/logos/waveguards.webp", dntic: "/images/logos/dntic.webp", ace: "/images/logos/ace.webp", it13: "/images/logos/it13.webp", eburnikan: "/images/logos/eburnikan.webp", ecowas: "/images/logos/ecowas.webp", ameshop: "/images/logos/ameshop.webp", csia: "/images/logos/csia.webp", cisco: "/images/logos/cisco.svg", azure: "/images/logos/azure.svg", aws: "/images/logos/aws.svg", oracle: "/images/logos/oracle.svg" },
   ameTechChannel: "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a",
@@ -186,7 +187,7 @@ const fr = {
         period: "Cybersécurité et IA · 2025-2026",
         items: [
           { year: "2025-2026", title: "Orientation en Cybersécurité et IA", org: "Première promotion de la licence CSIA", kind: "edu", logo: "esatic" },
-          { year: "2025-2026", title: "Engagements à l'école", org: "Classe, associations et clubs de l'ESATIC", text: "Délégué de ma classe (CSIA 2), graphiste à l'A2E, membre du bureau de l'ACE, formateur et responsable communication du CCD.", kind: "lead", logos: ["a2e", "ace", "ccd"] },
+          { year: "2025-2026", title: "Engagements à l'école", org: "Classe, associations et clubs de l'ESATIC", text: "Délégué de ma classe (CSIA 2), graphiste à l'A2E, membre du bureau de l'ACE, formateur au CCD.", kind: "lead", logos: ["a2e", "ace", "ccd"] },
           { year: "Janv. à mai 2026", title: "APP 2 : EBURNI-KAN", org: "Application mobile d'apprentissage des langues ivoiriennes, frontend et interface", kind: "edu", logo: "eburnikan" },
           { year: "Mai 2026", title: "CCNA : Présentation des réseaux", org: "Cisco Networking Academy, délivré par l'ESATIC", kind: "edu", logo: "cisco" },
         ],
@@ -221,7 +222,7 @@ const fr = {
         id: "o2",
         label: "Compétition",
         items: [
-          { year: "2026", title: "ECOWAS CTF 2026, phase nationale", org: "Compétition régionale de cybersécurité de la CEDEAO · équipe de 4", text: "CTF en équipe : cryptographie, stéganographie, web et forensique. Notre équipe s'est arrêtée à la phase nationale : seules les meilleures équipes de chaque pays accèdent à la finale régionale.", kind: "ctf", logo: "ecowas" },
+          { year: "2026", title: "ECOWAS CTF 2026, phase nationale", org: "Compétition régionale de cybersécurité de la CEDEAO · équipe de 4", text: "CTF par équipe sur 13 catégories, dont cryptographie, stéganographie, web, forensique, forensique réseau, OSINT, reverse engineering, pwn et mobile. Notre équipe s'est arrêtée à la phase nationale : seules les meilleures équipes de chaque pays accèdent à la finale régionale.", kind: "ctf", logo: "ecowas" },
         ],
       },
       {
@@ -354,7 +355,7 @@ const fr = {
       { title: "Délégué de classe", role: "CSIA 2 et CSIA 3 · depuis 2025", text: "Délégué de ma classe : relais entre mes camarades, les enseignants et l'administration de l'ESATIC.", logo: "csia", logoAlt: "Licence CSIA" },
       { title: "Club Informatique de l'ESATIC (CI)", role: "Membre · section cybersécurité · depuis 2026-2027", text: "J'ai rejoint la section cybersécurité du club à la rentrée 2026-2027.", logo: "ci" },
       { title: "Association Estudiantine de l'ESATIC (A2E)", role: "Comité digital · 2026-2027", text: "Développement d'applications pour l'association, dont je prends en charge la partie sécurité. Auparavant graphiste au sein de la communication (2025-2026).", logo: "a2e", page: "a2e", pageLabel: "Voir les visuels" },
-      { title: "Club Communication Digitale (CCD)", role: "Formateur & responsable communication · 2025-2027", text: "Formé à la Section Design Graphique (2024-2025), j'en suis devenu formateur et responsable de la communication du club.", logo: "ccd", page: "ccd", pageLabel: "Voir les visuels" },
+      { title: "Club Communication Digitale (CCD)", role: "Formateur depuis 2025 · responsable communication en 2026-2027", text: "Formé à la Section Design Graphique (2024-2025), j'en suis devenu formateur en 2025-2026, puis responsable de la communication du club en 2026-2027.", logo: "ccd", page: "ccd", pageLabel: "Voir les visuels" },
       { title: "Bureau de la promotion IT13", role: "Communication · 2026-2027", text: "Membre de l'équipe communication du bureau de ma promotion, IT13, la 13e promotion de l'ESATIC. J'ai aussi conçu le logo de la promotion.", logo: "it13", page: "it13", pageLabel: "Voir le logo et les visuels" },
       { title: "Association Chrétienne Évangélique (ACE)", role: "Membre du bureau · Licence 2 (2025-2026)", text: "Vice-responsable du comité Intercession et membre de la communication. J'ai été désigné pour diriger la communication de deux événements spéciaux : l'Au revoir des L3 et M2 (avril 2026) et la Nuit de l'Apothéose 2026 (juin 2026), le plus grand événement de l'association. J'ai conçu plusieurs de leurs visuels.", logo: "ace", page: "ace", pageLabel: "Voir les deux campagnes" },
       { title: "GEEAD CI, Direction nationale des TIC (DNTIC)", role: "Team digitale · depuis août 2025", text: "Membre de la team digitale de la Direction nationale des TIC du Groupe des Élèves et Étudiants des Assemblées de Dieu de Côte d'Ivoire. En 2026, j'ai contribué au frontend lors de la création du site internet national.", logo: "dntic" },
@@ -718,7 +719,7 @@ const en = {
         period: "Cybersecurity and AI · 2025-2026",
         items: [
           { year: "2025-2026", title: "Moved into Cybersecurity and AI", org: "First-ever CSIA bachelor's cohort", kind: "edu", logo: "esatic" },
-          { year: "2025-2026", title: "Involvement at school", org: "ESATIC class, associations and clubs", text: "Representative of my class (CSIA 2), graphic designer at A2E, board member of ACE, trainer and communications lead at CCD.", kind: "lead", logos: ["a2e", "ace", "ccd"] },
+          { year: "2025-2026", title: "Involvement at school", org: "ESATIC class, associations and clubs", text: "Representative of my class (CSIA 2), graphic designer at A2E, board member of ACE, trainer at CCD.", kind: "lead", logos: ["a2e", "ace", "ccd"] },
           { year: "Jan to May 2026", title: "APP 2: EBURNI-KAN", org: "Mobile app for learning Ivorian languages, frontend and UI", kind: "edu", logo: "eburnikan" },
           { year: "May 2026", title: "CCNA: Introduction to Networks", org: "Cisco Networking Academy, issued through ESATIC", kind: "edu", logo: "cisco" },
         ],
@@ -753,7 +754,7 @@ const en = {
         id: "o2",
         label: "Competition",
         items: [
-          { year: "2026", title: "ECOWAS CTF 2026, national round", org: "ECOWAS regional cybersecurity competition · team of 4", text: "Team CTF: cryptography, steganography, web and forensics. Our team stopped at the national round: only each country's top teams go on to the regional final.", kind: "ctf", logo: "ecowas" },
+          { year: "2026", title: "ECOWAS CTF 2026, national round", org: "ECOWAS regional cybersecurity competition · team of 4", text: "Team CTF across 13 categories, including cryptography, steganography, web, forensics, network forensics, OSINT, reverse engineering, pwn and mobile. Our team stopped at the national round: only each country's top teams go on to the regional final.", kind: "ctf", logo: "ecowas" },
         ],
       },
       {
@@ -886,7 +887,7 @@ const en = {
       { title: "Class representative", role: "CSIA 2 & CSIA 3 · since 2025", text: "Representative of my class: the link between my classmates, the teaching staff and ESATIC's administration.", logo: "csia", logoAlt: "CSIA bachelor's" },
       { title: "ESATIC Computer Club (CI)", role: "Member · cybersecurity section · since 2026-2027", text: "I joined the club's cybersecurity section at the start of the 2026-2027 academic year.", logo: "ci" },
       { title: "ESATIC Student Association (A2E)", role: "Digital committee · 2026-2027", text: "Building applications for the association, where I own the security side. Previously a graphic designer on the communications team (2025-2026).", logo: "a2e", page: "a2e", pageLabel: "See the visuals" },
-      { title: "Digital Communication Club (CCD)", role: "Trainer & communications lead · 2025-2027", text: "Trained in the Graphic Design section (2024-2025), I became a trainer there and lead the club's communications.", logo: "ccd", page: "ccd", pageLabel: "See the visuals" },
+      { title: "Digital Communication Club (CCD)", role: "Trainer since 2025 · communications lead in 2026-2027", text: "Trained in the Graphic Design section (2024-2025), I became a trainer there in 2025-2026, then the club's communications lead in 2026-2027.", logo: "ccd", page: "ccd", pageLabel: "See the visuals" },
       { title: "IT13 cohort board", role: "Communications · 2026-2027", text: "Member of the communications team of my cohort's board, IT13, ESATIC's 13th cohort. I also designed the cohort's logo.", logo: "it13", page: "it13", pageLabel: "See the logo and visuals" },
       { title: "Evangelical Christian Association (ACE)", role: "Board member · 2nd year (2025-2026)", text: "Deputy head of the Intercession committee and member of the communications team. I was appointed to lead the communications for two special events: the farewell for graduating L3 and M2 students (April 2026) and the Nuit de l'Apothéose 2026 (June 2026), the association's biggest event. I designed several of their visuals.", logo: "ace", page: "ace", pageLabel: "See both campaigns" },
       { title: "GEEAD CI, National ICT Directorate (DNTIC)", role: "Digital team · since August 2025", text: "Member of the digital team of the National ICT Directorate (DNTIC) of the Assemblies of God pupils and students group in Côte d'Ivoire. In 2026, I contributed to the frontend when the national website was created.", logo: "dntic" },

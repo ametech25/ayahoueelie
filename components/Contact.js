@@ -66,6 +66,9 @@ export default function Contact() {
               <a href={shared.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-white transition-transform duration-300 ease-out hover:-translate-y-0.5">
                 <SocialIcon name="github" />
               </a>
+              <a href={shared.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-white transition-transform duration-300 ease-out hover:-translate-y-0.5">
+                <SocialIcon name="facebook" />
+              </a>
               {shared.ameTechLinks
                 .filter((l) => l.label === "X")
                 .map((l) => (
