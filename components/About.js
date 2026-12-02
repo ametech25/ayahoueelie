@@ -1,6 +1,7 @@
 import Reveal, { SectionHeader } from "@/components/Reveal";
 import ManifestoQuote from "@/components/Manifesto";
 import Logo from "@/components/Logo";
+import Flag from "@/components/Flags";
 import { IconUsers } from "@/components/Icons";
 import { usePrefs } from "@/lib/prefs";
 
@@ -29,9 +30,12 @@ export default function About() {
                 <h3 className="mb-3 text-[15px] font-semibold">{a.languagesTitle}</h3>
                 <ul className="space-y-2 text-[15px]">
                   {a.languages.map((l) => (
-                    <li key={l.name}>
-                      <span className="font-medium">{l.name}</span>
-                      <span className="block text-ink/60">{l.level}</span>
+                    <li key={l.name} className="flex items-start gap-3">
+                      <Flag code={l.flag} width="24" height="16" className="mt-1 shrink-0 rounded-[2px] ring-1 ring-ink/15" />
+                      <span>
+                        <span className="font-medium">{l.name}</span>
+                        <span className="block text-ink/60">{l.level}</span>
+                      </span>
                     </li>
                   ))}
                 </ul>

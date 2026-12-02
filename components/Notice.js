@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import { homeAnchor } from "@/lib/links";
-import { IconClose, IconShield } from "@/components/Icons";
+import { IconClose } from "@/components/Icons";
 
-// Annonce de recherche de stage, en grand format (à la manière des annonces des grands sites) :
-// fenêtre centrée sur fond assombri, peu après l'arrivée. Une fois fermée (bouton, Échap,
+// Annonce de recherche de stage, sobre et compacte : fenêtre centrée sur fond assombri,
+// peu après l'arrivée, avec le portrait (bandeau en haut sur mobile). Une fois fermée (bouton, Échap,
 // clic à côté ou « Continuer »), elle ne revient pas de la visite.
 export default function Notice() {
   const { t, shared } = usePrefs();
@@ -73,7 +73,7 @@ export default function Notice() {
   if (state === "hidden") return null;
   return (
     <div
-      className={`notice-backdrop fixed inset-0 z-[70] flex items-end justify-center bg-night/60 p-0 backdrop-blur-sm sm:items-center sm:p-6 ${state === "leaving" ? "is-leaving" : ""}`}
+      className={`notice-backdrop fixed inset-0 z-[70] flex items-center justify-center bg-night/65 p-4 backdrop-blur-sm sm:p-6 ${state === "leaving" ? "is-leaving" : ""}`}
       onMouseDown={(e) => e.target === e.currentTarget && close()}
     >
       <div
@@ -83,54 +83,47 @@ export default function Notice() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="notice-title"
-        className="notice-box relative grid outline-none max-h-[92vh] w-full max-w-[880px] overflow-y-auto rounded-t-2xl bg-card shadow-[0_30px_80px_-20px_rgba(0,0,0,0.5)] sm:rounded-card md:grid-cols-[0.85fr_1.15fr]"
+        className="notice-box relative grid max-h-[calc(100dvh-2rem)] w-full max-w-[760px] overflow-y-auto rounded-[4px] bg-[linear-gradient(195deg,#0066CC_0%,#0A2A5C_38%,#07152E_72%)] text-white shadow-[0_24px_64px_-12px_rgba(0,0,0,0.6)] outline-none ring-1 ring-white/10 sm:grid-cols-[1.45fr_1fr] sm:bg-[linear-gradient(115deg,#07152E_0%,#0A2A5C_55%,#0066CC_100%)]"
       >
-        {/* Bandeau visuel : même univers que le haut de page */}
-        <div aria-hidden className="relative hidden overflow-hidden bg-[linear-gradient(140deg,#07152E_0%,#0A2A5C_55%,#0066CC_100%)] md:block">
-          <div className="absolute left-6 top-6 inline-flex items-center gap-2 rounded-md bg-white/10 px-2.5 py-1 text-[13px] font-medium text-white">
-            <IconShield width={15} height={15} /> {n.label}
-          </div>
-          <img src={photo} alt="" width={717} height={1399} className="absolute bottom-0 left-1/2 h-[88%] w-auto -translate-x-1/2 drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)]" />
+        {/* Portrait : bandeau en haut sur mobile, colonne de droite sur ordinateur */}
+        <div aria-hidden className="relative h-[min(200px,24vh)] overflow-hidden sm:order-2 sm:h-auto sm:min-h-[380px]">
+          <img
+            src={photo}
+            alt=""
+            width={717}
+            height={1399}
+            className="notice-photo absolute left-1/2 top-6 h-[440px] w-auto max-w-none -translate-x-1/2 drop-shadow-[0_16px_32px_rgba(0,0,0,0.35)] sm:top-9 sm:h-[155%]"
+          />
         </div>
 
-        <div className="p-6 sm:p-9">
-          <p className="flex items-center gap-2 text-[14px] font-semibold text-ok md:hidden">
-            <span aria-hidden className="h-2 w-2 rounded-full bg-ok" /> {n.label}
+        <div className="flex flex-col justify-center px-6 pb-6 pt-5 sm:order-1 sm:p-9">
+          <p className="flex items-center gap-2 text-[14px] font-medium text-[#7EE2A8]">
+            <span aria-hidden className="h-2 w-2 rounded-full bg-[#7EE2A8]" /> {n.label}
           </p>
-          <h2 id="notice-title" className="mt-2 pr-8 text-[1.6rem] font-semibold leading-tight tracking-[-0.01em] sm:text-[2rem] md:mt-0">
-            {n.title}
+          <h2 id="notice-title" className="mt-3 pr-6 text-[1.55rem] font-semibold leading-[1.15] tracking-[-0.01em] sm:text-[1.9rem]">
+            {/* « 3-month » ne doit pas se couper en fin de ligne */}
+            {n.title.split(/(\d+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}
           </h2>
-          <p className="mt-3 text-[16px] text-ink/75">{n.text}</p>
+          <p className="mt-2 text-[16px] text-white/80">{n.when}</p>
 
-          <p className="mt-6 text-[14px] font-semibold text-ink/60">{n.domainsTitle}</p>
-          <ul className="mt-2 grid gap-2 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
+          <ul className="mt-4 flex flex-wrap gap-2 sm:mt-5">
             {n.domains.map((d) => (
-              <li key={d} className="rounded-md border border-ink/10 bg-soft px-3 py-2.5 text-[15px] font-medium">
+              <li key={d} className="rounded-[3px] border border-white/25 bg-white/[0.07] px-2.5 py-1 text-[14px] font-medium">
                 {d}
               </li>
             ))}
           </ul>
 
-          <dl className="mt-6 grid grid-cols-3 gap-4 border-y border-ink/10 py-4">
-            {n.facts.map((f) => (
-              <div key={f.k}>
-                <dt className="text-[13px] text-ink/60">{f.k}</dt>
-                <dd className="mt-0.5 text-[15px] font-semibold">{f.v}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a href={homeAnchor("#contact")} onClick={close} className="btn-primary">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:flex">
+            <a href={homeAnchor("#contact")} onClick={close} className="btn rounded-[4px] bg-white px-4 text-night hover:bg-azur-pale">
               {n.contact}
             </a>
-            <a href={cv} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+            <a href={cv} target="_blank" rel="noopener noreferrer" className="btn rounded-[4px] border border-white/40 px-4 text-white hover:border-white hover:bg-white/10">
               {n.cv}
             </a>
-            <button type="button" onClick={close} className="link ml-auto text-[15px] max-sm:ml-0">
-              {n.later} <span aria-hidden className="link-arrow">→</span>
-            </button>
           </div>
+
+          <p className="mt-5 border-t border-white/15 pt-4 text-[13px] text-white/65 sm:mt-6">{n.who}</p>
         </div>
 
         <button
@@ -138,7 +131,7 @@ export default function Notice() {
           onClick={close}
           aria-label={n.close}
           title={n.close}
-          className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-md text-ink/60 transition-colors hover:bg-soft hover:text-ink md:bg-card/0"
+          className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-[4px] text-white/80 transition-colors hover:bg-white/10 hover:text-white"
         >
           <IconClose width={20} height={20} />
         </button>
