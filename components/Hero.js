@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePrefs } from "@/lib/prefs";
 import { useAssetPath } from "@/hooks/useAssetPath";
 import { IconDownload, IconLinkedin, IconGithub } from "@/components/Icons";
@@ -33,6 +33,59 @@ function useDepth(ref) {
 
 // Haut de page : bandeau bleu, nom et accroche à gauche, portrait détouré posé sur le bas
 // du bandeau à droite ; puis la bande de repères.
+// Chiffre qui compte jusqu'à sa valeur quand il apparaît (seulement les grands nombres :
+// compter jusqu'à 4 n'apporte rien). La valeur finale est toujours dans la page (rendu
+// serveur, lecteurs d'écran) ; on ne repart de zéro que si le chiffre n'a pas encore été vu.
+function CountUp({ value }) {
+  const raw = String(value);
+  const m = raw.match(/^(\D*?)(\d{1,3}(?:[ ,.\u00a0\u202f]\d{3})+|\d+)(\D*)$/);
+  const target = m ? Number(m[2].replace(/\D/g, "")) : NaN;
+  const sep = m ? (m[2].match(/\D/) || [""])[0] : "";
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  const [shown, setShown] = useState(raw);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!(target >= 10) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = ref.current;
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && performance.now() > 1500) return; // déjà vu : on ne touche à rien
+    setShown(`${m[1]}${fmt(0)}${m[3]}`);
+    let raf = 0;
+    let wait = 0;
+    const run = () => {
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / 1400);
+        const e = 1 - Math.pow(2, -10 * p); // décélération forte, comme un compteur qui ralentit
+        setShown(`${m[1]}${fmt(p === 1 ? target : Math.round(target * e))}${m[3]}`);
+        if (p < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      wait = setTimeout(run, 350);
+    });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      clearTimeout(wait);
+      cancelAnimationFrame(raf);
+    };
+  }, [raw]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <>
+      <span ref={ref} aria-hidden className="tabular-nums">
+        {shown}
+      </span>
+      <span className="sr-only">{raw}</span>
+    </>
+  );
+}
+
 export default function Hero() {
   const { t, shared } = usePrefs();
   const h = t.hero;
@@ -103,7 +156,7 @@ export default function Hero() {
             <div key={s.k} className={`flex flex-col px-5 py-5 sm:px-6 ${k % 2 ? "border-l border-ink/10" : ""} ${k > 1 ? "border-t border-ink/10 lg:border-t-0" : ""} ${k === 2 ? "lg:border-l" : ""}`}>
               <dt className="order-2 mt-1 text-[15px] leading-snug text-ink/70">{s.k}</dt>
               <dd className="order-1 text-[1.9rem] font-semibold leading-none tracking-tight sm:text-[2.2rem]">
-                {String(s.v).replace(/ /g, " ")}
+                <CountUp value={String(s.v).replace(/ /g, "\u00a0")} />
                 {s.sup && <sup className="relative -top-[0.7em] align-baseline text-[0.5em]">{s.sup}</sup>}
               </dd>
             </div>

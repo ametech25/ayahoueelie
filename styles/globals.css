@@ -181,6 +181,22 @@
   transform: scale(1.06);
 }
 
+/* Diaporama des cartes d'événements : fondu lent, léger zoom sur la photo affichée */
+.slide {
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1.2s ease, transform 0s linear 1.2s;
+}
+.slide[data-on] {
+  opacity: 1;
+  transform: scale(1.06);
+  transition: opacity 1.2s ease, transform 7s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+/* Sans JavaScript, la première photo reste affichée */
+html:not(.js) .slide-first {
+  opacity: 1;
+}
+
 /* Repère de section du menu : glisse et change de largeur */
 .nav-bar {
   transition: transform 0.45s cubic-bezier(0.2, 0, 0, 1), width 0.45s cubic-bezier(0.2, 0, 0, 1), opacity 0.25s ease;
