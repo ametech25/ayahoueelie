@@ -44,6 +44,9 @@ export const IconChevronLeft = (p) => (
 export const IconChevronRight = (p) => (
   <svg {...base} {...p}><path d="M9 5l7 7-7 7" /></svg>
 );
+export const IconCheck = (p) => (
+  <svg {...base} {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+);
 export const IconMenu = (p) => (
   <svg {...base} {...p}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
 );

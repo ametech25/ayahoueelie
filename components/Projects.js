@@ -1,15 +1,22 @@
 import Reveal, { SectionHeader } from "@/components/Reveal";
 import { usePrefs } from "@/lib/prefs";
-import { IconArrow } from "@/components/Icons";
+import { IconArrow, IconCheck } from "@/components/Icons";
 import Logo from "@/components/Logo";
 import ToolLogo from "@/components/ToolLogo";
 import { toolIcons } from "@/lib/toolIcons";
 
-const statusStyle = {
-  done: "text-ok bg-ok/[0.08]",
-  ongoing: "text-link bg-link/[0.08]",
-  writeup: "text-ink/70 bg-soft",
-};
+// Statut en indicateur sobre (pastille + libellé, comme les pages de statut des grands
+// services) plutôt qu'en étiquette colorée : seule la couleur verte signale ce qui est en cours.
+function Status({ s, label }) {
+  return (
+    <span className="inline-flex items-center gap-2 text-[14px] font-medium text-ink/70">
+      {s === "ongoing" && <span aria-hidden className="status-live relative h-2 w-2 rounded-full bg-ok" />}
+      {s === "done" && <IconCheck aria-hidden width={16} height={16} className="text-ink/50" />}
+      {s === "writeup" && <span aria-hidden className="h-2 w-2 rounded-full border-[1.5px] border-ink/40" />}
+      {label}
+    </span>
+  );
+}
 
 function ProjectCard({ p, t }) {
   const { shared } = usePrefs();
@@ -17,9 +24,7 @@ function ProjectCard({ p, t }) {
     <article className="card flex h-full flex-col p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-[14px] font-medium text-ink/60">{p.code}</p>
-        <span className={`rounded px-2 py-0.5 text-[13px] font-medium ${statusStyle[p.status]}`}>
-          {t.projects.status[p.status]}
-        </span>
+        <Status s={p.status} label={t.projects.status[p.status]} />
       </div>
 
       <div className="mt-4 flex items-start justify-between gap-4">

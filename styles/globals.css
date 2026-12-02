@@ -227,6 +227,26 @@
   transform: scale(1);
 }
 
+/* Statut « en cours » : pastille verte avec un halo qui s'élargit doucement */
+.status-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgb(var(--ok));
+  animation: live 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes live {
+  from {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
 /* Repère de section du menu : glisse et change de largeur */
 .nav-bar {
   transition: transform 0.45s cubic-bezier(0.2, 0, 0, 1), width 0.45s cubic-bezier(0.2, 0, 0, 1), opacity 0.25s ease;
