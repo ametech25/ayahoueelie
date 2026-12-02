@@ -33,8 +33,7 @@ function useDepth(ref) {
 
 // Haut de page : bandeau bleu, nom et accroche à gauche, portrait détouré posé sur le bas
 // du bandeau à droite ; puis la bande de repères.
-// Chiffre qui compte jusqu'à sa valeur quand il apparaît (seulement les grands nombres :
-// compter jusqu'à 4 n'apporte rien). La valeur finale est toujours dans la page (rendu
+// Chiffre qui compte jusqu'à sa valeur quand il apparaît. La valeur finale est toujours dans la page (rendu
 // serveur, lecteurs d'écran) ; on ne repart de zéro que si le chiffre n'a pas encore été vu.
 function CountUp({ value }) {
   const raw = String(value);
@@ -46,7 +45,7 @@ function CountUp({ value }) {
   const ref = useRef(null);
 
   useEffect(() => {
-    if (!(target >= 10) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!(target >= 1) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = ref.current;
     const r = el.getBoundingClientRect();
     if (r.top < window.innerHeight && performance.now() > 1500) return; // déjà vu : on ne touche à rien
@@ -57,7 +56,7 @@ function CountUp({ value }) {
       const t0 = performance.now();
       const step = (now) => {
         const p = Math.min(1, (now - t0) / 1400);
-        const e = 1 - Math.pow(2, -10 * p); // décélération forte, comme un compteur qui ralentit
+        const e = 1 - Math.pow(1 - p, 3); // décélération : le compteur ralentit en arrivant
         setShown(`${m[1]}${fmt(p === 1 ? target : Math.round(target * e))}${m[3]}`);
         if (p < 1) raf = requestAnimationFrame(step);
       };
