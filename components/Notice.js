@@ -86,7 +86,7 @@ export default function Notice() {
         className="notice-box relative grid max-h-[calc(100dvh-2rem)] w-full max-w-[760px] overflow-y-auto rounded-[4px] bg-[linear-gradient(195deg,#0066CC_0%,#0A2A5C_38%,#07152E_72%)] text-white shadow-[0_24px_64px_-12px_rgba(0,0,0,0.6)] outline-none ring-1 ring-white/10 sm:grid-cols-[1.45fr_1fr] sm:bg-[linear-gradient(115deg,#07152E_0%,#0A2A5C_55%,#0066CC_100%)]"
       >
         {/* Portrait : bandeau en haut sur mobile, colonne de droite sur ordinateur */}
-        <div aria-hidden className="relative h-[min(200px,24vh)] overflow-hidden sm:order-2 sm:h-auto sm:min-h-[380px]">
+        <div aria-hidden className="relative h-[min(200px,24vh)] overflow-hidden sm:order-2 max-sm:[@media(max-height:700px)]:h-[125px] sm:h-auto sm:min-h-[380px]">
           <img
             src={photo}
             alt=""
@@ -113,6 +113,7 @@ export default function Notice() {
               </li>
             ))}
           </ul>
+          {n.open && <p className="mt-3 text-[14px] text-white/75">{n.open}</p>}
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:flex">
             <a href={homeAnchor("#contact")} onClick={close} className="btn rounded-[4px] bg-white px-4 text-night hover:bg-azur-pale">

@@ -55,7 +55,7 @@ const fr = {
   meta: {
     title: "AYAHOUÉ Mawuflimi Élie | Étudiant en cybersécurité et IA (ESATIC)",
     description:
-      "Étudiant en Licence 3 Cybersécurité et IA à l'ESATIC (Abidjan). Je cherche un stage de 3 mois dès fin février 2027 en analyse SOC, sécurité réseau et systèmes ou sécurité Cloud.",
+      "Étudiant en Licence 3 Cybersécurité et IA à l'ESATIC (Abidjan). Je cherche un stage de 3 mois en cybersécurité dès fin février 2027 : analyse SOC, sécurité réseau et systèmes, sécurité Cloud ou une autre spécialité de la sécurité.",
     shareAlt: "AYAHOUÉ Mawuflimi Élie, étudiant en Licence 3 Cybersécurité et IA à l'ESATIC, disponible pour un stage de 3 mois dès fin février 2027",
   },
   ui: {
@@ -88,6 +88,7 @@ const fr = {
       title: "Je cherche un stage de 3\u00a0mois en cybersécurité",
       when: "Dès fin février 2027 · Abidjan",
       domains: ["Analyse SOC", "Sécurité réseau et systèmes", "Sécurité Cloud"],
+      open: "Ouvert aussi aux autres spécialités de la sécurité.",
       contact: "Me contacter",
       cv: "Voir mon CV",
       who: "AYAHOUÉ Élie · Licence 3 Cybersécurité et IA, ESATIC",
@@ -588,7 +589,7 @@ const en = {
   meta: {
     title: "AYAHOUÉ Mawuflimi Élie | Cybersecurity and AI student (ESATIC)",
     description:
-      "Third-year Cybersecurity and AI student at ESATIC (Abidjan, Côte d'Ivoire). I'm looking for a 3-month internship from late February 2027 in SOC analysis, network and systems security or cloud security.",
+      "Third-year Cybersecurity and AI student at ESATIC (Abidjan, Côte d'Ivoire). I'm looking for a 3-month cybersecurity internship from late February 2027: SOC analysis, network and systems security, cloud security or another security specialty.",
     shareAlt: "AYAHOUÉ Mawuflimi Élie, third-year Cybersecurity and AI student at ESATIC, available for a 3-month internship from late February 2027",
   },
   ui: {
@@ -621,6 +622,7 @@ const en = {
       title: "I'm looking for a 3-month cybersecurity internship",
       when: "From late February 2027 · Abidjan",
       domains: ["SOC analysis", "Network and systems security", "Cloud security"],
+      open: "Also open to other security specialties.",
       contact: "Contact me",
       cv: "View my CV",
       who: "AYAHOUÉ Élie · 3rd-year Cybersecurity and AI student, ESATIC",
