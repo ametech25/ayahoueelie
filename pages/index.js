@@ -11,11 +11,10 @@ import Skills from "@/components/Skills";
 import Initiatives from "@/components/Initiatives";
 import FieldNotes from "@/components/FieldNotes";
 import Contact from "@/components/Contact";
-
-const URL = "https://ametech25.github.io/ayahoueelie/";
+import { shareTags } from "@/lib/share";
 
 export default function Home() {
-  const { t, shared } = usePrefs();
+  const { t, shared, lang } = usePrefs();
   const portrait = useAssetPath(shared.heroImage);
   return (
     <>
@@ -23,13 +22,9 @@ export default function Home() {
         <title>{t.meta.title}</title>
         <meta name="description" content={t.meta.description} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta property="og:title" content={t.meta.title} />
-        <meta property="og:description" content={t.meta.description} />
         <meta property="og:type" content="profile" />
-        <meta property="og:url" content={URL} />
-        <meta property="og:image" content={`${URL}images/profil-exec.jpg`} />
+        {shareTags({ title: t.meta.title, description: t.meta.description, alt: t.meta.shareAlt, locale: lang === "en" ? "en_US" : "fr_FR" })}
         <link rel="preload" as="image" href={portrait} fetchpriority="high" />
-        <meta name="twitter:card" content="summary" />
       </Head>
       <Navbar />
       <main id="main">

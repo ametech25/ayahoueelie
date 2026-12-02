@@ -10,6 +10,7 @@ import Contact from "@/components/Contact";
 import Logo from "@/components/Logo";
 import Reveal from "@/components/Reveal";
 import Lightbox from "@/components/Lightbox";
+import { shareTags, SITE_URL } from "@/lib/share";
 import { toolIcon } from "@/lib/toolIcons";
 import ToolLogo from "@/components/ToolLogo";
 
@@ -54,6 +55,8 @@ export default function RealisationPage({ slug }) {
         <title>{`${a.pageTitle} | AYAHOUÉ Mawuflimi Élie`}</title>
         <meta name="description" content={a.intro} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta property="og:type" content="website" />
+        {shareTags({ title: `${a.pageTitle} | AYAHOUÉ Mawuflimi Élie`, description: a.intro, url: `${SITE_URL}realisations/${slug}/`, alt: t.meta.shareAlt })}
       </Head>
       <Navbar onHome={false} />
       <main id="main" className="min-h-screen pt-[72px]">

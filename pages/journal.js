@@ -8,6 +8,7 @@ import Navbar from "@/components/Navbar";
 import Contact from "@/components/Contact";
 import Reveal from "@/components/Reveal";
 import Lightbox from "@/components/Lightbox";
+import { shareTags, SITE_URL } from "@/lib/share";
 import { Cover, PostMeta } from "@/components/FieldNotes";
 
 function Photo({ ph, onOpen }) {
@@ -43,6 +44,8 @@ export default function Journal() {
         <title>{`${j.pageTitle} | AYAHOUÉ Mawuflimi Élie`}</title>
         <meta name="description" content={j.pageIntro} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta property="og:type" content="website" />
+        {shareTags({ title: `${j.pageTitle} | AYAHOUÉ Mawuflimi Élie`, description: j.pageIntro, url: `${SITE_URL}journal/`, alt: t.meta.shareAlt })}
       </Head>
       <Navbar onHome={false} />
       <main id="main" className="min-h-screen pt-[72px]">

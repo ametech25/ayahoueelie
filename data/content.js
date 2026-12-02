@@ -55,7 +55,8 @@ const fr = {
   meta: {
     title: "AYAHOUÉ Mawuflimi Élie | Étudiant en cybersécurité et IA (ESATIC)",
     description:
-      "Portfolio d'AYAHOUÉ Mawuflimi Élie, étudiant en Licence 3 Cybersécurité et IA à l'ESATIC (Abidjan), disponible pour un stage de 3 mois dès fin février 2027 : parcours, projets et réalisations, des réseaux et systèmes à la sécurité Cloud.",
+      "Étudiant en Licence 3 Cybersécurité et IA à l'ESATIC (Abidjan). Je cherche un stage de 3 mois dès fin février 2027 en analyse SOC, sécurité réseau et systèmes ou sécurité Cloud.",
+    shareAlt: "AYAHOUÉ Mawuflimi Élie, étudiant en Licence 3 Cybersécurité et IA à l'ESATIC, disponible pour un stage de 3 mois dès fin février 2027",
   },
   ui: {
     nav: [
@@ -587,7 +588,8 @@ const en = {
   meta: {
     title: "AYAHOUÉ Mawuflimi Élie | Cybersecurity and AI student (ESATIC)",
     description:
-      "Portfolio of AYAHOUÉ Mawuflimi Élie, third-year Cybersecurity and AI student at ESATIC (Abidjan, Côte d'Ivoire), available for a 3-month internship from late February 2027: education, projects and work, from networks and systems to cloud security.",
+      "Third-year Cybersecurity and AI student at ESATIC (Abidjan, Côte d'Ivoire). I'm looking for a 3-month internship from late February 2027 in SOC analysis, network and systems security or cloud security.",
+    shareAlt: "AYAHOUÉ Mawuflimi Élie, third-year Cybersecurity and AI student at ESATIC, available for a 3-month internship from late February 2027",
   },
   ui: {
     nav: [
