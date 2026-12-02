@@ -160,7 +160,7 @@ const fr = {
         items: [
           { year: "Jusqu'en 2017", title: "CEPE", org: "École primaire publique", text: "Du CP1 au CM1 à l'EPP Saint-Paul, puis le CM2 à l'EPP Gohouo-Zagna de Bangolo.", places: ["Saint-Paul · San-Pédro", "Bangolo · Guémon"], kind: "edu" },
           { year: "2017-2021", title: "BEPC", org: "Collège Moderne La Fayette", text: "Parcours complet de la 6e à la 3e.", places: ["San-Pédro"], kind: "edu" },
-          { year: "2021-2024", title: "Baccalauréat série C", org: "Lycée Municipal de Yakassé-Attobrou", text: "Parcours scientifique complet, de la 2nde C à la Terminale C : mathématiques et sciences physiques.", places: ["Yakassé-Attobrou · La Mé"], kind: "edu" },
+          { year: "2021-2024", title: "Baccalauréat série C", org: "Lycée Municipal de Yakassé-Attobrou", text: "Parcours scientifique complet, de la 2nde C à la Terminale C : mathématiques et sciences physiques.", places: ["Yakassé-Attobrou · région de la Mé (Adzopé)"], kind: "edu" },
         ],
       },
       {
@@ -686,7 +686,7 @@ const en = {
         items: [
           { year: "Until 2017", title: "CEPE (primary school certificate)", org: "Public primary school", text: "CP1 to CM1 at EPP Saint-Paul, then CM2 at EPP Gohouo-Zagna in Bangolo.", places: ["Saint-Paul · San-Pédro", "Bangolo · Guémon"], kind: "edu" },
           { year: "2017-2021", title: "BEPC (lower-secondary diploma)", org: "Collège Moderne La Fayette", text: "Full lower-secondary cycle, from 6e to 3e.", places: ["San-Pédro"], kind: "edu" },
-          { year: "2021-2024", title: "Baccalaureate, série C", org: "Lycée Municipal de Yakassé-Attobrou", text: "Full science track from 2nde C to Terminale C: mathematics and physics.", places: ["Yakassé-Attobrou · La Mé"], kind: "edu" },
+          { year: "2021-2024", title: "Baccalaureate, série C", org: "Lycée Municipal de Yakassé-Attobrou", text: "Full science track from 2nde C to Terminale C: mathematics and physics.", places: ["Yakassé-Attobrou · La Mé region (Adzopé)"], kind: "edu" },
         ],
       },
       {
