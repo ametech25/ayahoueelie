@@ -2,7 +2,7 @@
 // ─── SOURCE UNIQUE DE CONTENU (FR / EN) ───────────────────────────────────────
 // Règle : rien n'apparaît ici sans preuve (CV, projet, badge). Ce qui est prévu
 // est présenté comme tel. Les deux langues doivent garder la même structure.
-// Synchronisé avec : public/pdf/CV_AYAHOUE_ELIE_CYBERSECURITE.pdf (nov. 2026)
+// Synchronisé avec : public/pdf/CV_AYAHOUE_ELIE_CYBERSECURITE.pdf (FR) et CV_AYAHOUE_ELIE_CYBERSECURITY.pdf (EN), déc. 2026
 
 export const shared = {
   firstName: "Mawuflimi Élie",
@@ -16,6 +16,7 @@ export const shared = {
   github: "https://github.com/ametech25",
   facebook: "https://www.facebook.com/share/1E5fzqYsfr/",
   cvPath: "/pdf/CV_AYAHOUE_ELIE_CYBERSECURITE.pdf",
+  cvPathEn: "/pdf/CV_AYAHOUE_ELIE_CYBERSECURITY.pdf",
   logos: { esatic: "/images/logos/esatic.webp", ccd: "/images/logos/ccd.webp", a2e: "/images/logos/a2e.webp", ametech: "/images/logos/ametech.webp", ci: "/images/logos/ci.webp", paradigm: "/images/logos/paradigm.webp", waveguards: "/images/logos/waveguards.webp", dntic: "/images/logos/dntic.webp", ace: "/images/logos/ace.webp", it13: "/images/logos/it13.webp", eburnikan: "/images/logos/eburnikan.webp", ecowas: "/images/logos/ecowas.webp", ameshop: "/images/logos/ameshop.webp", csia: "/images/logos/csia.webp", cisco: "/images/logos/cisco.svg", azure: "/images/logos/azure.svg", aws: "/images/logos/aws.svg", oracle: "/images/logos/oracle.svg" },
   ameTechChannel: "https://whatsapp.com/channel/0029Vb5mIU9AzNbp95wc8C2a",
   ameTechLinks: [

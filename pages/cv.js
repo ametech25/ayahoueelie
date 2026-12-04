@@ -27,7 +27,7 @@ export default function CV() {
         </div>
       </header>
       <main className="bg-soft pt-16">
-        <iframe src={`${pdf}#view=FitH`} title="CV d'AYAHOUÉ Mawuflimi Élie" className="block h-[calc(100vh-4rem)] w-full border-0" />
+        <iframe src={`${pdf}#view=FitH`} title={`${t.cvPage.title}, AYAHOUÉ Mawuflimi Élie`} className="block h-[calc(100vh-4rem)] w-full border-0" />
       </main>
     </>
   );
