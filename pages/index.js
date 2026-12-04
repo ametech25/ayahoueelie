@@ -12,6 +12,7 @@ import Initiatives from "@/components/Initiatives";
 import FieldNotes from "@/components/FieldNotes";
 import Contact from "@/components/Contact";
 import { shareTags } from "@/lib/share";
+import { personJsonLd } from "@/lib/seo";
 
 export default function Home() {
   const { t, shared, lang } = usePrefs();
@@ -25,6 +26,7 @@ export default function Home() {
         <meta property="og:type" content="profile" />
         {shareTags({ title: t.meta.title, description: t.meta.description, alt: t.meta.shareAlt, locale: lang === "en" ? "en_US" : "fr_FR" })}
         <link rel="preload" as="image" href={portrait} fetchpriority="high" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(shared)) }} />
       </Head>
       <Navbar />
       <main id="main">

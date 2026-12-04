@@ -10,6 +10,7 @@ export default function Contact() {
   const { t, shared } = usePrefs();
   const c = t.contact;
   const cv = useAssetPath(shared.cvPath);
+  const cvOther = useAssetPath(shared.cvPathOther);
   const channels = [
     { label: "Email", value: shared.email, href: `mailto:${shared.email}`, Icon: IconMail },
     { label: "LinkedIn", value: "in/ayahoueelie", href: shared.linkedin, Icon: IconLinkedin },
@@ -25,9 +26,14 @@ export default function Contact() {
             <p className="mb-3 text-[14px] font-semibold text-azur-light">{c.eyebrow}</p>
             <h2 className="text-[1.75rem] font-semibold leading-tight tracking-[-0.01em] sm:text-[2.25rem]">{c.title}</h2>
             <p className="mt-4 text-[18px] text-white/70">{c.intro}</p>
-            <a href={cv} target="_blank" rel="noopener noreferrer" className="btn mt-8 bg-white text-night hover:bg-azur-pale">
-              <IconDownload width={18} height={18} /> {c.downloadCv}
-            </a>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={cv} target="_blank" rel="noopener noreferrer" className="btn border border-white bg-white text-night hover:border-azur-pale hover:bg-azur-pale">
+                <IconDownload width={18} height={18} /> {c.downloadCv}
+              </a>
+              <a href={cvOther} target="_blank" rel="noopener noreferrer" className="btn border border-white/40 text-white hover:border-white hover:bg-white/10">
+                <IconDownload width={18} height={18} /> {c.downloadCvOther}
+              </a>
+            </div>
           </Reveal>
 
           <ul className="grid content-start gap-3 sm:grid-cols-2 lg:grid-cols-1">

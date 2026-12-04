@@ -576,7 +576,8 @@ const fr = {
     whatsappValue: "Message direct",
     profilesLabel: "Mes profils",
     mediaLabel: "Mon média",
-    downloadCv: "Télécharger mon CV (PDF)",
+    downloadCv: "CV en français (PDF)",
+    downloadCvOther: "CV en anglais (PDF)",
   },
   creationsPage: {
     title: "Design graphique",
@@ -1110,7 +1111,8 @@ const en = {
     whatsappValue: "Direct message",
     profilesLabel: "My profiles",
     mediaLabel: "My media",
-    downloadCv: "Download my resume (PDF, French)",
+    downloadCv: "English resume (PDF)",
+    downloadCvOther: "French resume (PDF)",
   },
   creationsPage: {
     title: "Graphic design",

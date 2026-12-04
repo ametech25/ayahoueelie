@@ -1,19 +1,21 @@
 /** @type {import('next').NextConfig} */
 // basePath uniquement au build (GitHub Pages), pas en `npm run dev`
 const isPagesBuild = process.env.npm_lifecycle_event === "build";
-const basePath = isPagesBuild ? "/ayahoueelie" : "";
+const site = require("./site.config");
+const basePath = isPagesBuild ? site.basePath : "";
 
 const nextConfig = {
   reactStrictMode: true,
   output: "export",
   basePath,
-  assetPrefix: isPagesBuild ? "/ayahoueelie/" : undefined,
+  assetPrefix: isPagesBuild && basePath ? `${basePath}/` : undefined,
   trailingSlash: isPagesBuild,
   images: {
     unoptimized: true,
   },
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
+    NEXT_PUBLIC_SITE_URL: site.siteUrl,
   },
 };
 
