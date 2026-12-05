@@ -109,7 +109,7 @@ const fr = {
       { v: "1", sup: "re", k: "promotion de la licence CSIA" },
       { v: "2", k: "mandats de délégué de classe" },
     ],
-    photoAlt: "Portrait d'AYAHOUÉ Mawuflimi Élie",
+    photoAlt: "Portrait d'AYAHOUÉ Mawuflimi Élie (Elie Ayahoue), étudiant en cybersécurité et IA à l'ESATIC",
   },
   manifesto: {
     text: "Je ne cherche pas à donner l'impression de tout maîtriser. Je construis une expertise réelle, projet après projet, avant de chercher la reconnaissance qui l'accompagne.",
@@ -644,7 +644,7 @@ const en = {
       { v: "1", sup: "st", k: "CSIA bachelor's cohort" },
       { v: "2", k: "terms as class representative" },
     ],
-    photoAlt: "Portrait of AYAHOUÉ Mawuflimi Élie",
+    photoAlt: "Portrait of AYAHOUÉ Mawuflimi Élie (Elie Ayahoue), cybersecurity and AI student at ESATIC",
   },
   manifesto: {
     text: "I'm not trying to look like I've mastered everything. I'm building real expertise, project after project, before looking for the recognition that comes with it.",

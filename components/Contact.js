@@ -60,7 +60,8 @@ export default function Contact() {
 
         <div className="mt-16 flex flex-col gap-6 border-t border-white/15 pt-8 text-[14px] text-white/60 md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} {shared.fullName} · Abidjan, Côte d'Ivoire
+            {/* Forme sans accent ajoutée : Google ne rapproche pas toujours « ayahoue » de « AYAHOUÉ » */}
+            © {new Date().getFullYear()} {shared.fullName} (Elie Ayahoue) · Abidjan, Côte d'Ivoire
           </p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             {/* Mes profils professionnels */}
