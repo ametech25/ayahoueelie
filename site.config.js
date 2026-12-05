@@ -8,4 +8,8 @@ const customDomain = "ayahoueelie.com";
 const basePath = customDomain ? "" : "/ayahoueelie";
 const siteUrl = customDomain ? `https://${customDomain}/` : "https://ametech25.github.io/ayahoueelie/";
 
-module.exports = { customDomain, basePath, siteUrl };
+// Statistiques de visite : Cloudflare Web Analytics (sans cookies ni pistage individuel).
+// Jeton public du site, visible dans le code des pages : ce n'est pas un secret.
+const analyticsToken = "fb52f01662d14556a35ddd402fe1a8a0";
+
+module.exports = { customDomain, basePath, siteUrl, analyticsToken };

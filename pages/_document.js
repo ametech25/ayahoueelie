@@ -1,6 +1,7 @@
 import { Html, Head, Main, NextScript } from "next/document";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const ANALYTICS_TOKEN = process.env.NEXT_PUBLIC_ANALYTICS_TOKEN || "";
 
 // Thème clair par défaut ; le thème sombre seulement si le visiteur l'a choisi (bouton du menu)
 const themeScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'){d.classList.add('dark')}}catch(e){}})();`;
@@ -18,6 +19,14 @@ export default function Document() {
       <body>
         <Main />
         <NextScript />
+        {ANALYTICS_TOKEN && (
+          // Cloudflare Web Analytics : compte les visites sans cookies ; spa suit aussi les changements de page internes
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: ANALYTICS_TOKEN, spa: true })}
+          />
+        )}
       </body>
     </Html>
   );

@@ -16,6 +16,8 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
     NEXT_PUBLIC_SITE_URL: site.siteUrl,
+    // Statistiques seulement sur le site publié (pas en développement ni dans les aperçus)
+    NEXT_PUBLIC_ANALYTICS_TOKEN: isPagesBuild ? site.analyticsToken : "",
   },
 };
 
