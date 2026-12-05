@@ -127,12 +127,13 @@ export default function Notice() {
           <p className="mt-5 border-t border-white/15 pt-4 text-[13px] text-white/65 sm:mt-6">{n.who}</p>
         </div>
 
+        {/* z-10 : sur ordinateur, la colonne du portrait (sm:order-2) est peinte après la croix et la recouvrait */}
         <button
           type="button"
           onClick={close}
           aria-label={n.close}
           title={n.close}
-          className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-[4px] text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+          className="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-[4px] text-white/80 transition-colors hover:bg-white/10 hover:text-white"
         >
           <IconClose width={20} height={20} />
         </button>
