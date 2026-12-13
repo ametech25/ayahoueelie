@@ -10,7 +10,7 @@ export const shared = {
   fullName: "AYAHOUÉ Mawuflimi Élie",
   profileImage: "/images/profil-exec.webp",
   heroImage: "/images/portrait-cutout.webp",
-  email: "ametech06@gmail.com",
+  email: "ayahouemawuflimielie@gmail.com",
   whatsapp: "2250707612092",
   linkedin: "https://www.linkedin.com/in/ayahoueelie",
   github: "https://github.com/ametech25",
